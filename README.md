@@ -10,8 +10,9 @@
 
 **3-Minute Skill Duels. Verified Elo.**
 
-Live 1v1 competitive skill battles in browser WASM (`skillduel.xyz`) with an 8-second Verified Ghost fallback, `rrweb` Integrity Scoring, `Ed25519`-signed Match Proof Receipts, and opt-in hiring through **SkillDuel Scout**.
+Live 1v1 competitive skill battles in browser WASM at **[skillduel.xyz](https://skillduel.xyz)** with an 8-second Verified Ghost fallback, `rrweb` Integrity Scoring, `Ed25519`-signed Match Proof Receipts, and opt-in hiring through **SkillDuel Scout**.
 
+[![Live Site: skillduel.xyz](https://img.shields.io/badge/Live%20Preview-skillduel.xyz-FF5A2C.svg?style=flat-square)](https://skillduel.xyz)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary%20--%20All%20Rights%20Reserved-C62828.svg?style=flat-square)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-2563EB.svg?style=flat-square&logo=typescript&logoColor=white)](package.json)
 [![Next.js](https://img.shields.io/badge/Next.js-15-16181D.svg?style=flat-square&logo=next.js&logoColor=white)](apps/web/package.json)
@@ -36,7 +37,7 @@ Live 1v1 competitive skill battles in browser WASM (`skillduel.xyz`) with an 8-s
 
 ## Product Overview
 
-**SkillDuel** combines the 3-minute competitive loop of Chess.com and GeoGuessr with deterministic server verification and cryptographic proof of human skill. Built by **Codebyte Labs** (`codebytelabs.com`) for `skillduel.xyz`.
+**SkillDuel** combines the 3-minute competitive loop of Chess.com and GeoGuessr with deterministic server verification and cryptographic proof of human skill. Built by **[Codebyte Labs](https://codebytelabs.com)** for **[skillduel.xyz](https://skillduel.xyz)**.
 
 ### V1 Playable Arenas (Local-First MVP)
 
