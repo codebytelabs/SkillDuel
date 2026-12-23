@@ -110,6 +110,9 @@ export default async function ArenaSlugPage({
       >
         <TopNav />
         <main className="flex-1">
+          <h1 className="sr-only">
+            AI vs Real Forensics Arena: 10-Round Synthetic Media Detection Duel
+          </h1>
           <ForensicsArena initialMode={mode === "ranked" ? "ranked" : "daily"} />
         </main>
       </div>
