@@ -229,6 +229,7 @@ export function DivisionShowcase() {
                     href="/api/og/rank-card?demo=1"
                     target="_blank"
                     rel="noreferrer"
+                    title="Open a sample SkillDuel Calibration Slip PNG rank card in a new tab"
                     className="text-[0.8125rem] font-semibold text-[var(--sd-ink-muted)] underline decoration-[var(--sd-border-strong)]/25 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[var(--sd-ink)]"
                   >
                     Preview Sample Card (PNG)
@@ -236,6 +237,7 @@ export function DivisionShowcase() {
 
                   <Link
                     href="/arena/bug-hunt?mode=daily"
+                    title="Play today's Bug Hunt Daily Duel to earn your verified Calibration Slip"
                     className="text-[0.8125rem] font-extrabold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/40 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#9A3412]"
                   >
                     Play to Earn Yours

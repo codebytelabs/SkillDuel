@@ -1,0 +1,49 @@
+# SkillDuel
+
+> Live 3-minute competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with server-side deterministic re-verification, OpenSkill Elo ratings, and publicly verifiable Ed25519 Match Proof Receipts.
+
+Status: Live Preview (early access, free to play).
+Operator: Built by Codebyte Labs (https://codebytelabs.com), Singapore.
+Contact: founder@codebytelabs.com
+Canonical URL: https://skillduel.xyz
+
+## Core Arenas
+
+- [Bug Hunt](https://skillduel.xyz/arena/bug-hunt): 180s / 3 stages. Diagnose and patch real TypeScript and JavaScript bugs inside an isolated JS Worker sandbox with server-side verification.
+- [SQL Speedrun](https://skillduel.xyz/arena/sql-speedrun): 180s / 3 stages. Write accurate analytical SQL queries in an instant browser PGlite WASM sandbox with server-side deterministic re-verification.
+- [AI vs Real Forensics](https://skillduel.xyz/arena/ai-vs-real): 120s / 10 rounds. Distinguish authentic artifacts from AI-generated content under timed judgment rounds with signed receipt settlement.
+
+## Verification and Integrity
+
+- Zero client score trust: browser WASM sandboxes (`PGlite` and isolated JS Workers) deliver <50ms local iteration UX, while the server deterministically re-verifies every submission before mutating OpenSkill Elo ratings.
+- Ed25519 Match Proof Receipts: all 3 arenas emit RFC 8032 Ed25519-signed receipts verifiable by anyone at `https://skillduel.xyz/v/<short>` without a SkillDuel account.
+- Integrity Score: ranges from `0.00` to `1.00` with a `0.80` rated floor. Matches scoring below `0.80` settle calmly as Unrated (0 Elo change) with a transparent breakdown. Large pastes trigger a pre-deduction paste pause warning so players understand the rule before losing rated eligibility.
+- Post-quantum preview disclosure: optional `@zekko/pq-sdk` hybrid `ML-DSA-65` co-signing is Developer Preview only with an independent cryptographic audit pending; `Ed25519` remains the authoritative verification signature.
+- Calibrated ghost preview: matches pair against calibrated Ghost opponents within `+/-150` Elo so sessions start immediately with zero empty rooms. During live multiplayer rollout, real-time 1v1 matchmaking falls back to calibrated ghosts after 8 seconds.
+
+## SkillDuel Scout
+
+- [SkillDuel Scout](https://skillduel.xyz/scout): double-opt-in talent directory built on verified arena receipts. Players stay private unless they explicitly opt in.
+- Preview note: `Candidate #9F4A` shown in preview interfaces is a seeded sample profile, not a live candidate.
+
+## Pricing and Policy
+
+- Today (Live Preview): `$0` (free to play).
+- Planned Player Subscription: `$9/mo` Pro.
+- Planned B2B Scout Tiers: `$499/mo` Starter and `$1,299/mo` Growth.
+- Zero gambling: no player cash wagering, entry-fee pools, or betting mechanics. Any future tournament prizes are sponsor-funded skill awards.
+
+## Key URLs
+
+- [Home](https://skillduel.xyz/)
+- [Arena Lobby](https://skillduel.xyz/arena)
+- [Compare SkillDuel](https://skillduel.xyz/compare)
+- [Verification Architecture](https://skillduel.xyz/verification)
+- [SkillDuel Scout](https://skillduel.xyz/scout)
+- [SQL Speedrun Guide](https://skillduel.xyz/guides/sql-speedrun)
+- [Bug Hunt Guide](https://skillduel.xyz/guides/bug-hunt)
+- [AI vs Real Guide](https://skillduel.xyz/guides/ai-vs-real)
+- [Privacy Policy](https://skillduel.xyz/privacy)
+- [Terms of Service](https://skillduel.xyz/terms)
+- [Sitemap](https://skillduel.xyz/sitemap.xml)
+- [Full Documentation for LLMs](https://skillduel.xyz/llms-full.txt)

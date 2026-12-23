@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getSessionFromHeaders } from "@skillduel/auth";
 import {
@@ -7,6 +8,19 @@ import {
 import { RadarClient } from "./RadarClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "SkillDuel Scout | Verified Engineering Talent Directory",
+  description:
+    "Browse pseudonymized engineers ranked by replay-verified OpenSkill Elo, Ed25519 Match Proof Receipts, and 30-second Skill Reels.",
+  alternates: {
+    canonical: "/scout",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 interface RadarPageProps {
   searchParams: Promise<{

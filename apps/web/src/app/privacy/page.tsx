@@ -11,11 +11,34 @@ import {
 } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SkillDuel",
+  title: "Privacy Policy",
   description:
     "How SkillDuel handles arena-scoped rrweb telemetry, authentication, default-off recruiting visibility, and data deletion requests.",
+  alternates: {
+    canonical: "/privacy",
+  },
+};
+
+const PRIVACY_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://skillduel.xyz",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Privacy Policy",
+      item: "https://skillduel.xyz/privacy",
+    },
+  ],
 };
 
 const RETENTION_SCHEDULE = [
@@ -73,6 +96,7 @@ export default function PrivacyPage() {
       className="flex min-h-screen flex-col bg-[var(--sd-bg)] text-[var(--sd-ink)]"
       style={{ fontFamily: "var(--sd-font-body)" }}
     >
+      <JsonLd data={PRIVACY_BREADCRUMB_JSON_LD} />
       <TopNav variant="light" />
 
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">

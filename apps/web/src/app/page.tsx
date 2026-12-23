@@ -11,6 +11,116 @@ import { TopNav } from "@/components/chrome/TopNav";
 import { LandingHero } from "@/components/chrome/LandingHero";
 import { DivisionShowcase } from "@/components/chrome/DivisionShowcase";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+const HOME_JSON_LD: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://skillduel.xyz/#organization",
+      name: "Codebyte Labs",
+      url: "https://codebytelabs.com",
+      logo: "https://skillduel.xyz/apple-icon.png",
+      email: "founder@codebytelabs.com",
+      founder: {
+        "@type": "Person",
+        name: "Vishnu M",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "SG",
+      },
+      sameAs: [
+        "https://codebytelabs.com",
+        "https://github.com/codebytelabs",
+        "https://skillduel.xyz",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://skillduel.xyz/#website",
+      name: "SkillDuel",
+      url: "https://skillduel.xyz",
+      publisher: {
+        "@id": "https://skillduel.xyz/#organization",
+      },
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://skillduel.xyz/#app",
+      name: "SkillDuel",
+      url: "https://skillduel.xyz",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web",
+      browserRequirements: "Requires modern browser with WebAssembly support",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: "Free during Live Preview",
+      },
+      publisher: {
+        "@id": "https://skillduel.xyz/#organization",
+      },
+      featureList: [
+        "Bug Hunt 180s JavaScript debugging arena",
+        "SQL Speedrun 180s PGlite WebAssembly PostgreSQL arena",
+        "AI vs Real Forensics 120s 10-round detection arena",
+        "Server-verified OpenSkill Elo ratings across six divisions",
+        "Ed25519 signed Match Proof Receipts",
+      ],
+    },
+    {
+      "@type": "VideoObject",
+      name: "SkillDuel 25-Second Product Demo",
+      description:
+        "Watch 3-minute verified skill duels in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with OpenSkill Elo and Ed25519 Match Proof Receipts.",
+      thumbnailUrl: "https://skillduel.xyz/media/skillduel-demo-poster.jpg",
+      contentUrl: "https://skillduel.xyz/media/skillduel-demo.mp4",
+      embedUrl: "https://skillduel.xyz/",
+      uploadDate: "2026-12-23T00:00:00Z",
+      duration: "PT25S",
+    },
+    {
+      "@type": "ItemList",
+      name: "SkillDuel Playable Arenas",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Bug Hunt",
+          url: "https://skillduel.xyz/arena/bug-hunt",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "SQL Speedrun",
+          url: "https://skillduel.xyz/arena/sql-speedrun",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "AI vs Real Forensics",
+          url: "https://skillduel.xyz/arena/ai-vs-real",
+        },
+      ],
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://skillduel.xyz/#webpage",
+      url: "https://skillduel.xyz",
+      name: "SkillDuel | 3-Minute Skill Duels. Verified Elo.",
+      isPartOf: {
+        "@id": "https://skillduel.xyz/#website",
+      },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: [".geo-answer-block"],
+      },
+    },
+  ],
+};
 
 const COMING_NEXT_ARENAS = [
   {
@@ -42,6 +152,7 @@ const COMING_NEXT_ARENAS = [
 export default function HomePage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[var(--sd-bg)] text-[var(--sd-ink)]">
+      <JsonLd data={HOME_JSON_LD} />
       <TopNav variant="light" />
 
       <main>
@@ -65,6 +176,7 @@ export default function HomePage() {
               </h2>
               <Link
                 href="/arena"
+                title="Open the SkillDuel arena picker to choose a live ladder"
                 className="inline-flex items-center text-[0.875rem] font-bold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/40 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#9A3412]"
               >
                 Open Arena picker
@@ -125,6 +237,7 @@ export default function HomePage() {
                 <div className="mt-6">
                   <Link
                     href="/arena/bug-hunt"
+                    title="Enter the Bug Hunt 180-second JavaScript debugging arena"
                     className="group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-[var(--sd-mint-cta-press)] border-b-[3px] bg-[var(--sd-mint-cta)] pl-5 pr-2.5 text-[0.875rem] font-extrabold text-[#1C1917] transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#34D399] active:translate-y-[1px] active:border-b-[2px]"
                   >
                     <span>Enter Bug Hunt</span>
@@ -179,6 +292,7 @@ export default function HomePage() {
                 <div className="mt-6">
                   <Link
                     href="/arena/ai-vs-real"
+                    title="Enter the AI vs Real Forensics 10-round detection arena"
                     className="group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-[var(--sd-accent-press)] border-b-[3px] bg-[var(--sd-accent)] pl-5 pr-2.5 text-[0.875rem] font-extrabold text-[var(--sd-accent-ink)] transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#FF7047] active:translate-y-[1px] active:border-b-[2px]"
                   >
                     <span>Enter Forensics</span>
@@ -215,6 +329,7 @@ export default function HomePage() {
                   <div className="mt-6">
                     <Link
                       href="/arena/sql-speedrun"
+                      title="Enter the SQL Speedrun PGlite WebAssembly PostgreSQL arena"
                       className="group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-[var(--sd-sky-cta-press)] border-b-[3px] bg-[var(--sd-sky-cta)] pl-5 pr-2.5 text-[0.875rem] font-extrabold text-white transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#1D4ED8] active:translate-y-[1px] active:border-b-[2px]"
                     >
                       <span>Enter SQL Arena</span>
@@ -320,12 +435,14 @@ export default function HomePage() {
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-end gap-x-5 gap-y-2 px-4 pb-2 sm:px-6 lg:px-8">
             <Link
               href="/arena/bug-hunt?mode=daily"
+              title="Play today's Daily Bug Hunt duel to earn a Calibration Slip"
               className="text-[0.8125rem] font-extrabold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/40 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#9A3412]"
             >
               Play to Earn Yours
             </Link>
             <Link
               href="/verification"
+              title="Learn how SkillDuel verifies match scores and signs receipts"
               className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-[var(--sd-verified)] underline decoration-[var(--sd-verified)]/35 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#065F46]"
             >
               <span>How verification works</span>
@@ -389,6 +506,7 @@ export default function HomePage() {
                   </span>
                   <Link
                     href="/arena"
+                    title="Start playing free SkillDuel arenas during Live Preview"
                     className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-extrabold text-[var(--sd-ink)] underline decoration-[var(--sd-mint-border)] underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[var(--sd-mint-ink)]"
                   >
                     <span>Start playing free</span>
@@ -431,6 +549,7 @@ export default function HomePage() {
                   </span>
                   <Link
                     href="/scout"
+                    title="Explore the SkillDuel Scout hiring preview"
                     className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-extrabold text-[var(--sd-ink)] underline decoration-[var(--sd-lavender-border)] underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[var(--sd-lavender-ink)]"
                   >
                     <span>Explore Scout preview</span>
@@ -473,6 +592,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href="/scout"
+                    title="Open SkillDuel Scout to preview verified candidate timelines"
                     className="group inline-flex h-11 shrink-0 items-center justify-center gap-2.5 rounded-full border border-[#3B0764] border-b-[3px] bg-[#5B21B6] pl-5 pr-2.5 text-[0.9375rem] font-bold text-white transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#4C1D95] active:translate-y-[1px] active:border-b-[2px]"
                   >
                     <span>Open SkillDuel Scout</span>
@@ -482,6 +602,7 @@ export default function HomePage() {
                   </Link>
                   <Link
                     href="/settings"
+                    title="Opt in to SkillDuel Scout introductions in Settings"
                     className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-[var(--sd-lavender-border)] border-b-[3px] bg-[var(--sd-surface)] px-5 text-[0.875rem] font-bold text-[var(--sd-lavender-ink)] transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#FAF8FF] active:translate-y-[1px] active:border-b-[2px]"
                   >
                     Opt In at /settings
@@ -560,6 +681,174 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+        {/* Section 5: How SkillDuel Works & Common Questions (GEO Passage Optimization) */}
+        <section
+          data-surface="concrete"
+          aria-labelledby="faq-heading"
+          className="bg-[var(--sd-bg)] text-[var(--sd-ink)]"
+        >
+          <div className="mx-auto max-w-[1280px] px-4 pb-14 pt-2 sm:px-6 lg:px-8 lg:pb-20">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 pb-6">
+              <h2
+                id="faq-heading"
+                className="text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[var(--sd-ink)]"
+                style={{ fontFamily: "var(--sd-font-display)" }}
+              >
+                How SkillDuel Works &amp; Common Questions
+              </h2>
+              <Link
+                href="/compare"
+                title="Compare SkillDuel with LeetCode, HackerRank, and take-home tests"
+                className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/40 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#9A3412]"
+              >
+                <span>Compare platforms</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-[var(--sd-dur-fast)] ease-[var(--sd-ease-out)] group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              <article className="flex flex-col justify-between rounded-[24px] border border-[var(--sd-border)] bg-white p-6">
+                <div>
+                  <h3
+                    className="text-[1.125rem] font-extrabold leading-[1.28] tracking-[-0.015em] text-[var(--sd-ink)]"
+                    style={{ fontFamily: "var(--sd-font-display)" }}
+                  >
+                    What is SkillDuel and how do 3-minute skill duels work?
+                  </h3>
+                  <p className="geo-answer-block mt-3 text-[0.9rem] leading-[1.65] text-[var(--sd-ink-muted)]">
+                    SkillDuel is a competitive web arena built by Codebyte Labs
+                    where developers, analysts, and technical generalists prove
+                    applied skills in timed 3-minute duels rather than unverified
+                    trivia or lengthy resumes. Players can start immediately as a
+                    guest with zero signup required across three live ladders
+                    that each track an independent rating. Bug Hunt runs for 180
+                    seconds across three JavaScript debugging stages executed
+                    inside an isolated worker with a 2-second watchdog. SQL
+                    Speedrun runs for 180 seconds across three PostgreSQL schema
+                    tasks powered locally by PGlite WebAssembly for sub-50ms
+                    query feedback. AI vs Real Forensics runs for 120 seconds
+                    across ten 12-second rounds focused on spotting lighting
+                    glitches, garbled typography, and audio artifacts. When no
+                    live opponent joins within 8 seconds, SkillDuel pairs players
+                    with a Calibrated Ghost human timeline within +/-150 Elo so
+                    every match starts immediately without empty rooms.
+                  </p>
+                </div>
+              </article>
+
+              <article className="flex flex-col justify-between rounded-[24px] border border-[var(--sd-border)] bg-white p-6">
+                <div>
+                  <h3
+                    className="text-[1.125rem] font-extrabold leading-[1.28] tracking-[-0.015em] text-[var(--sd-ink)]"
+                    style={{ fontFamily: "var(--sd-font-display)" }}
+                  >
+                    How does SkillDuel verify coding and SQL scores without client-side cheating?
+                  </h3>
+                  <p className="geo-answer-block mt-3 text-[0.9rem] leading-[1.65] text-[var(--sd-ink-muted)]">
+                    SkillDuel enforces zero client score trust on every rated
+                    submission. Browser WebAssembly sandboxes such as PGlite and
+                    isolated JavaScript workers provide instant local feedback
+                    during a match, yet the browser never decides a final result
+                    or rating change. After a player finishes, the server
+                    verifier re-executes deterministic stage checks and compares
+                    canonical SHA-256 output hashes before mutating OpenSkill Elo
+                    across Bronze, Silver, Gold, Platinum, Master, and Champion
+                    divisions. During live play, telemetry monitors paste events
+                    with a pre-deduction pause and enforces a 0.80 Integrity
+                    floor across scoped session traces before awarding a verified
+                    result. Every completed duel issues a signed Ed25519 Match
+                    Proof Receipt verifiable publicly at {"/v/<id>"} alongside
+                    its Satori Calibration Slip. SkillDuel also supports optional
+                    @zekko/pq-sdk hybrid ML-DSA-65 signing labeled honestly as an
+                    audit-pending Developer Preview, and players can review every
+                    check inside our{" "}
+                    <Link
+                      href="/verification"
+                      title="Read the SkillDuel cryptographic verification architecture"
+                      className="font-semibold text-[var(--sd-verified)] underline decoration-[var(--sd-verified)]/35 underline-offset-2 hover:text-[#065F46]"
+                    >
+                      verification docs
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </article>
+
+              <article className="flex flex-col justify-between rounded-[24px] border border-[var(--sd-border)] bg-white p-6">
+                <div>
+                  <h3
+                    className="text-[1.125rem] font-extrabold leading-[1.28] tracking-[-0.015em] text-[var(--sd-ink)]"
+                    style={{ fontFamily: "var(--sd-font-display)" }}
+                  >
+                    How does SkillDuel compare to LeetCode, HackerRank, and traditional take-home tests?
+                  </h3>
+                  <p className="geo-answer-block mt-3 text-[0.9rem] leading-[1.65] text-[var(--sd-ink-muted)]">
+                    SkillDuel replaces marathon 90-minute take-home assignments
+                    and memorized algorithm drills with fast 3-minute production
+                    tasks that produce shareable cryptographic proof. Traditional
+                    practice platforms like LeetCode focus on solitary puzzle
+                    grinding without tamper-evident duel receipts, while
+                    screening tools like HackerRank often ask candidates to spend
+                    over an hour on repetitive boilerplate. SkillDuel scores real
+                    PostgreSQL queries, JavaScript boundary debugging, and AI
+                    media forensics in quick competitive rounds that fit between
+                    meetings or study sessions. Opted-in players can attach
+                    public Ed25519 Match Proof Receipts directly to profiles
+                    instead of relying on self-reported resume claims, and hiring
+                    teams on SkillDuel Scout only send double-opt-in intros with
+                    upfront compensation bands. Competition stays strictly
+                    subscription-only with zero player cash wagers and free
+                    access during Live Preview. Explore detailed breakdowns in
+                    our{" "}
+                    <Link
+                      href="/compare"
+                      title="Compare SkillDuel with LeetCode, HackerRank, and take-home tests"
+                      className="font-semibold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/35 underline-offset-2 hover:text-[#9A3412]"
+                    >
+                      platform comparison
+                    </Link>
+                    ,{" "}
+                    <Link
+                      href="/guides/sql-speedrun"
+                      title="Read the SQL Speedrun PGlite arena guide"
+                      className="font-semibold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/35 underline-offset-2 hover:text-[#9A3412]"
+                    >
+                      SQL Speedrun guide
+                    </Link>
+                    ,{" "}
+                    <Link
+                      href="/guides/bug-hunt"
+                      title="Read the Bug Hunt JavaScript debugging guide"
+                      className="font-semibold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/35 underline-offset-2 hover:text-[#9A3412]"
+                    >
+                      Bug Hunt guide
+                    </Link>
+                    ,{" "}
+                    <Link
+                      href="/guides/ai-vs-real"
+                      title="Read the AI vs Real Forensics guide"
+                      className="font-semibold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/35 underline-offset-2 hover:text-[#9A3412]"
+                    >
+                      AI vs Real guide
+                    </Link>
+                    , and{" "}
+                    <Link
+                      href="/verification"
+                      title="Read how SkillDuel verifies scores with Ed25519 proofs"
+                      className="font-semibold text-[var(--sd-verified)] underline decoration-[var(--sd-verified)]/35 underline-offset-2 hover:text-[#065F46]"
+                    >
+                      verification guide
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </article>
             </div>
           </div>
         </section>

@@ -167,6 +167,7 @@ export function LandingHero() {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href={`/arena/${selectedArena}?mode=daily`}
+                title={`Start today's ${activeOption.label} Daily Duel on SkillDuel`}
                 className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-[var(--sd-accent-press)] border-b-[4px] bg-[var(--sd-accent)] pl-6 pr-3 text-[0.9375rem] font-extrabold tracking-[-0.01em] text-[var(--sd-accent-ink)] transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#FF7047] active:translate-y-[1px] active:border-b-[2px]"
               >
                 <span>{activeOption.ctaLabel}</span>

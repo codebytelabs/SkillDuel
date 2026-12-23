@@ -1,0 +1,114 @@
+# SkillDuel (Full Technical and Product Reference)
+
+> Live 3-minute competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with server-side deterministic re-verification, OpenSkill Elo ratings, and publicly verifiable Ed25519 Match Proof Receipts.
+
+- Product status: Live Preview (`$0` free to play today).
+- Built by Codebyte Labs (https://codebytelabs.com), Singapore.
+- Contact: founder@codebytelabs.com
+- Canonical domain: https://skillduel.xyz
+- Sitemap: https://skillduel.xyz/sitemap.xml
+- Short summary: https://skillduel.xyz/llms.txt
+
+## 1. What SkillDuel Is
+
+SkillDuel is a browser-based competitive skill platform for engineers, analysts, and technical practitioners. Instead of untimed take-home projects or unverified self-reported badges, players compete in short, repeatable arenas that settle to replay-verified OpenSkill Elo ratings and signed cryptographic receipts.
+
+SkillDuel is currently in Live Preview. Every match starts immediately against a calibrated Ghost opponent within `+/-150` Elo so players never wait in an empty room. As live multiplayer rolls out, real-time 1v1 matchmaking searches within `+/-150` Elo and falls back to a calibrated Ghost timeline after 8 seconds.
+
+## 2. The Three Arenas
+
+### Bug Hunt (`/arena/bug-hunt`)
+- Format: `180s / 3 stages`
+- Sandbox: isolated browser JS Worker for instant `<50ms` local feedback during iteration.
+- Task: inspect failing code, isolate root causes, and apply minimal patches that pass deterministic test suites.
+- Settlement: server-side re-execution verifies every stage before calculating OpenSkill Elo changes and issuing an `Ed25519` Match Proof Receipt.
+- Guide: https://skillduel.xyz/guides/bug-hunt
+
+### SQL Speedrun (`/arena/sql-speedrun`)
+- Format: `180s / 3 stages`
+- Sandbox: browser `PGlite` (Postgres WASM) for `<50ms` local query execution with zero install.
+- Task: write accurate analytical SQL queries against seeded schemas under time pressure.
+- Settlement: server-side deterministic re-execution verifies canonical query outputs before updating ratings and issuing an `Ed25519` Match Proof Receipt.
+- Guide: https://skillduel.xyz/guides/sql-speedrun
+
+### AI vs Real Forensics (`/arena/ai-vs-real`)
+- Format: `120s / 10 rounds`
+- Task: inspect prompts, artifacts, and evidence items across timed rounds to distinguish authentic work from AI-generated output.
+- Settlement: server-side answer scoring validates round outcomes and emits an `Ed25519` Match Proof Receipt.
+- Guide: https://skillduel.xyz/guides/ai-vs-real
+
+## 3. Verification Architecture and Anti-Cheat
+
+Detailed public documentation: https://skillduel.xyz/verification
+
+### Zero Client Score Trust
+Browser WASM sandboxes (`PGlite` for SQL and isolated JS Workers for Bug Hunt) run locally solely to give players `<50ms` interactive feedback. Client-reported scores, timings, or pass flags are never trusted for ratings or receipts. Before rating mutation, the server re-executes and re-hashes submissions deterministically against canonical test cases.
+
+### Ed25519 Match Proof Receipts
+All 3 arenas (Bug Hunt, SQL Speedrun, and AI vs Real Forensics) issue canonical SHA-256 JSON payloads signed with `Ed25519` (RFC 8032). Anyone can inspect and independently verify a receipt at `https://skillduel.xyz/v/<short>` using the published SPKI public key, with no SkillDuel account required.
+
+### Optional Post-Quantum Preview Disclosure
+Optional `@zekko/pq-sdk` hybrid `ML-DSA-65` co-signing is provided strictly as a Developer Preview. An independent cryptographic audit is pending, so `Ed25519` remains the authoritative verification signature for all receipts.
+
+### Transparent Integrity Score (`0.00` to `1.00`)
+Every duel starts with an Integrity Score of `1.00`. The rated eligibility floor is `0.80`.
+
+Documented behavioral signals measured strictly inside the active arena container:
+- Tab switches: `-0.04` each (capped at `-0.28`), plus up to `-0.16` if away from the arena tab for more than 5 seconds.
+- Large pastes (`>=80` characters): `-0.22` base, plus `-0.08` if `>=180` characters, and `-0.16` if pasted within 5 seconds of a tab switch. SkillDuel presents a pre-deduction paste pause notice before applying paste deductions so players can stay aware of the rule.
+- Uniform bot cadence or superhuman typing (`<18ms/key`): `-0.25` to `-0.32`.
+- Solve below `2.5s` floor: `-0.30`.
+- Missing arena telemetry: `-0.25`.
+
+Calm first-flag policy: any match scoring below `0.80` settles as Unrated (`0` Elo change) with the full deduction breakdown visible to the player. First flags never trigger automatic bans.
+
+## 4. Calibrated Ghost Opponents
+
+- Calibration band: within `+/-150` Elo of the player's current rating.
+- Transparency: Ghost opponents are clearly labeled and never disguised as live human players.
+- Live Preview behavior: duels start immediately against calibrated Ghost benchmarks.
+- Live multiplayer rollout: real-time 1v1 matchmaking falls back to a calibrated Ghost timeline after 8 seconds so no player stalls in an empty queue.
+
+## 5. SkillDuel Scout (Double-Opt-In Talent Directory)
+
+URL: https://skillduel.xyz/scout
+
+- SkillDuel Scout lets engineering hiring teams browse anonymized profiles backed by signed Match Proof Receipts.
+- Double opt-in: players remain private unless they explicitly opt in to appear in Scout and approve any contact request.
+- Preview disclosure: `Candidate #9F4A` displayed in Scout previews and landing cards is a seeded sample profile for illustration, not a live candidate.
+- Factual constraint: SkillDuel Scout only displays verified match signals and player-provided preferences; it does not fabricate candidate facts.
+
+## 6. Pricing, Monetization, and Legal Policies
+
+- Current Live Preview: `$0` (free to play).
+- Planned B2C subscription: `$9/mo` Pro.
+- Planned B2B Scout tiers: `$499/mo` Starter and `$1,299/mo` Growth.
+- Zero gambling mechanics: SkillDuel does not support player cash wagers, entry-fee betting pools, or gambling features. Any future tournament prizes are sponsor-funded skill awards.
+- Data export and deletion: players can request data export or account deletion at `founder@codebytelabs.com`. Requests are completed within 7 business days.
+- Primary infrastructure region: Singapore.
+
+## 7. Comparison and Public Guides
+
+- Compare SkillDuel with other coding and assessment formats: https://skillduel.xyz/compare
+- SQL Speedrun guide: https://skillduel.xyz/guides/sql-speedrun
+- Bug Hunt guide: https://skillduel.xyz/guides/bug-hunt
+- AI vs Real Forensics guide: https://skillduel.xyz/guides/ai-vs-real
+
+## 8. Complete Index of Public URLs
+
+- https://skillduel.xyz/
+- https://skillduel.xyz/arena
+- https://skillduel.xyz/arena/bug-hunt
+- https://skillduel.xyz/arena/sql-speedrun
+- https://skillduel.xyz/arena/ai-vs-real
+- https://skillduel.xyz/compare
+- https://skillduel.xyz/scout
+- https://skillduel.xyz/verification
+- https://skillduel.xyz/guides/sql-speedrun
+- https://skillduel.xyz/guides/bug-hunt
+- https://skillduel.xyz/guides/ai-vs-real
+- https://skillduel.xyz/privacy
+- https://skillduel.xyz/terms
+- https://skillduel.xyz/sitemap.xml
+- https://skillduel.xyz/llms.txt
+- https://skillduel.xyz/llms-full.txt

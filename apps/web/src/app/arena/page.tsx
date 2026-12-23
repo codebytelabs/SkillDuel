@@ -1,7 +1,59 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Code2, Cpu, Database, Eye, Layers, TrendingUp } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+const ARENA_PAGE_DESCRIPTION =
+  "Choose from 3 verified skill arenas: Bug Hunt (180s JS debugging), SQL Speedrun (180s PGlite WASM), and AI vs Real Forensics (120s / 10 rounds).";
+
+export const metadata: Metadata = {
+  title: "Playable Skill Arenas",
+  description: ARENA_PAGE_DESCRIPTION,
+  alternates: {
+    canonical: "/arena",
+  },
+  openGraph: {
+    title: "Playable Skill Arenas | SkillDuel",
+    description: ARENA_PAGE_DESCRIPTION,
+    url: "https://skillduel.xyz/arena",
+    type: "website",
+    images: [
+      {
+        url: "/api/og/rank-card?demo=1",
+        width: 1200,
+        height: 630,
+        alt: "SkillDuel Playable Skill Arenas",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Playable Skill Arenas | SkillDuel",
+    description: ARENA_PAGE_DESCRIPTION,
+    images: ["/api/og/rank-card?demo=1"],
+  },
+};
+
+const ARENA_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://skillduel.xyz",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Arenas",
+      item: "https://skillduel.xyz/arena",
+    },
+  ],
+};
 
 const ARENAS = [
   {
@@ -112,6 +164,7 @@ export default function ArenaPickerPage() {
       className="min-h-screen overflow-x-hidden bg-[#FAF8F5] text-[#1A1D24]"
       style={{ fontFamily: "var(--sd-font-body)" }}
     >
+      <JsonLd data={ARENA_BREADCRUMB_JSON_LD} />
       <TopNav />
 
       <main className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">

@@ -33,11 +33,51 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
+const SITE_TITLE = "SkillDuel | 3-Minute Skill Duels. Verified Elo.";
+const SITE_DESCRIPTION =
+  "Play 3-minute competitive skill duels in Bug Hunt, SQL Speedrun (PGlite WASM), and AI vs Real Forensics. Earn server-verified OpenSkill Elo and Ed25519 receipts.";
+
 export const metadata: Metadata = {
-  title: "SkillDuel | 3-Minute Skill Duels. Verified Elo.",
-  description:
-    "Live 3-minute 1v1 competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with replay-verified OpenSkill Elo and Ed25519 Match Proof Receipts.",
   metadataBase: new URL("https://skillduel.xyz"),
+  applicationName: "SkillDuel",
+  title: {
+    default: SITE_TITLE,
+    template: "%s | SkillDuel",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "SkillDuel",
+    "SQL speedrun",
+    "JavaScript bug hunt",
+    "AI vs real forensics",
+    "verified coding Elo",
+    "Ed25519 skill receipt",
+    "PGlite WASM SQL practice",
+    "LeetCode alternative",
+    "HackerRank alternative",
+    "developer skill verification",
+  ],
+  authors: [{ name: "Vishnu M", url: "https://codebytelabs.com" }],
+  creator: "Codebyte Labs",
+  publisher: "Codebyte Labs",
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "https://skillduel.xyz",
+      "x-default": "https://skillduel.xyz",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -46,11 +86,12 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "SkillDuel | 3-Minute Skill Duels. Verified Elo.",
-    description:
-      "Live 3-minute 1v1 competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with replay-verified OpenSkill Elo and Ed25519 Match Proof Receipts.",
+    type: "website",
+    locale: "en_US",
     url: "https://skillduel.xyz",
     siteName: "SkillDuel",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: "/api/og/rank-card?demo=1",
@@ -59,13 +100,11 @@ export const metadata: Metadata = {
         alt: "SkillDuel Verified Elo Calibration Slip",
       },
     ],
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SkillDuel | 3-Minute Skill Duels. Verified Elo.",
-    description:
-      "Live 3-minute 1v1 competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with replay-verified OpenSkill Elo and Ed25519 Match Proof Receipts.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/api/og/rank-card?demo=1"],
   },
 };

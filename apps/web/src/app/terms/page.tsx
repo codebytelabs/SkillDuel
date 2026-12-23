@@ -9,11 +9,34 @@ import {
 } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | SkillDuel",
+  title: "Terms of Service",
   description:
     "Terms governing SkillDuel Live Preview, zero gambling subscription competition, fair play verification, and intellectual property.",
+  alternates: {
+    canonical: "/terms",
+  },
+};
+
+const TERMS_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://skillduel.xyz",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Terms of Service",
+      item: "https://skillduel.xyz/terms",
+    },
+  ],
 };
 
 export default function TermsPage() {
@@ -23,6 +46,7 @@ export default function TermsPage() {
       className="flex min-h-screen flex-col bg-[var(--sd-bg)] text-[var(--sd-ink)]"
       style={{ fontFamily: "var(--sd-font-body)" }}
     >
+      <JsonLd data={TERMS_BREADCRUMB_JSON_LD} />
       <TopNav variant="light" />
 
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">

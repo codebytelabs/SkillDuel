@@ -1,11 +1,13 @@
 import Link from "next/link";
 
 const FOOTER_LINKS = [
-  { href: "/arena", label: "Arenas" },
-  { href: "/scout", label: "Hire Talent" },
-  { href: "/verification", label: "Verification" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
+  { href: "/arena", label: "Arenas", title: "Browse all SkillDuel arenas" },
+  { href: "/compare", label: "Compare", title: "Compare SkillDuel with LeetCode, HackerRank, and take-home tests" },
+  { href: "/guides/sql-speedrun", label: "Guides", title: "Read SkillDuel arena strategy and technical guides" },
+  { href: "/scout", label: "Hire Talent", title: "Explore SkillDuel Scout for hiring teams" },
+  { href: "/verification", label: "Verification", title: "Learn how SkillDuel verifies match scores and Ed25519 receipts" },
+  { href: "/privacy", label: "Privacy", title: "Read the SkillDuel privacy policy" },
+  { href: "/terms", label: "Terms", title: "Read the SkillDuel terms of service" },
 ] as const;
 
 export function SiteFooter() {
@@ -19,6 +21,7 @@ export function SiteFooter() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Link
               href="/"
+              title="SkillDuel home"
               className="font-extrabold text-[var(--sd-ink)] transition-colors hover:text-[var(--sd-accent-text)]"
               style={{ fontFamily: "var(--sd-font-display)" }}
             >
@@ -33,6 +36,7 @@ export function SiteFooter() {
               href="https://codebytelabs.com"
               target="_blank"
               rel="noopener noreferrer"
+              title="Visit Codebyte Labs"
               className="font-semibold text-[var(--sd-ink-muted)] underline decoration-[var(--sd-border)] underline-offset-2 transition-colors hover:text-[var(--sd-ink)]"
             >
               Codebyte Labs
@@ -48,6 +52,7 @@ export function SiteFooter() {
             <Link
               key={link.href}
               href={link.href}
+              title={link.title}
               className="transition-colors hover:text-[var(--sd-ink)]"
             >
               {link.label}
@@ -55,6 +60,7 @@ export function SiteFooter() {
           ))}
           <a
             href="mailto:founder@codebytelabs.com"
+            title="Email the SkillDuel founder at Codebyte Labs"
             className="transition-colors hover:text-[var(--sd-ink)]"
           >
             Contact

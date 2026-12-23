@@ -10,10 +10,10 @@ import {
 } from "@/lib/supabase/client";
 
 const NAV_LINKS = [
-  { href: "/arena/daily", label: "Daily Duel" },
-  { href: "/arena", label: "Arenas" },
-  { href: "/scout", label: "Hire Talent" },
-  { href: "/settings", label: "Settings" },
+  { href: "/arena/daily", label: "Daily Duel", title: "Play today's Daily Duel challenge" },
+  { href: "/arena", label: "Arenas", title: "Browse all SkillDuel competitive arenas" },
+  { href: "/scout", label: "Hire Talent", title: "Explore SkillDuel Scout for verified talent" },
+  { href: "/settings", label: "Settings", title: "Manage your SkillDuel profile and preferences" },
 ] as const;
 
 interface TopNavSessionUser {
@@ -112,6 +112,7 @@ export function TopNav({ variant = "light", rightSlot }: TopNavProps) {
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
+          title="SkillDuel home"
           className="inline-flex shrink-0 items-center gap-2.5 text-[var(--sd-ink)] no-underline"
         >
           <span
@@ -123,7 +124,7 @@ export function TopNav({ variant = "light", rightSlot }: TopNavProps) {
           >
             <img
               src={isDark ? "/brand/logo-mark-dark.svg" : "/brand/logo-mark.svg"}
-              alt=""
+              alt="SkillDuel logo"
               width={20}
               height={20}
               className="h-5 w-5 shrink-0"
@@ -158,6 +159,7 @@ export function TopNav({ variant = "light", rightSlot }: TopNavProps) {
               <Link
                 key={link.href}
                 href={link.href}
+                title={link.title}
                 className={`rounded-full px-3.5 py-2 text-[0.875rem] font-semibold leading-none transition-[background-color,color] duration-[var(--sd-dur-fast)] ${
                   isActive
                     ? isDark
@@ -181,6 +183,7 @@ export function TopNav({ variant = "light", rightSlot }: TopNavProps) {
             <>
               <Link
                 href="/settings"
+                title={`View settings for @${user.handle}`}
                 className={
                   isDark
                     ? "inline-flex h-9 items-center gap-2 rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] pl-1.5 pr-3.5 text-[0.8125rem] font-semibold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#232732] active:translate-y-[1px] active:border-b-[2px]"
@@ -216,6 +219,7 @@ export function TopNav({ variant = "light", rightSlot }: TopNavProps) {
           ) : (
             <Link
               href={signInHref}
+              title="Sign in to save your SkillDuel ratings and proof receipts"
               className={
                 isDark
                   ? "inline-flex h-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] px-4 text-[0.8125rem] font-semibold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#232732] active:translate-y-[1px] active:border-b-[2px]"
@@ -266,6 +270,7 @@ export function TopNav({ variant = "light", rightSlot }: TopNavProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    title={link.title}
                     onClick={() => setMenuOpen(false)}
                     className={`block rounded-[12px] px-3.5 py-2.5 text-[0.9375rem] font-semibold transition-colors duration-[var(--sd-dur-fast)] ${
                       isActive

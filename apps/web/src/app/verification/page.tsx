@@ -10,11 +10,77 @@ import {
 } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+const VERIFICATION_DESCRIPTION =
+  "Server-side deterministic verification, transparent integrity score deductions, Ed25519 Match Proof Receipts, and calibrated Ghost fallback.";
 
 export const metadata: Metadata = {
-  title: "How Verification & Integrity Work | SkillDuel",
-  description:
-    "Server-side deterministic verification, transparent integrity score deductions, Ed25519 Match Proof Receipts, and calibrated Ghost fallback.",
+  title: "How Verification & Integrity Work",
+  description: VERIFICATION_DESCRIPTION,
+  alternates: {
+    canonical: "/verification",
+  },
+  openGraph: {
+    title: "How Verification & Integrity Work | SkillDuel",
+    description: VERIFICATION_DESCRIPTION,
+    url: "https://skillduel.xyz/verification",
+    type: "article",
+    images: [
+      {
+        url: "/api/og/rank-card?demo=1",
+        width: 1200,
+        height: 630,
+        alt: "SkillDuel Verification & Integrity Architecture",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How Verification & Integrity Work | SkillDuel",
+    description: VERIFICATION_DESCRIPTION,
+    images: ["/api/og/rank-card?demo=1"],
+  },
+};
+
+const VERIFICATION_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://skillduel.xyz",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Verification & Integrity",
+      item: "https://skillduel.xyz/verification",
+    },
+  ],
+};
+
+const VERIFICATION_ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "How Verification & Integrity Work",
+  description: VERIFICATION_DESCRIPTION,
+  url: "https://skillduel.xyz/verification",
+  mainEntityOfPage: "https://skillduel.xyz/verification",
+  datePublished: "2026-12-23",
+  dateModified: "2026-12-23",
+  author: {
+    "@type": "Organization",
+    name: "Codebyte Labs",
+    url: "https://codebytelabs.com",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Codebyte Labs",
+    url: "https://codebytelabs.com",
+  },
 };
 
 const INTEGRITY_DEDUCTIONS = [
@@ -52,6 +118,8 @@ export default function VerificationPage() {
       className="flex min-h-screen flex-col bg-[var(--sd-bg)] text-[var(--sd-ink)]"
       style={{ fontFamily: "var(--sd-font-body)" }}
     >
+      <JsonLd data={VERIFICATION_BREADCRUMB_JSON_LD} />
+      <JsonLd data={VERIFICATION_ARTICLE_JSON_LD} />
       <TopNav variant="light" />
 
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
