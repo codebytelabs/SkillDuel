@@ -247,7 +247,16 @@ export async function queryOptedInRadarCandidates(
       FROM arena_ratings
       WHERE user_id = tp.user_id
         AND (${arenaFilter}::text IS NULL OR arena_slug = ${arenaFilter}::text)
-      ORDER BY display_elo DESC, verified_matches DESC, arena_slug ASC
+      ORDER BY
+        display_elo DESC,
+        verified_matches DESC,
+        CASE arena_slug
+          WHEN 'sql-speedrun' THEN 0
+          WHEN 'bug-hunt' THEN 1
+          WHEN 'ai-vs-real' THEN 2
+          ELSE 3
+        END,
+        arena_slug ASC
       LIMIT 1
     ) ar ON TRUE
     INNER JOIN arenas a ON a.slug = ar.arena_slug

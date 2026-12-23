@@ -295,6 +295,9 @@ export function LiveArenaPreview({ activeArena }: LiveArenaPreviewProps) {
           >
             {cfg.runtimeLabel}
           </span>
+          <span className="rounded-full border border-[#FBBF24]/40 bg-[#FBBF24]/15 px-2 py-0.5 text-[0.6875rem] font-semibold leading-none text-[#FDE68A]">
+            Interactive Sample
+          </span>
         </div>
 
         <div className="flex items-center gap-2.5">

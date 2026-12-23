@@ -162,7 +162,7 @@ export function RadarClient({
 
   // Scout Intro form
   const [roleTitle, setRoleTitle] = useState("Senior Systems Engineer");
-  const [compBand, setCompBand] = useState("$185k-$220k");
+  const [compBand, setCompBand] = useState("$180k-$220k");
   const [location, setLocation] = useState("Remote / SF");
   const [message, setMessage] = useState(
     "Reviewed your verified duel splits and integrity record. Sharing our upfront role scope and comp band."
@@ -345,6 +345,29 @@ export function RadarClient({
     }
     return current;
   }, [reel, playheadMs]);
+
+  const { liveCount, sampleCount } = useMemo(() => {
+    let live = 0;
+    let sample = 0;
+    for (const candidate of candidates) {
+      if (isSampleCandidate(candidate, reel, selectedCandidate?.userId)) {
+        sample += 1;
+      } else {
+        live += 1;
+      }
+    }
+    return { liveCount: live, sampleCount: sample };
+  }, [candidates, reel, selectedCandidate?.userId]);
+
+  const countPillLabel = loadingList
+    ? "Refreshing..."
+    : liveCount === 0 && sampleCount > 0
+      ? `${sampleCount} sample profile${sampleCount === 1 ? "" : "s"} (0 live opted-in)`
+      : liveCount > 0
+        ? sampleCount > 0
+          ? `${liveCount} live opted-in · ${sampleCount} sample`
+          : `${liveCount} live opted-in`
+        : "0 live opted-in";
 
   const handleSelectCandidate = (candidate: RadarCandidateRow) => {
     if (selectedCandidate?.userId !== candidate.userId) {
@@ -645,9 +668,7 @@ export function RadarClient({
           ) : null}
 
           <span className="sd-tabular ml-auto self-center rounded-full border border-[#E5E2DC] bg-[#FAF8F5] px-3 py-1 text-xs font-medium text-[#525866]">
-            {loadingList
-              ? "Refreshing..."
-              : `${candidates.length} opted-in ${candidates.length === 1 ? "candidate" : "candidates"}`}
+            {countPillLabel}
           </span>
         </section>
 
@@ -870,7 +891,7 @@ export function RadarClient({
                 ) : reel ? (
                   <>
                     <div className="rounded-xl border border-[#262A34] bg-[#16181D] p-4 text-[#F3F4F6]">
-                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#A0A6B2]">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[#A0A6B2]">
                         <span className="sd-tabular font-semibold">
                           {formatArenaHeader(
                             reel?.arenaSlug ?? selectedCandidate.arenaSlug,
@@ -878,9 +899,19 @@ export function RadarClient({
                           )}{" "}
                           · {reel.elo ?? selectedCandidate.displayElo} ELO
                         </span>
-                        <span className="sd-tabular shrink-0 font-semibold text-[#34D399]">
-                          INTEGRITY {reel.integrityScore.toFixed(2)}
-                        </span>
+                        {reel.receipt.status === "unsigned_seed_ghost" ? (
+                          <span className="sd-tabular shrink-0 font-semibold text-[#FBBF24]">
+                            INTEGRITY {reel.integrityScore.toFixed(2)} · SAMPLE (UNSIGNED)
+                          </span>
+                        ) : reel.receipt.verified ? (
+                          <span className="sd-tabular shrink-0 font-semibold text-[#34D399]">
+                            INTEGRITY {reel.integrityScore.toFixed(2)} · VERIFIED
+                          </span>
+                        ) : (
+                          <span className="sd-tabular shrink-0 font-semibold text-[#A0A6B2]">
+                            INTEGRITY {reel.integrityScore.toFixed(2)}
+                          </span>
+                        )}
                       </div>
 
                       {reel.arenaSlug && reel.arenaSlug !== selectedCandidate.arenaSlug ? (

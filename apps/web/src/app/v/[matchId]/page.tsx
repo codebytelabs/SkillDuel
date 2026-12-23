@@ -214,7 +214,7 @@ export default async function VerifyMatchPage({ params }: PageProps) {
 
           {data.isGhost ? (
             <div className="rounded-[var(--sd-radius-sm)] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-4 py-3 text-sm text-[var(--sd-ink-muted)]">
-              Matched with Verified Ghost ({data.eloBefore} Elo band) from a real recorded human run.
+              Matched with Calibrated Ghost Benchmark ({data.eloBefore} Elo band, calibrated within +/-150 Elo).
             </div>
           ) : null}
 

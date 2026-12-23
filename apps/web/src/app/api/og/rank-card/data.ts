@@ -49,8 +49,21 @@ export interface MatchVerificationBundle {
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const HEX_PREFIX_REGEX = /^[0-9a-f]{6,32}$/i;
+
 export function isValidUuid(value: string): boolean {
   return UUID_REGEX.test(value);
+}
+
+export function isValidMatchLookupId(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (isValidUuid(trimmed)) return true;
+  if (!/^[0-9a-f-]+$/i.test(trimmed) || /^-|-$|--/.test(trimmed)) {
+    return false;
+  }
+  const compact = trimmed.replace(/-/g, "");
+  return HEX_PREFIX_REGEX.test(compact);
 }
 
 export function formatArenaBadge(slug: string): string {
@@ -78,14 +91,14 @@ export function formatSplitMs(ms: number): string {
 
 export function getShortMatchCode(matchId: string): string {
   const compact = matchId.replace(/-/g, "").toLowerCase();
-  if (compact.length <= 8) return compact;
-  return `${compact.slice(0, 2)}${compact.slice(-4)}`;
+  return compact.slice(0, 6);
 }
 
 export function getDemoRankCardData(
   baseUrl = "https://skillduel.xyz"
 ): MatchVerificationBundle {
   const matchId = "40000000-0000-4000-8000-000000000006";
+  const shortCode = getShortMatchCode(matchId);
   const cleanBase = baseUrl.replace(/\/+$/, "");
   return {
     matchId,
@@ -110,8 +123,8 @@ export function getDemoRankCardData(
     receipt: null,
     payload: null,
     pqPreviewDisclosure: null,
-    verifyUrl: `${cleanBase}/v/${matchId}`,
-    shortCode: getShortMatchCode(matchId),
+    verifyUrl: `${cleanBase}/v/${shortCode}`,
+    shortCode,
     isDemo: true,
   };
 }
@@ -170,12 +183,16 @@ function extractReceiptEnvelope(row: DbReceiptRow): {
 }
 
 export async function loadMatchVerificationData(
-  matchId: string,
+  rawId: string,
   baseUrl = "https://skillduel.xyz"
 ): Promise<MatchVerificationBundle | null> {
-  if (!isValidUuid(matchId)) {
+  const trimmed = rawId.trim();
+  if (!isValidMatchLookupId(trimmed)) {
     return null;
   }
+
+  const isFullUuid = isValidUuid(trimmed);
+  const hexPrefix = trimmed.replace(/-/g, "").toLowerCase();
 
   const sql = getSqlClient();
   const rows = await sql<DbMatchRow[]>`
@@ -207,8 +224,11 @@ export async function loadMatchVerificationData(
     ) mp ON true
     LEFT JOIN arena_ratings ar
       ON ar.user_id = mp.user_id AND ar.arena_slug = m.arena_slug
-    WHERE m.id = ${matchId}::uuid
-    LIMIT 1
+    ${
+      isFullUuid
+        ? sql`WHERE m.id = ${trimmed}::uuid LIMIT 1`
+        : sql`WHERE replace(m.id::text, '-', '') LIKE ${hexPrefix + "%"} ORDER BY m.started_at DESC LIMIT 1`
+    }
   `;
 
   const row = rows[0];
@@ -226,7 +246,7 @@ export async function loadMatchVerificationData(
       public_key_b64,
       signed_at
     FROM match_receipts
-    WHERE match_id = ${matchId}::uuid
+    WHERE match_id = ${row.id}::uuid
     LIMIT 1
   `;
 
@@ -308,6 +328,7 @@ export async function loadMatchVerificationData(
   }
 
   const cleanBase = baseUrl.replace(/\/+$/, "");
+  const shortCode = getShortMatchCode(row.id);
 
   return {
     matchId: row.id,
@@ -332,8 +353,8 @@ export async function loadMatchVerificationData(
     receipt,
     payload,
     pqPreviewDisclosure,
-    verifyUrl: `${cleanBase}/v/${row.id}`,
-    shortCode: getShortMatchCode(row.id),
+    verifyUrl: `${cleanBase}/v/${shortCode}`,
+    shortCode,
     isDemo: false,
   };
 }

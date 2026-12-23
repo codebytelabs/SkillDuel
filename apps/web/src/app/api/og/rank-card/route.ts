@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   getDemoRankCardData,
-  isValidUuid,
+  isValidMatchLookupId,
   loadMatchVerificationData,
   type CardFormat,
 } from "./data";
@@ -73,14 +73,14 @@ export async function GET(request: Request): Promise<Response> {
 
   if (!matchId) {
     return NextResponse.json(
-      { error: "Missing matchId query parameter. Pass ?matchId=<uuid> or ?demo=1." },
+      { error: "Missing matchId query parameter. Pass ?matchId=<uuid-or-short-code> or ?demo=1." },
       { status: 400 }
     );
   }
 
-  if (!isValidUuid(matchId)) {
+  if (!isValidMatchLookupId(matchId)) {
     return NextResponse.json(
-      { error: "Invalid matchId format. Expected UUID." },
+      { error: "Invalid matchId format. Expected UUID or 6-32 char hex prefix." },
       { status: 400 }
     );
   }
@@ -93,7 +93,7 @@ export async function GET(request: Request): Promise<Response> {
     );
   }
 
-  const cacheKey = `${matchId}:${format}:${data.receiptState}:${data.payload?.elo_delta ?? 0}:${data.displayElo}`;
+  const cacheKey = `${data.matchId}:${format}:${data.receiptState}:${data.payload?.elo_delta ?? 0}:${data.displayElo}`;
   const cached = pngCache.get(cacheKey);
   if (cached && data.receiptState === "verified") {
     return new Response(new Uint8Array(cached.png), {

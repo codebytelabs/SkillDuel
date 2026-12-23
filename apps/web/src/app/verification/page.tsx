@@ -14,7 +14,7 @@ import { SiteFooter } from "@/components/chrome/SiteFooter";
 export const metadata: Metadata = {
   title: "How Verification & Integrity Work | SkillDuel",
   description:
-    "Server-side deterministic verification, transparent integrity score deductions, Ed25519 Match Proof Receipts, and 8-second Verified Ghost fallback.",
+    "Server-side deterministic verification, transparent integrity score deductions, Ed25519 Match Proof Receipts, and calibrated Ghost fallback.",
 };
 
 const INTEGRITY_DEDUCTIONS = [
@@ -201,7 +201,7 @@ export default function VerificationPage() {
               </div>
             </section>
 
-            {/* Step 4: 8-Second Verified Ghost Fallback */}
+            {/* Step 4: Calibrated Ghost Fallback */}
             <section className="rounded-[24px] border border-[var(--sd-peach-border)] border-b-[4px] bg-[var(--sd-peach-bg)] p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded-full border border-[var(--sd-peach-border)] bg-white px-3 py-1 text-[0.75rem] font-bold text-[var(--sd-peach-ink)]">
@@ -216,18 +216,29 @@ export default function VerificationPage() {
                 className="mt-4 text-[1.45rem] font-extrabold tracking-[-0.025em] text-[var(--sd-ink)]"
                 style={{ fontFamily: "var(--sd-font-display)" }}
               >
-                8-Second Verified Ghost Fallback
+                Calibrated Ghost Fallback
               </h2>
               <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-[1.6] text-[var(--sd-ink-muted)]">
-                Players should never stall in an empty lobby. Live matchmaking searches for an
-                opponent within{" "}
-                <span className="sd-tabular font-bold text-[var(--sd-ink)]">+/-150 Elo</span>. If no
-                live player connects after{" "}
-                <span className="sd-tabular font-bold text-[var(--sd-ink)]">8 seconds</span>, you
-                race a real recorded human timeline clearly disclosed as{" "}
-                <strong className="text-[var(--sd-ink)]">Verified Ghost</strong>. Ghost matches are
-                never disguised as live human players.
+                Players should never stall in an empty lobby. Ghost opponents are always calibrated
+                within{" "}
+                <span className="sd-tabular font-bold text-[var(--sd-ink)]">+/-150 Elo</span> of
+                your ladder rating and are never disguised as live human players.
               </p>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="rounded-[16px] border border-[var(--sd-peach-border)] bg-white/90 px-4 py-3.5 text-[0.875rem] leading-[1.55] text-[var(--sd-ink-muted)]">
+                  <strong className="text-[var(--sd-peach-ink)]">Live Preview:</strong> Duels match
+                  immediately against <strong className="text-[var(--sd-ink)]">Calibrated Ghost Benchmarks</strong>{" "}
+                  calibrated within <span className="sd-tabular font-semibold">+/-150 Elo</span> so
+                  every session starts right away with zero empty rooms.
+                </div>
+                <div className="rounded-[16px] border border-[var(--sd-peach-border)] bg-white/90 px-4 py-3.5 text-[0.875rem] leading-[1.55] text-[var(--sd-ink-muted)]">
+                  <strong className="text-[var(--sd-peach-ink)]">Live Multiplayer Rollout:</strong>{" "}
+                  Real-time 1v1 WebSocket matchmaking on Colyseus searches within{" "}
+                  <span className="sd-tabular font-semibold">+/-150 Elo</span> and falls back to
+                  calibrated ghosts after{" "}
+                  <span className="sd-tabular font-semibold">8 seconds</span>.
+                </div>
+              </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link

@@ -78,7 +78,7 @@ const DIVISIONS: readonly DivisionTier[] = [
 ];
 
 const FAIRNESS_PILLS = [
-  { label: "8s Verified Ghost", icon: Clock, colorClass: "text-[var(--sd-accent-text)]" },
+  { label: "Calibrated Ghost Match", icon: Clock, colorClass: "text-[var(--sd-accent-text)]" },
   { label: "rrweb Integrity >= 0.80", icon: ScanEye, colorClass: "text-[var(--sd-verified)]" },
   { label: "Ed25519 Signed Proof", icon: ShieldCheck, colorClass: "text-[var(--sd-champion)]" },
 ] as const;
@@ -231,7 +231,7 @@ export function DivisionShowcase() {
                     rel="noreferrer"
                     className="text-[0.8125rem] font-semibold text-[var(--sd-ink-muted)] underline decoration-[var(--sd-border-strong)]/25 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[var(--sd-ink)]"
                   >
-                    Inspect Live Receipt
+                    Preview Sample Card (PNG)
                   </a>
 
                   <Link

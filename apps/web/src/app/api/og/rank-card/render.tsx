@@ -413,7 +413,7 @@ function buildCardElement(
             color: "#A0A5B1",
           }}
         >
-          OPPONENT: VERIFIED GHOST (RECORDED HUMAN RUN)
+          OPPONENT: CALIBRATED BENCHMARK GHOST
         </div>
       ) : null}
     </div>

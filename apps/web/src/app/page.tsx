@@ -3,8 +3,8 @@ import {
   ArrowRight,
   Bot,
   CheckCircle2,
+  Info,
   Network,
-  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
@@ -498,7 +498,7 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 items-center gap-4 px-5 py-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.1fr]">
+                <div className="grid grid-cols-1 items-center gap-4 px-5 py-5 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr_1fr]">
                   <div className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
@@ -511,7 +511,7 @@ export default function HomePage() {
                         Candidate #9F4A
                       </div>
                       <div className="sd-tabular text-[0.75rem] text-[var(--sd-ink-muted)]">
-                        sql-speedrun (Open to intros)
+                        SQL Speedrun (Open to intros)
                       </div>
                     </div>
                   </div>
@@ -521,7 +521,7 @@ export default function HomePage() {
                       Verified Rating
                     </div>
                     <div className="sd-tabular text-[0.9375rem] font-bold text-[var(--sd-ink)]">
-                      1842 Elo <span className="text-[var(--sd-champion)]">Master</span>
+                      1842 Elo · <span className="text-[var(--sd-champion)]">Master</span>
                     </div>
                   </div>
 
@@ -538,9 +538,9 @@ export default function HomePage() {
                     <div className="text-[0.75rem] font-medium text-[var(--sd-ink-muted)]">
                       Cryptographic Check
                     </div>
-                    <div className="inline-flex items-center gap-1.5 text-[0.875rem] font-bold text-[var(--sd-verified)]">
-                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                      Ed25519 Verified
+                    <div className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-[#92400E]">
+                      <Info className="h-4 w-4 shrink-0 text-[#B45309]" aria-hidden="true" />
+                      Ed25519 Signed (Live Duels)
                     </div>
                   </div>
 
@@ -553,7 +553,7 @@ export default function HomePage() {
                         className="h-4 w-4 text-[var(--sd-verified)]"
                         aria-hidden="true"
                       />
-                      $185k-$220k
+                      $180k-$220k
                     </div>
                   </div>
                 </div>

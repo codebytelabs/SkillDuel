@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Terminal,
   WifiOff,
+  X,
   XCircle,
 } from "lucide-react";
 import type { IntegrityBreakdownItem } from "@skillduel/anticheat";
@@ -64,6 +65,10 @@ interface SettlementIntegrityDetails {
 
 const MAX_ARENA_MILESTONES = 100;
 
+function roundScore(value: number): number {
+  return Math.round(value * 10_000) / 10_000;
+}
+
 function computeAlignedIntegrityPreview(
   tabBlurCount: number,
   tabBlurTotalMs: number,
@@ -72,11 +77,11 @@ function computeAlignedIntegrityPreview(
   let score = 1.0;
 
   if (tabBlurCount > 0) {
-    score -= Math.min(0.28, tabBlurCount * 0.04);
+    score -= roundScore(Math.min(0.28, tabBlurCount * 0.04));
   }
   if (tabBlurTotalMs > 5_000) {
     const excessRatio = (tabBlurTotalMs - 5_000) / 30_000;
-    score -= Math.min(0.16, excessRatio * 0.16);
+    score -= roundScore(Math.min(0.16, excessRatio * 0.16));
   }
 
   let pastePenalty = 0;
@@ -94,10 +99,10 @@ function computeAlignedIntegrityPreview(
     }
   }
   if (pastePenalty > 0) {
-    score -= Math.min(0.65, pastePenalty);
+    score -= roundScore(Math.min(0.65, pastePenalty));
   }
 
-  return Math.round(Math.max(0, Math.min(1, score)) * 10_000) / 10_000;
+  return roundScore(Math.max(0, Math.min(1, score)));
 }
 
 function getSettlementAccent(arenaSlug: string) {
@@ -219,6 +224,10 @@ export function ArenaWorkbench({
     useState<SettlementIntegrityDetails | null>(null);
   const [copiedCard, setCopiedCard] = useState(false);
   const [livePreviewIntegrity, setLivePreviewIntegrity] = useState(1.0);
+  const [integrityNotice, setIntegrityNotice] = useState<{
+    message: string;
+    severity: "warn" | "danger";
+  } | null>(null);
 
   // Per-stage editor buffers persisted in sessionStorage
   const [buffers, setBuffers] = useState<Record<string, string>>(() => {
@@ -274,13 +283,13 @@ export function ArenaWorkbench({
       blurStartedAtRef.current !== null
         ? Math.max(0, Date.now() - blurStartedAtRef.current)
         : 0;
-    setLivePreviewIntegrity(
-      computeAlignedIntegrityPreview(
-        tabBlurCountRef.current,
-        tabBlurTotalMsRef.current + openBlurMs,
-        pasteBurstsRef.current
-      )
+    const nextScore = computeAlignedIntegrityPreview(
+      tabBlurCountRef.current,
+      tabBlurTotalMsRef.current + openBlurMs,
+      pasteBurstsRef.current
     );
+    setLivePreviewIntegrity(nextScore);
+    return nextScore;
   }, []);
 
   const { telemetry, stopAndCollect } = useArenaRrweb(phase === "active");
@@ -298,22 +307,62 @@ export function ArenaWorkbench({
     arenaMilestonesRef.current = [];
     lastEditMilestoneAtRef.current = 0;
     setLivePreviewIntegrity(1.0);
+    setIntegrityNotice(null);
     recordMilestone("start", 0);
 
-    const onVisibility = () => {
+    const recordTabLeave = () => {
+      if (blurStartedAtRef.current !== null) return;
       const now = Date.now();
-      if (document.hidden) {
-        if (blurStartedAtRef.current === null) {
-          tabBlurCountRef.current += 1;
-        }
-        blurStartedAtRef.current = now;
-        refreshLivePreviewIntegrity();
-      } else if (blurStartedAtRef.current !== null) {
-        tabBlurTotalMsRef.current += Math.max(0, now - blurStartedAtRef.current);
-        blurStartedAtRef.current = null;
-        lastBlurEndedAtRef.current = now;
-        refreshLivePreviewIntegrity();
+      const prevScore = computeAlignedIntegrityPreview(
+        tabBlurCountRef.current,
+        tabBlurTotalMsRef.current,
+        pasteBurstsRef.current
+      );
+      tabBlurCountRef.current += 1;
+      blurStartedAtRef.current = now;
+      const nextScore = refreshLivePreviewIntegrity();
+      const delta = Math.max(0, roundScore(prevScore - nextScore));
+      setIntegrityNotice({
+        severity: nextScore < 0.8 ? "danger" : "warn",
+        message: `Tab switch detected (-${delta.toFixed(2)} Integrity). Live integrity is now ${nextScore.toFixed(2)}. Duels below 0.80 settle as Unrated.`,
+      });
+    };
+
+    const recordTabReturn = () => {
+      if (blurStartedAtRef.current === null || document.hidden) return;
+      const now = Date.now();
+      const prevScore = computeAlignedIntegrityPreview(
+        tabBlurCountRef.current,
+        tabBlurTotalMsRef.current,
+        pasteBurstsRef.current
+      );
+      tabBlurTotalMsRef.current += Math.max(0, now - blurStartedAtRef.current);
+      blurStartedAtRef.current = null;
+      lastBlurEndedAtRef.current = now;
+      const nextScore = refreshLivePreviewIntegrity();
+      if (nextScore < prevScore) {
+        const delta = Math.max(0, roundScore(prevScore - nextScore));
+        setIntegrityNotice({
+          severity: nextScore < 0.8 ? "danger" : "warn",
+          message: `Extended time away detected (-${delta.toFixed(2)} Integrity). Live integrity is now ${nextScore.toFixed(2)}. Duels below 0.80 settle as Unrated.`,
+        });
       }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        recordTabLeave();
+      } else {
+        recordTabReturn();
+      }
+    };
+
+    const onBlur = () => {
+      recordTabLeave();
+    };
+
+    const onFocus = () => {
+      recordTabReturn();
     };
 
     const onPaste = (event: ClipboardEvent) => {
@@ -321,6 +370,15 @@ export function ArenaWorkbench({
       if (!target || !target.closest("#skillduel-arena-root")) return;
       const text = event.clipboardData?.getData("text") ?? "";
       if (text.length >= 30) {
+        const openBlurMs =
+          blurStartedAtRef.current !== null
+            ? Math.max(0, Date.now() - blurStartedAtRef.current)
+            : 0;
+        const prevScore = computeAlignedIntegrityPreview(
+          tabBlurCountRef.current,
+          tabBlurTotalMsRef.current + openBlurMs,
+          pasteBurstsRef.current
+        );
         const elapsedFromBlurMs =
           lastBlurEndedAtRef.current !== null
             ? Math.max(0, Date.now() - lastBlurEndedAtRef.current)
@@ -330,7 +388,13 @@ export function ArenaWorkbench({
           ...(elapsedFromBlurMs !== undefined ? { elapsedFromBlurMs } : {}),
           stageIndex: activeStageIndexRef.current,
         });
-        refreshLivePreviewIntegrity();
+        const nextScore = refreshLivePreviewIntegrity();
+        const delta = Math.max(0, roundScore(prevScore - nextScore));
+        const label = text.length >= 80 ? "Large paste" : "Paste burst";
+        setIntegrityNotice({
+          severity: nextScore < 0.8 ? "danger" : "warn",
+          message: `${label} detected (-${delta.toFixed(2)} Integrity). Live integrity is now ${nextScore.toFixed(2)}; duels below 0.80 settle as Unrated with 0 Elo change.`,
+        });
       }
     };
 
@@ -347,10 +411,14 @@ export function ArenaWorkbench({
     };
 
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("focus", onFocus);
     document.addEventListener("paste", onPaste);
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", onFocus);
       document.removeEventListener("paste", onPaste);
       document.removeEventListener("keydown", onKeyDown);
     };
@@ -479,6 +547,7 @@ export function ArenaWorkbench({
     setSettlementDetails(null);
     setCopiedCard(false);
     setLivePreviewIntegrity(1.0);
+    setIntegrityNotice(null);
     settlingGuardRef.current = false;
   }, [totalDurationMs]);
 
@@ -960,9 +1029,40 @@ export function ArenaWorkbench({
         </div>
       ) : null}
 
-      {/* Transparent Verified Ghost Disclosure Strip */}
-      {phase === "active" && showGhostBanner ? (
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#DDD6FE] bg-[#F3F0FF] px-4 py-1.5 text-[0.75rem] font-medium text-[#4C1D95] sm:px-5">
+      {/* In-Arena Integrity Warning & Transparent Ghost Disclosure Top Strip */}
+      {phase === "active" && integrityNotice ? (
+        <div
+          role="alert"
+          aria-live={integrityNotice.severity === "danger" ? "assertive" : "polite"}
+          className={`flex min-h-[34px] shrink-0 items-center justify-between gap-3 border-b px-4 py-1.5 text-[0.75rem] font-semibold sm:px-5 ${
+            integrityNotice.severity === "danger"
+              ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
+              : "border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]"
+          }`}
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            {integrityNotice.severity === "danger" ? (
+              <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span className="sd-tabular">{integrityNotice.message}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setIntegrityNotice(null)}
+            aria-label="Dismiss integrity warning"
+            className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors ${
+              integrityNotice.severity === "danger"
+                ? "text-[#B91C1C] hover:bg-[#FEE2E2]"
+                : "text-[#92400E] hover:bg-[#FEF3C7]"
+            }`}
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      ) : phase === "active" && showGhostBanner ? (
+        <div className="flex min-h-[34px] shrink-0 items-center justify-between gap-3 border-b border-[#DDD6FE] bg-[#F3F0FF] px-4 py-1.5 text-[0.75rem] font-medium text-[#4C1D95] sm:px-5">
           <span>{ghost.disclosure}</span>
           <button
             type="button"
@@ -1003,7 +1103,7 @@ export function ArenaWorkbench({
 
             <p className="mt-2 text-[0.9375rem] leading-[1.55] text-[#525866]">
               If no live player joins within 8 seconds, you match automatically
-              with a disclosed Verified Ghost human run ({ghost.displayElo} Elo).
+              with a disclosed Calibrated Ghost Benchmark ({ghost.displayElo} Elo, within +/-150 Elo).
             </p>
 
             <div
@@ -1022,7 +1122,7 @@ export function ArenaWorkbench({
                 onClick={startMatchWithGhost}
                 className={`inline-flex h-11 items-center justify-center rounded-xl px-5 text-[0.875rem] font-bold transition-[transform,background-color,color] duration-150 active:translate-y-[1px] active:border-b-[2px] ${theme.ctaClass}`}
               >
-                Start with Verified Ghost Now
+                Start with Calibrated Ghost Now
               </button>
               <span className="sd-tabular text-[0.75rem] font-medium text-[#606776]">
                 Guest session ready

@@ -39,7 +39,7 @@ describe("loadArenaBundle client safety", () => {
       expect(bundle.arena.slug).toBe(slug);
       expect(bundle.stages.length).toBeGreaterThan(0);
       expect(bundle.ghost.isGhost).toBe(true);
-      expect(bundle.ghost.disclosure).toContain("Verified Ghost");
+      expect(bundle.ghost.disclosure).toContain("Calibrated Ghost Benchmark");
 
       const serialized = JSON.stringify(bundle.stages);
       for (const forbidden of FORBIDDEN_CLIENT_KEYS) {

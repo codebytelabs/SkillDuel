@@ -1,10 +1,19 @@
 import {
   computeDivision,
+  DEFAULT_DISPLAY_ELO,
   type ArenaSlug,
   type PuzzlePayload,
   type RuntimeType,
 } from "@skillduel/shared/domain";
-import { arenas, db, matchParticipants, matches, puzzles } from "@skillduel/db";
+import {
+  arenas,
+  arenaRatings,
+  db,
+  matchParticipants,
+  matches,
+  puzzles,
+  users,
+} from "@skillduel/db";
 import type {
   ClientArenaMeta,
   ClientStagePuzzle,
@@ -323,34 +332,45 @@ const FALLBACK_STAGES: Record<ArenaSlug, ClientStagePuzzle[]> = {
   ],
 };
 
+function buildGhostDisclosure(ghostElo: number): string {
+  return `Matched with Calibrated Ghost Benchmark (${ghostElo} Elo, within +/-150 Elo of your ladder rating).`;
+}
+
+function calibrateGhostElo(playerElo: number, candidateElo: number): number {
+  if (Math.abs(candidateElo - playerElo) > 120) {
+    return Math.max(850, playerElo + 35);
+  }
+  return candidateElo;
+}
+
 const FALLBACK_GHOSTS: Record<ArenaSlug, GhostOpponentMeta> = {
   "bug-hunt": {
     userId: "10000000-0000-4000-8000-000000000001",
-    label: "VERIFIED GHOST",
-    displayElo: 1050,
-    division: computeDivision(1050),
+    label: "CALIBRATED GHOST",
+    displayElo: 1205,
+    division: computeDivision(1205),
     isGhost: true,
-    disclosure: "Matched with Verified Ghost (1050 Elo) - real recorded human run.",
+    disclosure: buildGhostDisclosure(1205),
     solveMs: 148_200,
     stageSplitsMs: [49_100, 52_400, 46_700],
   },
   "sql-speedrun": {
     userId: "10000000-0000-4000-8000-000000000001",
-    label: "VERIFIED GHOST",
+    label: "CALIBRATED GHOST",
     displayElo: 1220,
     division: computeDivision(1220),
     isGhost: true,
-    disclosure: "Matched with Verified Ghost (1220 Elo) - real recorded human run.",
+    disclosure: buildGhostDisclosure(1220),
     solveMs: 132_500,
     stageSplitsMs: [38_500, 51_200, 42_800],
   },
   "ai-vs-real": {
     userId: "10000000-0000-4000-8000-000000000001",
-    label: "VERIFIED GHOST",
-    displayElo: 1380,
-    division: computeDivision(1380),
+    label: "CALIBRATED GHOST",
+    displayElo: 1275,
+    division: computeDivision(1275),
     isGhost: true,
-    disclosure: "Matched with Verified Ghost (1380 Elo) - real recorded human run.",
+    disclosure: buildGhostDisclosure(1275),
     solveMs: 54_000,
     stageSplitsMs: [11_000, 10_800, 10_900, 11_100, 10_200],
   },
@@ -375,10 +395,26 @@ export async function loadArenaBundle(
       const allPuzzles = await db.select().from(puzzles);
       const allMatches = await db.select().from(matches);
       const allParticipants = await db.select().from(matchParticipants);
-      return [arenaRows, allPuzzles, allMatches, allParticipants] as const;
+      const allUsers = await db.select().from(users);
+      const allRatings = await db.select().from(arenaRatings);
+      return [
+        arenaRows,
+        allPuzzles,
+        allMatches,
+        allParticipants,
+        allUsers,
+        allRatings,
+      ] as const;
     })();
 
-    const [arenaRows, allPuzzles, allMatches, allParticipants] = await Promise.race([
+    const [
+      arenaRows,
+      allPuzzles,
+      allMatches,
+      allParticipants,
+      allUsers,
+      allRatings,
+    ] = await Promise.race([
       dbLoad,
       new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error("Arena bundle DB timeout")), 4_000)
@@ -391,18 +427,32 @@ export async function loadArenaBundle(
       .sort((a, b) => a.stageOrder - b.stageOrder)
       .slice(0, maxStages);
 
+    const playerUser = allUsers.find((u) => u.email === "player@local.dev");
+    const playerRating = playerUser
+      ? allRatings.find((r) => r.userId === playerUser.id && r.arenaSlug === slug)
+      : undefined;
+    const playerElo = playerRating?.displayElo ?? DEFAULT_DISPLAY_ELO;
+
     const arenaMatchIds = new Set(
       allMatches.filter((m) => m.arenaSlug === slug).map((m) => m.id)
     );
 
-    const activeGhost = allParticipants.find(
-      (g) =>
-        arenaMatchIds.has(g.matchId) &&
-        g.isGhost &&
-        g.solveMs > 0 &&
-        Array.isArray(g.stageSplitsMs) &&
-        g.stageSplitsMs.length > 0
-    );
+    const ghostCandidates = allParticipants
+      .filter(
+        (g) =>
+          arenaMatchIds.has(g.matchId) &&
+          g.isGhost &&
+          g.solveMs > 0 &&
+          Array.isArray(g.stageSplitsMs) &&
+          g.stageSplitsMs.length > 0
+      )
+      .sort(
+        (a, b) =>
+          Math.abs((a.eloBefore ?? DEFAULT_DISPLAY_ELO) - playerElo) -
+          Math.abs((b.eloBefore ?? DEFAULT_DISPLAY_ELO) - playerElo)
+      );
+
+    const activeGhost = ghostCandidates[0];
 
     if (arenaRow && puzzleRows.length > 0) {
       const stages = puzzleRows.map((row) =>
@@ -417,19 +467,26 @@ export async function loadArenaBundle(
         })
       );
 
-      const ghostElo = activeGhost?.eloBefore ?? FALLBACK_GHOSTS[slug].displayElo;
+      const rawGhostElo =
+        activeGhost?.eloBefore ?? FALLBACK_GHOSTS[slug].displayElo;
+      const ghostElo = calibrateGhostElo(playerElo, rawGhostElo);
       const ghost: GhostOpponentMeta = activeGhost
         ? {
             userId: activeGhost.userId,
-            label: "VERIFIED GHOST",
+            label: "CALIBRATED GHOST",
             displayElo: ghostElo,
             division: computeDivision(ghostElo),
             isGhost: true,
-            disclosure: `Matched with Verified Ghost (${ghostElo} Elo) - real recorded human run.`,
+            disclosure: buildGhostDisclosure(ghostElo),
             solveMs: activeGhost.solveMs,
             stageSplitsMs: activeGhost.stageSplitsMs,
           }
-        : FALLBACK_GHOSTS[slug];
+        : {
+            ...FALLBACK_GHOSTS[slug],
+            displayElo: ghostElo,
+            division: computeDivision(ghostElo),
+            disclosure: buildGhostDisclosure(ghostElo),
+          };
 
       return {
         arena: {

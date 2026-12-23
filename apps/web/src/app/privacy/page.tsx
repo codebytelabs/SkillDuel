@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  Clock,
   Database,
   EyeOff,
   Mail,
@@ -16,6 +17,32 @@ export const metadata: Metadata = {
   description:
     "How SkillDuel handles arena-scoped rrweb telemetry, authentication, default-off recruiting visibility, and data deletion requests.",
 };
+
+const RETENTION_SCHEDULE = [
+  {
+    category: "Guest duel replay archives (rrweb)",
+    retention: "Up to 30 days",
+    details: "Deleted automatically after 30 days, or earlier on request.",
+  },
+  {
+    category: "Signed Ed25519 Match Proof Receipts & Rating History",
+    retention: "While account is active",
+    details:
+      "Retained until deletion request so public /v/<id> verification links remain inspectable.",
+  },
+  {
+    category: "Opt-In SkillDuel Scout Reels",
+    retention: "Only while opted in",
+    details:
+      "Visible only while Open to Intros is toggled on in /settings; toggling off immediately removes the profile from /scout.",
+  },
+  {
+    category: "Account & Data Deletion SLA",
+    retention: "Within 7 business days",
+    details:
+      "Requests sent to founder@codebytelabs.com are completed within 7 business days.",
+  },
+] as const;
 
 const QUICK_SUMMARY = [
   {
@@ -218,6 +245,52 @@ export default function PrivacyPage() {
               </div>
             </section>
 
+            <section className="rounded-[24px] border border-[var(--sd-sky-border)] border-b-[4px] bg-[var(--sd-sky-bg)] p-6 sm:p-7">
+              <div className="flex items-start gap-3.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--sd-sky-border)] bg-white text-[var(--sd-sky-ink)]">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2
+                    className="text-[1.25rem] font-extrabold tracking-[-0.02em] text-[var(--sd-ink)]"
+                    style={{ fontFamily: "var(--sd-font-display)" }}
+                  >
+                    4. Data Retention Schedule
+                  </h2>
+                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-[var(--sd-ink-muted)]">
+                    Every category of SkillDuel data follows a clear retention limit and removal
+                    window.
+                  </p>
+                  <div className="mt-4 overflow-x-auto rounded-[18px] border border-[var(--sd-sky-border)] bg-white">
+                    <table className="w-full min-w-[540px] border-collapse text-left text-[0.875rem]">
+                      <thead>
+                        <tr className="border-b border-[var(--sd-sky-border)] bg-[#F5F9FF] text-[0.75rem] uppercase tracking-[0.04em] text-[var(--sd-sky-ink)]">
+                          <th className="px-4 py-3 font-extrabold">Data Category</th>
+                          <th className="px-4 py-3 font-extrabold">Retention Window</th>
+                          <th className="px-4 py-3 font-extrabold">Notes</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--sd-border)]">
+                        {RETENTION_SCHEDULE.map((row) => (
+                          <tr key={row.category}>
+                            <td className="px-4 py-3.5 font-bold text-[var(--sd-ink)]">
+                              {row.category}
+                            </td>
+                            <td className="sd-tabular whitespace-nowrap px-4 py-3.5 font-bold text-[var(--sd-sky-ink)]">
+                              {row.retention}
+                            </td>
+                            <td className="px-4 py-3.5 text-[var(--sd-ink-muted)]">
+                              {row.details}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
             <section className="rounded-[24px] border border-[var(--sd-border)] border-b-[4px] bg-[var(--sd-surface)] p-6 sm:p-7">
               <div className="flex items-start gap-3.5">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--sd-butter-border)] bg-[var(--sd-butter-bg)] text-[var(--sd-butter-ink)]">
@@ -228,7 +301,7 @@ export default function PrivacyPage() {
                     className="text-[1.25rem] font-extrabold tracking-[-0.02em] text-[var(--sd-ink)]"
                     style={{ fontFamily: "var(--sd-font-display)" }}
                   >
-                    4. Data Deletion &amp; Contact
+                    5. Data Deletion &amp; Contact
                   </h2>
                   <p className="mt-2 text-[0.9375rem] leading-[1.6] text-[var(--sd-ink-muted)]">
                     You can request a full export or permanent deletion of your SkillDuel account,
@@ -239,7 +312,8 @@ export default function PrivacyPage() {
                     >
                       founder@codebytelabs.com
                     </a>{" "}
-                    (Codebyte Labs, Singapore).
+                    (Codebyte Labs, Singapore). Requests are completed within{" "}
+                    <strong className="text-[var(--sd-ink)]">7 business days</strong>.
                   </p>
                   <p className="mt-2 text-[0.85rem] leading-[1.5] text-[var(--sd-ink-subtle)]">
                     Include your SkillDuel handle or account email so we can verify ownership before

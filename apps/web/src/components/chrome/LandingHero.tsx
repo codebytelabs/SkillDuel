@@ -121,8 +121,8 @@ export function LandingHero() {
             </h1>
 
             <p className="mt-4 max-w-[42ch] text-[1.0625rem] leading-[1.58] text-[var(--sd-ink-muted)]">
-              Live 1v1 battles in SQL Speedrun, Bug Hunt, and AI vs Real. Play in
-              under 10 seconds with zero signup wall.
+              Timed 3-minute skill duels in SQL Speedrun, Bug Hunt, and AI vs Real. Play
+              immediately against calibrated ghosts in Live Preview.
             </p>
 
             {/* Tactile Pastel Arena Selector: SQL Speedrun | Bug Hunt (default) | AI vs Real */}
@@ -202,7 +202,7 @@ export function LandingHero() {
                 PGlite WASM &lt;50ms
               </span>
               <span className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-1">
-                8s Verified Ghost
+                Calibrated Ghost Match
               </span>
               <span className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-1">
                 Ed25519 Signed
