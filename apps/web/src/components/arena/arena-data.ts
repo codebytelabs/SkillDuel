@@ -370,11 +370,19 @@ export async function loadArenaBundle(
   const maxStages = slug === "ai-vs-real" ? 5 : 3;
 
   try {
-    const [arenaRows, allPuzzles, allMatches, allParticipants] = await Promise.all([
-      db.select().from(arenas),
-      db.select().from(puzzles),
-      db.select().from(matches),
-      db.select().from(matchParticipants),
+    const dbLoad = (async () => {
+      const arenaRows = await db.select().from(arenas);
+      const allPuzzles = await db.select().from(puzzles);
+      const allMatches = await db.select().from(matches);
+      const allParticipants = await db.select().from(matchParticipants);
+      return [arenaRows, allPuzzles, allMatches, allParticipants] as const;
+    })();
+
+    const [arenaRows, allPuzzles, allMatches, allParticipants] = await Promise.race([
+      dbLoad,
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Arena bundle DB timeout")), 4_000)
+      ),
     ]);
 
     const arenaRow = arenaRows.find((a) => a.slug === slug);

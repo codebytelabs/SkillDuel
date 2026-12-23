@@ -23,10 +23,12 @@ export function getSqlClient(): ReturnType<typeof postgres> {
     const isPooled = /:6543\b|pooler\.supabase\.com/i.test(url);
     const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
     globalForDb.__skillduelSql = postgres(url, {
-      max: isServerless ? 3 : 10,
-      idle_timeout: 20,
-      connect_timeout: 15,
+      max: isServerless ? 8 : 10,
+      idle_timeout: isServerless ? 5 : 20,
+      max_lifetime: isServerless ? 60 : undefined,
+      connect_timeout: 5,
       prepare: !isPooled,
+      fetch_types: !isPooled,
       ssl: isLocal ? undefined : "require",
     });
   }
