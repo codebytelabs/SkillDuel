@@ -10,6 +10,7 @@ import {
 import { TopNav } from "@/components/chrome/TopNav";
 import { LandingHero } from "@/components/chrome/LandingHero";
 import { DivisionShowcase } from "@/components/chrome/DivisionShowcase";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 
 const COMING_NEXT_ARENAS = [
   {
@@ -142,7 +143,7 @@ export default function HomePage() {
                       12s rounds (Mobile Ready)
                     </span>
                     <span className="sd-tabular text-[0.75rem] font-semibold text-[var(--sd-ink-muted)]">
-                      120s / 5 Rounds
+                      120s / 10 Rounds
                     </span>
                   </div>
 
@@ -311,6 +312,139 @@ export default function HomePage() {
         {/* Section 3: Earned Divisions & Satori Calibration Slip */}
         <DivisionShowcase />
 
+        {/* Verification Link Strip (aligned right beneath the Divisions band) */}
+        <div
+          data-surface="concrete"
+          className="bg-[var(--sd-bg)] text-[var(--sd-ink)]"
+        >
+          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-end gap-x-5 gap-y-2 px-4 pb-2 sm:px-6 lg:px-8">
+            <Link
+              href="/arena/bug-hunt?mode=daily"
+              className="text-[0.8125rem] font-extrabold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/40 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#9A3412]"
+            >
+              Play to Earn Yours
+            </Link>
+            <Link
+              href="/verification"
+              className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-[var(--sd-verified)] underline decoration-[var(--sd-verified)]/35 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#065F46]"
+            >
+              <span>How verification works</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-[var(--sd-dur-fast)] ease-[var(--sd-ease-out)] group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
+
+        {/* Section 3.5: Transparent Pricing & Live Preview */}
+        <section
+          data-surface="concrete"
+          aria-labelledby="pricing-heading"
+          className="bg-[var(--sd-bg)] text-[var(--sd-ink)]"
+        >
+          <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 pb-5">
+              <h2
+                id="pricing-heading"
+                className="text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[var(--sd-ink)]"
+                style={{ fontFamily: "var(--sd-font-display)" }}
+              >
+                Transparent Pricing &amp; Live Preview
+              </h2>
+              <span className="sd-tabular rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1 text-[0.75rem] font-bold text-[var(--sd-ink-muted)]">
+                Zero card charges during Live Preview
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {/* Card 1: Players (Soft Mint) */}
+              <article className="flex flex-col justify-between rounded-[24px] border border-[var(--sd-mint-border)] border-b-[4px] bg-[var(--sd-mint-bg)] p-6">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="sd-tabular rounded-full border border-[var(--sd-mint-border)] bg-white px-3 py-1 text-[0.75rem] font-bold text-[var(--sd-mint-ink)]">
+                      Free During Live Preview
+                    </span>
+                    <span className="sd-tabular text-[0.75rem] font-bold text-[var(--sd-ink-muted)]">
+                      Planned Pro: $9/mo
+                    </span>
+                  </div>
+
+                  <h3
+                    className="mt-4 text-[1.35rem] font-extrabold tracking-[-0.02em] text-[var(--sd-ink)]"
+                    style={{ fontFamily: "var(--sd-font-display)" }}
+                  >
+                    Players
+                  </h3>
+                  <p className="mt-2 text-[0.9rem] leading-[1.58] text-[var(--sd-ink-muted)]">
+                    Unlimited Daily Duels, live 3-minute ladders, server-verified OpenSkill
+                    Elo, and signed Ed25519 Match Proof Receipts. Subscription-only model
+                    with zero player cash wagers and zero pay-to-win.
+                  </p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span className="sd-tabular text-[0.8125rem] font-extrabold text-[var(--sd-mint-ink)]">
+                    $0 today
+                  </span>
+                  <Link
+                    href="/arena"
+                    className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-extrabold text-[var(--sd-ink)] underline decoration-[var(--sd-mint-border)] underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[var(--sd-mint-ink)]"
+                  >
+                    <span>Start playing free</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-[var(--sd-dur-fast)] ease-[var(--sd-ease-out)] group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </article>
+
+              {/* Card 2: Hiring Teams / SkillDuel Scout (Soft Lavender) */}
+              <article className="flex flex-col justify-between rounded-[24px] border border-[var(--sd-lavender-border)] border-b-[4px] bg-[var(--sd-lavender-bg)] p-6">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="sd-tabular rounded-full border border-[var(--sd-lavender-border)] bg-white px-3 py-1 text-[0.75rem] font-bold text-[var(--sd-lavender-ink)]">
+                      $0 Today · Early Access
+                    </span>
+                    <span className="sd-tabular text-[0.75rem] font-bold text-[var(--sd-ink-muted)]">
+                      Planned: $499/mo Starter · $1,299/mo Growth
+                    </span>
+                  </div>
+
+                  <h3
+                    className="mt-4 text-[1.35rem] font-extrabold tracking-[-0.02em] text-[var(--sd-ink)]"
+                    style={{ fontFamily: "var(--sd-font-display)" }}
+                  >
+                    Hiring Teams / SkillDuel Scout
+                  </h3>
+                  <p className="mt-2 text-[0.9rem] leading-[1.58] text-[var(--sd-ink-muted)]">
+                    Filter opted-in Champions, watch 30s accelerated Skill Reels, verify
+                    Ed25519 receipts, and send double-opt-in Scout Intros with upfront
+                    compensation bands. Zero card charges during Live Preview.
+                  </p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span className="sd-tabular text-[0.8125rem] font-extrabold text-[var(--sd-lavender-ink)]">
+                    $0 today · No card required
+                  </span>
+                  <Link
+                    href="/scout"
+                    className="group inline-flex items-center gap-1.5 text-[0.8125rem] font-extrabold text-[var(--sd-ink)] underline decoration-[var(--sd-lavender-border)] underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[var(--sd-lavender-ink)]"
+                  >
+                    <span>Explore Scout preview</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-[var(--sd-dur-fast)] ease-[var(--sd-ease-out)] group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         {/* Section 4: Soft Lavender Mist SkillDuel Scout Band */}
         <section
           data-surface="concrete"
@@ -429,35 +563,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer
-        data-surface="concrete"
-        className="border-t border-[var(--sd-border)] bg-[var(--sd-bg)] text-[var(--sd-ink-muted)]"
-      >
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 px-4 py-8 text-[0.8125rem] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span
-              className="font-extrabold text-[var(--sd-ink)]"
-              style={{ fontFamily: "var(--sd-font-display)" }}
-            >
-              SkillDuel
-            </span>
-            <span className="sd-tabular">skillduel.xyz</span>
-            <span>Subscription-only competition. Zero player cash wagers.</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 font-semibold">
-            <Link href="/arena" className="transition-colors hover:text-[var(--sd-ink)]">
-              Arenas
-            </Link>
-            <Link href="/scout" className="transition-colors hover:text-[var(--sd-ink)]">
-              Hire Talent
-            </Link>
-            <Link href="/settings" className="transition-colors hover:text-[var(--sd-ink)]">
-              Settings
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

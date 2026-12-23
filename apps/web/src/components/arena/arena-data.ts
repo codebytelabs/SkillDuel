@@ -127,7 +127,7 @@ const FALLBACK_ARENAS: Record<ArenaSlug, Omit<ClientArenaMeta, "isDaily">> = {
     title: "AI vs Real",
     runtimeType: "forensics-media",
     durationSec: 120,
-    stageCount: 5,
+    stageCount: 10, // 12s/round · 120s total
   },
 };
 
@@ -367,7 +367,7 @@ export async function loadArenaBundle(
   slug: ArenaSlug,
   isDaily: boolean
 ): Promise<LoadedArenaBundle> {
-  const maxStages = slug === "ai-vs-real" ? 5 : 3;
+  const maxStages = slug === "ai-vs-real" ? 10 : 3;
 
   try {
     const dbLoad = (async () => {

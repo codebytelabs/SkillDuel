@@ -76,7 +76,7 @@ const PREVIEW_CONFIG: Record<ArenaSlug, PreviewConfig> = {
     runtimeLabel: "Forensics 12s",
     runtimeShort: "Optical artifact check",
     clock: "00:12.0",
-    stageLabel: "Round 3 of 5",
+    stageLabel: "Round 3 of 10",
     leftNote: "Reticle locked (0.64, 0.42)",
     rightNote: "Verified Ghost timeline",
     runLabel: "Pin Artifact",

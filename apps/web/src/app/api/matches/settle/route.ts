@@ -70,6 +70,10 @@ function getPgErrorCode(error: unknown): string | undefined {
   return typeof cause?.code === "string" ? cause.code : undefined;
 }
 
+function roundPenalty(value: number): number {
+  return Math.round(value * 10_000) / 10_000;
+}
+
 export async function POST(request: Request): Promise<NextResponse> {
   let rawJson: unknown;
   try {
@@ -200,6 +204,20 @@ export async function POST(request: Request): Promise<NextResponse> {
     anyTampered && !integrity.flags.includes("TAMPER_DETECTED")
       ? [...integrity.flags, "TAMPER_DETECTED"]
       : integrity.flags;
+  const effectiveBreakdown = anyTampered
+    ? [
+        ...integrity.breakdown,
+        {
+          code: "TAMPER_DETECTED",
+          label: "Server Verification",
+          delta: -roundPenalty(
+            Math.max(0, integrity.integrityScore - effectiveIntegrityScore)
+          ),
+          detail:
+            "Claimed submission result did not match server-verified output.",
+        },
+      ]
+    : integrity.breakdown;
   const effectiveExplanation = anyTampered
     ? "Server verification detected a tampered or spoofed submission claim. This Duel settled as Unrated with zero Elo change and no signed receipt."
     : integrity.explanation;
@@ -252,10 +270,9 @@ export async function POST(request: Request): Promise<NextResponse> {
     let receiptHash: string | null = null;
     const firstExpectedHash = verificationResults[0]?.expectedHash ?? null;
     if (
-      settlement.status === "verified" &&
       !anyTampered &&
-      allVerified &&
-      firstExpectedHash
+      firstExpectedHash &&
+      (allVerified || verifiedStageCount > 0)
     ) {
       try {
         const signed = await signMatchReceipt({
@@ -265,6 +282,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           solve_ms: totalSolveMs,
           elo_delta: primaryPlayer.eloDelta,
           integrity_score: effectiveIntegrityScore,
+          rated: settlement.rated,
           stage_splits_ms: stageSplitsMs,
         });
         receiptSigned = true;
@@ -282,6 +300,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         rated: settlement.rated,
         integrityScore: effectiveIntegrityScore,
         integrityThreshold: integrity.threshold,
+        integrityBreakdown: effectiveBreakdown,
         flags: effectiveFlags,
         explanation: effectiveExplanation,
         displayEloBefore: primaryPlayer.displayEloBefore,

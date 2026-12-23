@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock, Code2, Cpu, Database, Eye, Layers, TrendingUp } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 
 const ARENAS = [
   {
@@ -46,9 +47,9 @@ const ARENAS = [
     title: "AI vs Real Forensics",
     duration: "120s",
     runtime: "forensics-media",
-    stages: "5 Rounds",
+    stages: "10 Rounds",
     description:
-      "Audit lighting, reflections, and synthetic artifacts across 12-second forensics rounds. Tap directly on the image to pin evidence.",
+      "Audit lighting, reflections, and synthetic artifacts across 10 rounds (12s/round · 120s total). Tap directly on the image to pin evidence.",
     cardClass:
       "border-[#FED7AA] bg-[#FFF1EB] border-b-[4px] border-b-[#FDBA74]",
     pillClass: "border-[#FED7AA] bg-white/85 text-[#9A3412]",
@@ -256,6 +257,7 @@ export default function ArenaPickerPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

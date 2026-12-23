@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { ShieldAlert, ShieldCheck, ShieldQuestion, ArrowLeft } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ShieldAlert,
+  ShieldCheck,
+  ShieldQuestion,
+} from "lucide-react";
+import { TopNav } from "@/components/chrome/TopNav";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 import {
   formatSplitMs,
   loadMatchVerificationData,
@@ -50,46 +58,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-function LogoMark() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 100 100"
-      width={24}
-      height={24}
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="M32 16H64L55 27H37L27 37V55L16 64V32L32 16Z" fill="#111214" />
-      <path d="M68 84H36L45 73H63L73 63V45L84 36V68L68 84Z" fill="#111214" />
-      <path d="M77 15L85 23L23 85L15 77L77 15Z" fill="#FF4D00" />
-    </svg>
-  );
-}
-
 export default async function VerifyMatchPage({ params }: PageProps) {
   const { matchId } = await params;
   const data = await loadMatchVerificationData(matchId);
 
   if (!data) {
     return (
-      <main
+      <div
         data-surface="concrete"
         className="min-h-screen bg-[var(--sd-bg)] text-[var(--sd-ink)]"
       >
-        <div className="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-12 sm:px-6">
-          <header className="flex items-center justify-between border-b border-[var(--sd-border)] pb-4">
-            <a href="/" className="inline-flex items-center gap-2.5">
-              <LogoMark />
-              <span
-                className="text-lg font-bold tracking-[-0.025em]"
-                style={{ fontFamily: "var(--sd-font-display)" }}
-              >
-                SkillDuel
-              </span>
-            </a>
-          </header>
-
+        <TopNav variant="light" />
+        <main className="mx-auto flex max-w-[1280px] flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8">
           <section className="rounded-[var(--sd-radius-md)] border border-[var(--sd-border)] bg-[var(--sd-surface)] p-6 sm:p-8">
             <h1
               className="text-2xl font-bold tracking-[-0.025em] text-[var(--sd-ink)]"
@@ -120,8 +100,8 @@ export default async function VerifyMatchPage({ params }: PageProps) {
               </a>
             </div>
           </section>
-        </div>
-      </main>
+        </main>
+      </div>
     );
   }
 
@@ -173,35 +153,12 @@ export default async function VerifyMatchPage({ params }: PageProps) {
   };
 
   return (
-    <main
+    <div
       data-surface="concrete"
       className="min-h-screen bg-[var(--sd-bg)] text-[var(--sd-ink)]"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--sd-border)] pb-4">
-          <a href="/" className="inline-flex items-center gap-2.5">
-            <LogoMark />
-            <span
-              className="text-lg font-bold tracking-[-0.025em]"
-              style={{ fontFamily: "var(--sd-font-display)" }}
-            >
-              SkillDuel
-            </span>
-          </a>
-
-          <nav className="flex items-center gap-4 text-sm text-[var(--sd-ink-muted)]">
-            <a href="/" className="hover:text-[var(--sd-ink)]">
-              Arenas
-            </a>
-            <a
-              href={`/arena/${data.arenaSlug}`}
-              className="font-medium text-[var(--sd-ink)] hover:text-[var(--sd-accent-text)]"
-            >
-              Enter {data.arenaTitle}
-            </a>
-          </nav>
-        </header>
-
+      <TopNav variant="light" />
+      <main className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <section className="flex flex-col gap-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex flex-col gap-1">
@@ -211,11 +168,19 @@ export default async function VerifyMatchPage({ params }: PageProps) {
               >
                 {data.arenaTitle} Verification
               </h1>
-              <p className="text-sm text-[var(--sd-ink-muted)]">
-                Match ID{" "}
-                <span className="sd-tabular font-medium text-[var(--sd-ink)]">
-                  {data.matchId}
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--sd-ink-muted)]">
+                <span>
+                  Match ID{" "}
+                  <span className="sd-tabular font-medium text-[var(--sd-ink)]">
+                    {data.matchId}
+                  </span>
                 </span>
+                <a
+                  href={`/arena/${data.arenaSlug}`}
+                  className="font-medium text-[var(--sd-ink)] underline underline-offset-2 hover:text-[var(--sd-accent-text)]"
+                >
+                  Enter {data.arenaTitle}
+                </a>
               </p>
             </div>
 
@@ -234,7 +199,16 @@ export default async function VerifyMatchPage({ params }: PageProps) {
 
           {!data.rated ? (
             <div className="rounded-[var(--sd-radius-sm)] border border-[var(--sd-danger)] bg-[var(--sd-surface)] px-4 py-3 text-sm text-[var(--sd-danger)]">
-              Integrity score {data.integrityScore.toFixed(2)} (below 0.80 threshold). Match recorded as Unrated; opponent Elo unchanged.
+              <p>
+                Integrity score {data.integrityScore.toFixed(2)} (below 0.80 threshold). Matches scoring below 0.80 Integrity settle as Unrated with 0 Elo change so no player is unfairly penalized on a first flag.
+              </p>
+              <a
+                href="/verification"
+                className="mt-2 inline-flex items-center gap-1.5 font-semibold text-[var(--sd-ink)] underline underline-offset-2 hover:text-[var(--sd-accent-text)]"
+              >
+                <span>See how Integrity Scoring works</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           ) : null}
 
@@ -353,7 +327,8 @@ export default async function VerifyMatchPage({ params }: PageProps) {
             </pre>
           </div>
         </details>
-      </div>
-    </main>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

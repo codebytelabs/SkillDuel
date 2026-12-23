@@ -133,6 +133,6 @@
   </g>
 
   <line x1="24" y1="548" x2="936" y2="548" stroke="#2B303B" stroke-width="1"/>
-  <text x="44" y="566" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">FIXTURE: CASE-05  |  CHECK: RADIAL TICK PITCH &amp; COLLAR WEAR  |  DIV: 60</text>
+  <text x="44" y="566" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">CASE-05  |  CHECK: RADIAL TICK PITCH &amp; COLLAR WEAR  |  DIV: 60</text>
   <text x="916" y="566" text-anchor="end" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">RES: 960x600</text>
 </svg>

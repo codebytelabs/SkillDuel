@@ -1,17 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
+  AlertTriangle,
+  Check,
   CheckCircle2,
   Circle,
   Clock,
+  Copy,
+  ExternalLink,
   Play,
+  RotateCcw,
   Send,
+  ShieldAlert,
   ShieldCheck,
   Terminal,
   WifiOff,
   XCircle,
 } from "lucide-react";
+import type { IntegrityBreakdownItem } from "@skillduel/anticheat";
 import {
   computeDivision,
   DEFAULT_DISPLAY_ELO,
@@ -21,10 +29,10 @@ import {
 } from "@skillduel/shared/domain";
 import { SplitSectorHud } from "./SplitSectorHud";
 import { ForensicsRunner } from "./ForensicsRunner";
-import { SettlementPanel } from "./SettlementPanel";
 import { runBugHuntInWorker } from "./js-worker-runner";
 import { useArenaRrweb } from "./useArenaRrweb";
 import {
+  formatChrono,
   formatQueueSeconds,
   type ClientArenaMeta,
   type ClientForensicsStage,
@@ -35,6 +43,90 @@ import {
   type SqlResultTable,
   type TestAssertionResult,
 } from "./types";
+
+interface ArenaMilestoneEvent {
+  type: 5;
+  timestamp: number;
+  data: {
+    tag: "arena_milestone";
+    stage: number;
+    action: string;
+  };
+}
+
+interface SettlementIntegrityDetails {
+  flags: string[];
+  breakdown: IntegrityBreakdownItem[];
+  explanation: string | null;
+  receiptSigned: boolean;
+  receiptUrl: string | null;
+}
+
+const MAX_ARENA_MILESTONES = 100;
+
+function computeAlignedIntegrityPreview(
+  tabBlurCount: number,
+  tabBlurTotalMs: number,
+  pasteBursts: Array<{ chars: number; elapsedFromBlurMs?: number; stageIndex: number }>
+): number {
+  let score = 1.0;
+
+  if (tabBlurCount > 0) {
+    score -= Math.min(0.28, tabBlurCount * 0.04);
+  }
+  if (tabBlurTotalMs > 5_000) {
+    const excessRatio = (tabBlurTotalMs - 5_000) / 30_000;
+    score -= Math.min(0.16, excessRatio * 0.16);
+  }
+
+  let pastePenalty = 0;
+  for (const burst of pasteBursts) {
+    if (burst.chars >= 80) {
+      pastePenalty += 0.22;
+      if (burst.chars >= 180) {
+        pastePenalty += 0.08;
+      }
+      if (burst.elapsedFromBlurMs !== undefined && burst.elapsedFromBlurMs <= 5_000) {
+        pastePenalty += 0.16;
+      }
+    } else if (burst.chars >= 30) {
+      pastePenalty += 0.05;
+    }
+  }
+  if (pastePenalty > 0) {
+    score -= Math.min(0.65, pastePenalty);
+  }
+
+  return Math.round(Math.max(0, Math.min(1, score)) * 10_000) / 10_000;
+}
+
+function getSettlementAccent(arenaSlug: string) {
+  if (arenaSlug === "bug-hunt") {
+    return {
+      stripBg: "bg-[#EBF9F2] border-[#A7F3D0]",
+      badgeText: "text-[#065F46]",
+      notch: "bg-[#10B981]",
+      primaryBtn:
+        "border-b-[3px] border-[#059669] bg-[#10B981] text-[#06130E] hover:bg-[#059669] hover:text-white",
+    };
+  }
+  if (arenaSlug === "sql-speedrun") {
+    return {
+      stripBg: "bg-[#EEF4FF] border-[#BFDBFE]",
+      badgeText: "text-[#1E40AF]",
+      notch: "bg-[#2563EB]",
+      primaryBtn:
+        "border-b-[3px] border-[#1D4ED8] bg-[#2563EB] text-white hover:bg-[#1D4ED8]",
+    };
+  }
+  return {
+    stripBg: "bg-[#FFF1EB] border-[#FED7AA]",
+    badgeText: "text-[#9A3412]",
+    notch: "bg-[#FF5A2C]",
+    primaryBtn:
+      "border-b-[3px] border-[#C23B15] bg-[#FF5A2C] text-[#111214] hover:bg-[#E84D20]",
+  };
+}
 
 interface ArenaWorkbenchProps {
   arena: ClientArenaMeta;
@@ -123,6 +215,10 @@ export function ArenaWorkbench({
   const [reconnectGraceMs, setReconnectGraceMs] = useState<number | null>(null);
   const [syncLatencyMs, setSyncLatencyMs] = useState<number | null>(null);
   const [settlement, setSettlement] = useState<SettlementSummary | null>(null);
+  const [settlementDetails, setSettlementDetails] =
+    useState<SettlementIntegrityDetails | null>(null);
+  const [copiedCard, setCopiedCard] = useState(false);
+  const [livePreviewIntegrity, setLivePreviewIntegrity] = useState(1.0);
 
   // Per-stage editor buffers persisted in sessionStorage
   const [buffers, setBuffers] = useState<Record<string, string>>(() => {
@@ -148,14 +244,44 @@ export function ArenaWorkbench({
   const settlingGuardRef = useRef(false);
   const blurStartedAtRef = useRef<number | null>(null);
   const lastBlurEndedAtRef = useRef<number | null>(null);
+  const tabBlurCountRef = useRef(0);
   const tabBlurTotalMsRef = useRef(0);
   const pasteBurstsRef = useRef<
     Array<{ chars: number; elapsedFromBlurMs?: number; stageIndex: number }>
   >([]);
   const keystrokeIntervalsRef = useRef<number[]>([]);
   const lastKeystrokeAtRef = useRef<number | null>(null);
+  const arenaMilestonesRef = useRef<ArenaMilestoneEvent[]>([]);
+  const lastEditMilestoneAtRef = useRef(0);
   const activeStageIndexRef = useRef(0);
   activeStageIndexRef.current = activeStageIndex;
+
+  const recordMilestone = useCallback((action: string, stageOverride?: number) => {
+    if (arenaMilestonesRef.current.length >= MAX_ARENA_MILESTONES) return;
+    arenaMilestonesRef.current.push({
+      type: 5,
+      timestamp: Date.now(),
+      data: {
+        tag: "arena_milestone",
+        stage: stageOverride ?? activeStageIndexRef.current,
+        action,
+      },
+    });
+  }, []);
+
+  const refreshLivePreviewIntegrity = useCallback(() => {
+    const openBlurMs =
+      blurStartedAtRef.current !== null
+        ? Math.max(0, Date.now() - blurStartedAtRef.current)
+        : 0;
+    setLivePreviewIntegrity(
+      computeAlignedIntegrityPreview(
+        tabBlurCountRef.current,
+        tabBlurTotalMsRef.current + openBlurMs,
+        pasteBurstsRef.current
+      )
+    );
+  }, []);
 
   const { telemetry, stopAndCollect } = useArenaRrweb(phase === "active");
 
@@ -164,19 +290,29 @@ export function ArenaWorkbench({
     if (phase !== "active") return;
     blurStartedAtRef.current = null;
     lastBlurEndedAtRef.current = null;
+    tabBlurCountRef.current = 0;
     tabBlurTotalMsRef.current = 0;
     pasteBurstsRef.current = [];
     keystrokeIntervalsRef.current = [];
     lastKeystrokeAtRef.current = null;
+    arenaMilestonesRef.current = [];
+    lastEditMilestoneAtRef.current = 0;
+    setLivePreviewIntegrity(1.0);
+    recordMilestone("start", 0);
 
     const onVisibility = () => {
       const now = Date.now();
       if (document.hidden) {
+        if (blurStartedAtRef.current === null) {
+          tabBlurCountRef.current += 1;
+        }
         blurStartedAtRef.current = now;
+        refreshLivePreviewIntegrity();
       } else if (blurStartedAtRef.current !== null) {
         tabBlurTotalMsRef.current += Math.max(0, now - blurStartedAtRef.current);
         blurStartedAtRef.current = null;
         lastBlurEndedAtRef.current = now;
+        refreshLivePreviewIntegrity();
       }
     };
 
@@ -194,6 +330,7 @@ export function ArenaWorkbench({
           ...(elapsedFromBlurMs !== undefined ? { elapsedFromBlurMs } : {}),
           stageIndex: activeStageIndexRef.current,
         });
+        refreshLivePreviewIntegrity();
       }
     };
 
@@ -217,7 +354,7 @@ export function ArenaWorkbench({
       document.removeEventListener("paste", onPaste);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [phase]);
+  }, [phase, recordMilestone, refreshLivePreviewIntegrity]);
 
   const activeStage = stages[activeStageIndex];
   const currentBuffer = activeStage ? buffers[activeStage.id] ?? "" : "";
@@ -248,6 +385,11 @@ export function ArenaWorkbench({
   // Persist editor changes in sessionStorage so refresh never wipes work
   const handleBufferChange = (stageId: string, value: string) => {
     setBuffers((prev) => ({ ...prev, [stageId]: value }));
+    const now = Date.now();
+    if (now - lastEditMilestoneAtRef.current >= 500) {
+      lastEditMilestoneAtRef.current = now;
+      recordMilestone("edit");
+    }
     if (typeof window !== "undefined") {
       try {
         window.sessionStorage.setItem(`sd_buf_${arena.slug}_${stageId}`, value);
@@ -334,6 +476,9 @@ export function ArenaWorkbench({
     setSqlResult(null);
     setStageStatusNote(null);
     setSettlement(null);
+    setSettlementDetails(null);
+    setCopiedCard(false);
+    setLivePreviewIntegrity(1.0);
     settlingGuardRef.current = false;
   }, [totalDurationMs]);
 
@@ -371,7 +516,12 @@ export function ArenaWorkbench({
       settlingGuardRef.current = true;
       setPhase("settling");
 
-      const rrwebEvents = stopAndCollect();
+      const capturedRrweb = stopAndCollect();
+      recordMilestone("settle");
+      const rrwebEvents =
+        capturedRrweb.length >= 3
+          ? capturedRrweb
+          : [...capturedRrweb, ...arenaMilestonesRef.current];
       const totalSolveMs =
         finalSplits.reduce((sum, s) => sum + s, 0) ||
         (matchStartMs ? Math.max(0, Date.now() - matchStartMs) : totalDurationMs);
@@ -382,6 +532,10 @@ export function ArenaWorkbench({
           ? Math.max(0, Date.now() - blurStartedAtRef.current)
           : 0;
       const tabBlurTotalMs = tabBlurTotalMsRef.current + openBlurMs;
+      const alignedTabBlurCount = Math.max(
+        telemetry.tabSwitches,
+        tabBlurCountRef.current
+      );
 
       if (finalSubmissions.length > 0) {
         try {
@@ -398,7 +552,7 @@ export function ArenaWorkbench({
               submissions: finalSubmissions,
               telemetry: {
                 arenaRootSelector: "#skillduel-arena-root",
-                tabBlurCount: telemetry.tabSwitches,
+                tabBlurCount: alignedTabBlurCount,
                 tabBlurTotalMs,
                 pasteBursts: pasteBurstsRef.current,
                 keystrokeIntervalsMs: keystrokeIntervalsRef.current,
@@ -419,6 +573,8 @@ export function ArenaWorkbench({
               eloDelta?: number;
               division?: Division;
               integrityScore?: number;
+              integrityBreakdown?: IntegrityBreakdownItem[];
+              flags?: string[];
               solveMs?: number;
               verified?: boolean;
               receiptSigned?: boolean;
@@ -432,16 +588,25 @@ export function ArenaWorkbench({
             const isRated = Boolean(data.rated) && data.status !== "unrated";
             const settledSolveMs = data.solveMs ?? totalSolveMs;
             const eloDelta = data.eloDelta ?? 0;
-            const receiptPath =
-              data.receiptSigned && data.receiptUrl ? data.receiptUrl : null;
+            const receiptUrl = data.receiptUrl ?? null;
+            const receiptSigned = Boolean(data.receiptSigned);
             const rankCardNote =
-              data.receiptSigned && data.rankCardUrl
+              receiptSigned && data.rankCardUrl
                 ? `Rank card PNG: ${data.rankCardUrl}`
                 : !isVerified
                   ? data.explanation ??
                     "Submission failed server verification. Rating was not modified."
                   : null;
 
+            setSettlementDetails({
+              flags: Array.isArray(data.flags) ? data.flags : [],
+              breakdown: Array.isArray(data.integrityBreakdown)
+                ? data.integrityBreakdown
+                : [],
+              explanation: data.explanation ?? null,
+              receiptSigned,
+              receiptUrl,
+            });
             setSettlement({
               matchId,
               arenaSlug: arena.slug,
@@ -451,14 +616,14 @@ export function ArenaWorkbench({
               eloAfter,
               eloDelta,
               division: data.division ?? computeDivision(eloAfter),
-              integrityScore: data.integrityScore ?? telemetry.previewIntegrity,
+              integrityScore: data.integrityScore ?? livePreviewIntegrity,
               solveMs: settledSolveMs,
               stageSplitsMs: finalSplits.length > 0 ? finalSplits : [settledSolveMs],
               isGhostOpponent: true,
               opponentElo: ghost.displayElo,
               opponentDisclosure: ghost.disclosure,
               serverVerified: isVerified,
-              receiptPath,
+              receiptPath: receiptUrl,
               note: forcedReason ?? rankCardNote,
             });
             setPhase("settled");
@@ -469,6 +634,14 @@ export function ArenaWorkbench({
         }
       }
 
+      setSettlementDetails({
+        flags: [],
+        breakdown: [],
+        explanation:
+          "Server settlement endpoint unavailable. Rating was not modified.",
+        receiptSigned: false,
+        receiptUrl: null,
+      });
       setSettlement({
         matchId: fallbackMatchId,
         arenaSlug: arena.slug,
@@ -478,7 +651,7 @@ export function ArenaWorkbench({
         eloAfter: DEFAULT_PLAYER_ELO,
         eloDelta: 0,
         division: computeDivision(DEFAULT_PLAYER_ELO),
-        integrityScore: telemetry.previewIntegrity,
+        integrityScore: livePreviewIntegrity,
         solveMs: totalSolveMs,
         stageSplitsMs: finalSplits.length > 0 ? finalSplits : [totalSolveMs],
         isGhostOpponent: true,
@@ -500,9 +673,10 @@ export function ArenaWorkbench({
       ghost.solveMs,
       ghost.stageSplitsMs,
       ghost.userId,
+      livePreviewIntegrity,
       matchStartMs,
+      recordMilestone,
       stopAndCollect,
-      telemetry.previewIntegrity,
       telemetry.tabSwitches,
       totalDurationMs,
     ]
@@ -553,6 +727,7 @@ export function ArenaWorkbench({
     if (!activeStage || running || phase !== "active") return;
     setRunning(true);
     setStageStatusNote(null);
+    recordMilestone("run");
 
     if (activeStage.kind === "bug-hunt") {
       const { results, consoleLog } = await runBugHuntInWorker(
@@ -629,6 +804,7 @@ export function ArenaWorkbench({
 
     setSubmitting(true);
     setStageStatusNote(null);
+    recordMilestone("submit");
 
     if (activeStage.kind === "bug-hunt") {
       const { results, consoleLog } = await runBugHuntInWorker(
@@ -685,6 +861,7 @@ export function ArenaWorkbench({
     stages.length,
     submissions,
     submitting,
+    recordMilestone,
   ]);
 
   // Global Cmd+Enter / Ctrl+Enter stage submission hotkey
@@ -710,6 +887,7 @@ export function ArenaWorkbench({
       serverCorrect: boolean | null;
       feedback: string;
     }) => {
+      recordMilestone("submit");
       const nextSplits = [...stageSplitsMs, payload.roundMs];
       const nextSubs = [
         ...submissions,
@@ -730,7 +908,7 @@ export function ArenaWorkbench({
         setStageStartMs(Date.now());
       }
     },
-    [activeStageIndex, settleMatch, stageSplitsMs, stages.length, submissions]
+    [activeStageIndex, recordMilestone, settleMatch, stageSplitsMs, stages.length, submissions]
   );
 
   const forensicsStages = useMemo(
@@ -1229,13 +1407,13 @@ export function ArenaWorkbench({
                   <span className="inline-flex items-center gap-1 font-semibold text-[#1A1D24]">
                     <ShieldCheck
                       className={`h-3.5 w-3.5 ${
-                        telemetry.previewIntegrity >= 0.8
+                        livePreviewIntegrity >= 0.8
                           ? "text-[#059669]"
                           : "text-[#C62828]"
                       }`}
                       aria-hidden="true"
                     />
-                    INTEGRITY {telemetry.previewIntegrity.toFixed(2)}
+                    INTEGRITY {livePreviewIntegrity.toFixed(2)}
                   </span>
                   <span className="hidden sm:inline">
                     {telemetry.rrwebActive ? "RRWEB ACTIVE" : "TELEMETRY READY"}
@@ -1260,13 +1438,281 @@ export function ArenaWorkbench({
       )}
 
       {/* Post-Match Calibration Slip Settlement Modal */}
-      {phase === "settled" && settlement ? (
-        <SettlementPanel
-          summary={settlement}
-          arenaTitle={arena.title}
-          onRematch={startMatchWithGhost}
-        />
-      ) : null}
+      {phase === "settled" && settlement ? (() => {
+        const isUnrated = !settlement.rated;
+        const deltaPrefix = settlement.eloDelta > 0 ? "+" : "";
+        const maxSplit = Math.max(1, ...settlement.stageSplitsMs);
+        const accent = getSettlementAccent(settlement.arenaSlug);
+        const breakdown = settlementDetails?.breakdown ?? [];
+        const receiptHref = settlementDetails?.receiptUrl ?? settlement.receiptPath;
+        const isSigned = Boolean(settlementDetails?.receiptSigned);
+        const explanationText =
+          settlementDetails?.explanation && settlementDetails.explanation !== settlement.note
+            ? settlementDetails.explanation
+            : null;
+
+        const handleCopyRankCard = async () => {
+          const shareUrl =
+            typeof window !== "undefined"
+              ? `${window.location.origin}${receiptHref ?? `/v/${settlement.matchId}`}`
+              : `https://skillduel.xyz/v/${settlement.matchId}`;
+          const text = `Finished ${arena.title} in ${formatChrono(settlement.solveMs)} (Integrity ${settlement.integrityScore.toFixed(2)}). Receipt: ${shareUrl}`;
+          try {
+            await navigator.clipboard.writeText(text);
+            setCopiedCard(true);
+            window.setTimeout(() => setCopiedCard(false), 2200);
+          } catch {
+            setCopiedCard(false);
+          }
+        };
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1A1D24]/60 p-4 backdrop-blur-[2px] sm:items-center">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="settlement-heading"
+              className="my-auto w-full max-w-[560px] overflow-hidden rounded-[24px] border border-[#E5E2DC] border-b-[4px] border-b-[#D5D0C6] bg-white text-[#1A1D24]"
+              style={{ fontFamily: "var(--sd-font-body)" }}
+            >
+              <div className={`h-2 w-full ${accent.notch}`} aria-hidden="true" />
+
+              <div className="px-5 py-5 sm:px-7 sm:py-6">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <span
+                      className={`sd-tabular inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-bold ${accent.stripBg} ${accent.badgeText}`}
+                    >
+                      {arena.title} /{" "}
+                      {isUnrated
+                        ? "Unrated"
+                        : settlement.serverVerified
+                          ? "Verified Settlement"
+                          : "Pending Verification"}
+                    </span>
+                    <h2
+                      id="settlement-heading"
+                      className="mt-2.5 text-[1.75rem] font-extrabold leading-tight tracking-[-0.03em] text-[#1A1D24]"
+                      style={{ fontFamily: "var(--sd-font-display)" }}
+                    >
+                      {isUnrated
+                        ? "Recorded as Unrated"
+                        : !settlement.serverVerified
+                          ? "Match Complete (Unverified)"
+                          : settlement.won
+                            ? "Duel Won"
+                            : "Duel Finished"}
+                    </h2>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#E5E2DC] bg-[#FAF8F5] px-4 py-2.5 text-right">
+                    <div className="sd-tabular text-[2rem] font-bold leading-none text-[#1A1D24]">
+                      {settlement.eloAfter}
+                    </div>
+                    <div
+                      className={`sd-tabular mt-1 text-[0.75rem] font-bold ${
+                        !settlement.serverVerified || isUnrated
+                          ? "text-[#525866]"
+                          : settlement.eloDelta >= 0
+                            ? "text-[#047857]"
+                            : "text-[#B91C1C]"
+                      }`}
+                    >
+                      {settlement.serverVerified && !isUnrated
+                        ? `${deltaPrefix}${settlement.eloDelta} ELO`
+                        : "0 ELO CHANGE"}
+                    </div>
+                  </div>
+                </div>
+
+                {settlement.isGhostOpponent ? (
+                  <p className="mt-4 rounded-xl border border-[#DDD6FE] bg-[#F3F0FF] px-3.5 py-2.5 text-[0.8125rem] font-medium text-[#4C1D95]">
+                    {settlement.opponentDisclosure}
+                  </p>
+                ) : null}
+
+                <div
+                  className={`mt-3 flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-[0.8125rem] font-medium ${
+                    settlement.integrityScore < 0.8
+                      ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
+                      : "border-[#A7F3D0] bg-[#EBF9F2] text-[#065F46]"
+                  }`}
+                >
+                  {settlement.integrityScore < 0.8 ? (
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <ShieldCheck
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>
+                    {settlement.integrityScore < 0.8
+                      ? `Integrity score ${settlement.integrityScore.toFixed(2)} (<0.80 threshold). Match recorded as Unrated; opponent Elo unchanged.`
+                      : `Integrity ${settlement.integrityScore.toFixed(2)} | Total time ${formatChrono(settlement.solveMs)} | Division ${settlement.division}`}
+                  </span>
+                </div>
+
+                {settlement.note ? (
+                  <p className="mt-2.5 text-[0.8125rem] text-[#525866]">
+                    {settlement.note}
+                  </p>
+                ) : null}
+
+                {explanationText ? (
+                  <p className="mt-1.5 text-[0.8125rem] text-[#525866]">
+                    {explanationText}
+                  </p>
+                ) : null}
+
+                {/* Integrity Breakdown */}
+                <div className="mt-4 rounded-2xl border border-[#E5E2DC] bg-[#FAF8F5] p-3.5 sm:p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="sd-tabular text-[0.6875rem] font-bold tracking-[0.04em] text-[#525866]">
+                      INTEGRITY BREAKDOWN
+                    </span>
+                    <Link
+                      href="/verification"
+                      className="text-[0.75rem] font-semibold text-[#1A1D24] underline underline-offset-2 hover:text-[#2563EB]"
+                    >
+                      How verification works
+                    </Link>
+                  </div>
+
+                  {breakdown.length > 0 ? (
+                    <ul className="mt-2.5 space-y-1.5">
+                      {breakdown.map((item, idx) => {
+                        const isPenalty = item.delta < 0;
+                        return (
+                          <li
+                            key={`${item.code}-${idx}`}
+                            className={`flex items-start justify-between gap-3 rounded-xl border px-2.5 py-2 text-[0.75rem] ${
+                              isPenalty
+                                ? "border-[#FED7AA] bg-[#FFF7ED] text-[#9A3412]"
+                                : "border-[#E5E2DC] bg-white text-[#1A1D24]"
+                            }`}
+                          >
+                            <div className="flex min-w-0 items-start gap-2">
+                              {isPenalty ? (
+                                <AlertTriangle
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C2410C]"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <CheckCircle2
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <div className="min-w-0">
+                                <span className="font-semibold">{item.label}:</span>{" "}
+                                <span className={isPenalty ? "text-[#9A3412]" : "text-[#525866]"}>
+                                  {item.detail}
+                                </span>
+                              </div>
+                            </div>
+                            <span
+                              className={`sd-tabular shrink-0 rounded-md px-1.5 py-0.5 text-[0.6875rem] font-bold ${
+                                isPenalty
+                                  ? "bg-[#FEE2E2] text-[#B91C1C]"
+                                  : "bg-[#EBF9F2] text-[#065F46]"
+                              }`}
+                            >
+                              {isPenalty ? item.delta.toFixed(2) : "0.00"}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : (
+                    <p className="mt-2 text-[0.75rem] text-[#525866]">
+                      No server breakdown available for this session.
+                    </p>
+                  )}
+                </div>
+
+                {/* Stage Split Telemetry Bars */}
+                <div className="mt-4 space-y-2 rounded-2xl border border-[#E5E2DC] bg-[#FAF8F5] p-3.5 sm:p-4">
+                  <div className="sd-tabular flex items-center justify-between text-[0.6875rem] font-semibold text-[#525866]">
+                    <span>STAGE SPLITS</span>
+                    <span>TOTAL {formatChrono(settlement.solveMs)}</span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2">
+                    {settlement.stageSplitsMs.map((splitMs, idx) => (
+                      <div
+                        key={idx}
+                        className="grid grid-cols-[40px_1fr_64px] items-center gap-2.5"
+                      >
+                        <span className="sd-tabular text-[0.75rem] font-bold text-[#1A1D24]">
+                          S{idx + 1}
+                        </span>
+                        <div className="h-2.5 overflow-hidden rounded-full bg-[#E5E2DC]">
+                          <div
+                            className="h-full rounded-full bg-[#10B981]"
+                            style={{
+                              width: `${Math.max(8, (splitMs / maxSplit) * 100)}%`,
+                            }}
+                          />
+                        </div>
+                        <span className="sd-tabular text-right text-[0.75rem] font-semibold text-[#1A1D24]">
+                          {formatChrono(splitMs)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="sd-tabular mt-3.5 flex items-center justify-between gap-2 text-[0.75rem] text-[#525866]">
+                  <span className="truncate">
+                    Share URL: skillduel.xyz{receiptHref ?? `/v/${settlement.matchId}`}
+                  </span>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={startMatchWithGhost}
+                    className={`inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-[0.9375rem] font-bold transition-[transform,background-color,color] duration-150 active:translate-y-[1px] active:border-b-[2px] ${accent.primaryBtn}`}
+                  >
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    <span>Rematch</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyRankCard()}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#DDD8CF] border-b-[3px] border-b-[#CFC9BE] bg-[#FAF8F5] px-4 text-[0.875rem] font-bold text-[#1A1D24] transition-[transform,background-color] duration-150 hover:bg-[#F1EDE6] active:translate-y-[1px] active:border-b-[2px]"
+                  >
+                    {copiedCard ? (
+                      <>
+                        <Check className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <span>Copy Rank Card</span>
+                      </>
+                    )}
+                  </button>
+
+                  {receiptHref ? (
+                    <Link
+                      href={receiptHref}
+                      className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-[#DDD8CF] border-b-[3px] border-b-[#CFC9BE] bg-white px-4 text-[0.875rem] font-bold text-[#1A1D24] transition-[transform,background-color] duration-150 hover:bg-[#FAF8F5] active:translate-y-[1px] active:border-b-[2px]"
+                    >
+                      <span>
+                        {isSigned ? "Inspect Signed Receipt" : "Inspect Receipt"}
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })() : null}
     </div>
   );
 }

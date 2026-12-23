@@ -13,6 +13,7 @@ import {
   WalletCards,
 } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { AuthPanel, type SessionUserClient } from "@/components/auth/AuthPanel";
 import {
   createSupabaseBrowserClient,
@@ -817,35 +818,7 @@ export function SettingsClient() {
         )}
       </main>
 
-      <footer
-        data-surface="concrete"
-        className="border-t border-[var(--sd-border)] bg-[var(--sd-bg)] text-[var(--sd-ink-muted)]"
-      >
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 px-4 py-8 text-[0.8125rem] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span
-              className="font-extrabold text-[var(--sd-ink)]"
-              style={{ fontFamily: "var(--sd-font-display)" }}
-            >
-              SkillDuel
-            </span>
-            <span className="sd-tabular">skillduel.xyz</span>
-            <span>Subscription-only competition. Zero player cash wagers.</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 font-semibold">
-            <Link href="/arena" className="transition-colors hover:text-[var(--sd-ink)]">
-              Arenas
-            </Link>
-            <Link href="/scout" className="transition-colors hover:text-[var(--sd-ink)]">
-              Hire Talent
-            </Link>
-            <Link href="/settings" className="transition-colors hover:text-[var(--sd-ink)]">
-              Settings
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

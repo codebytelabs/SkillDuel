@@ -6,12 +6,14 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Info,
   Pause,
   Play,
   ShieldCheck,
   X,
 } from "lucide-react";
 import { TopNav } from "@/components/chrome/TopNav";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 import type {
   RadarCandidateRow,
   RecruiterOrgSummary,
@@ -108,6 +110,23 @@ function formatArenaHeader(slug: string, fallbackTitle?: string): string {
 function shortMonogram(pseudonym: string): string {
   const match = pseudonym.match(/#([A-Za-z0-9]{2,4})/);
   return match ? match[1].toUpperCase() : pseudonym.slice(0, 4).toUpperCase();
+}
+
+function isSampleCandidate(
+  candidate: RadarCandidateRow,
+  reel?: ReelResponse | null,
+  selectedUserId?: string | null
+): boolean {
+  if (candidate.pseudonym === "Candidate #9F4A") return true;
+  if (!candidate.receiptSigned) return true;
+  if (
+    selectedUserId &&
+    candidate.userId === selectedUserId &&
+    reel?.receipt.status === "unsigned_seed_ghost"
+  ) {
+    return true;
+  }
+  return false;
 }
 
 export function RadarClient({
@@ -504,7 +523,7 @@ export function RadarClient({
 
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
         {/* Heading Row */}
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E2DC] pb-6 md:flex-row md:items-end">
+        <div className="mb-5 flex flex-col justify-between gap-4 border-b border-[#E5E2DC] pb-6 md:flex-row md:items-end">
           <div>
             <h1
               className="text-3xl font-extrabold tracking-[-0.03em] text-[#1A1D24] sm:text-4xl"
@@ -536,6 +555,27 @@ export function RadarClient({
               Reserve Team Access
             </button>
           </div>
+        </div>
+
+        {/* Live Preview Disclosure Banner */}
+        <div
+          role="note"
+          aria-label="Live preview directory disclosure"
+          className="mb-6 flex flex-col gap-2 rounded-2xl border border-[#FDE68A] bg-[#FEF9EB] px-4 py-3 text-[0.8125rem] leading-[1.5] text-[#78350F] sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-start gap-2.5">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" aria-hidden="true" />
+            <p>
+              <strong className="font-bold text-[#78350F]">Live Preview Directory:</strong>{" "}
+              Candidate #9F4A is a seeded sample profile demonstrating double-opt-in Skill Reels and receipt inspection. Cryptographic Ed25519 verification badges appear exclusively on live signed matches.
+            </p>
+          </div>
+          <Link
+            href="/verification"
+            className="shrink-0 whitespace-nowrap font-bold text-[#5B21B6] underline underline-offset-2 hover:text-[#4C1D95] sm:pl-4"
+          >
+            How verification works
+          </Link>
         </div>
 
         {/* URL-Synced Filter Bar */}
@@ -659,6 +699,11 @@ export function RadarClient({
                   {candidates.map((candidate) => {
                     const isSelected =
                       drawerOpen && selectedCandidate?.userId === candidate.userId;
+                    const isSample = isSampleCandidate(
+                      candidate,
+                      reel,
+                      selectedCandidate?.userId
+                    );
                     return (
                       <tr
                         key={candidate.userId}
@@ -687,10 +732,15 @@ export function RadarClient({
                                 >
                                   {candidate.pseudonym}
                                 </button>
-                                {candidate.proctoredVerified ? (
+                                {isSample ? (
+                                  <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE68A] bg-[#FEF9EB] px-2 py-0.5 text-[11px] font-bold text-[#92400E]">
+                                    <Info className="h-3 w-3 text-[#B45309]" aria-hidden="true" />
+                                    Sample Preview Profile
+                                  </span>
+                                ) : candidate.proctoredVerified && candidate.receiptSigned ? (
                                   <span className="inline-flex items-center gap-1 rounded-full border border-[#A7F3D0] bg-[#EBF9F2] px-2 py-0.5 text-[11px] font-bold text-[#065F46]">
                                     <CheckCircle2 className="h-3 w-3 text-[#059669]" aria-hidden="true" />
-                                    Proctored Verified
+                                    Ed25519 Verified
                                   </span>
                                 ) : null}
                               </div>
@@ -725,8 +775,17 @@ export function RadarClient({
                             </span>
                           </div>
                         </td>
-                        <td className="sd-tabular px-3 py-3.5 text-sm font-semibold text-[#1A1D24]">
-                          {candidate.verifiedMatches}
+                        <td className="sd-tabular whitespace-nowrap px-3 py-3.5 text-sm font-semibold text-[#1A1D24]">
+                          {isSample ? (
+                            <span
+                              title="Seeded sample match count used to preview the directory, not live production volume."
+                              className="text-xs font-semibold text-[#92400E]"
+                            >
+                              Sample ({candidate.verifiedMatches})
+                            </span>
+                          ) : (
+                            candidate.verifiedMatches
+                          )}
                         </td>
                         <td className="sd-tabular whitespace-nowrap px-3 py-3.5 text-xs font-semibold text-[#525866]">
                           {candidate.minCompBand}
@@ -766,11 +825,24 @@ export function RadarClient({
                     {reel?.receipt.verified ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-[#A7F3D0] bg-[#EBF9F2] px-2.5 py-0.5 text-xs font-bold text-[#065F46]">
                         <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
-                        Receipt Verified · {reel.receipt.signatureAlg}
+                        {reel.receipt.signatureAlg === "Ed25519"
+                          ? "Ed25519 Verified"
+                          : `Ed25519 Verified · ${reel.receipt.signatureAlg}`}
+                      </span>
+                    ) : reel?.receipt.status === "unsigned_seed_ghost" ||
+                      (reel &&
+                        isSampleCandidate(
+                          selectedCandidate,
+                          reel,
+                          selectedCandidate.userId
+                        )) ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE68A] bg-[#FEF9EB] px-2.5 py-0.5 text-xs font-bold text-[#92400E]">
+                        <Info className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+                        Sample Seed Preview (Unsigned)
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E2DC] bg-[#FAF8F5] px-2.5 py-0.5 text-xs font-semibold text-[#525866]">
-                        {reel ? "Recorded Practice Run" : "Loading status..."}
+                        {reel ? "Unverified Run" : "Loading status..."}
                       </span>
                     )}
                   </div>
@@ -821,7 +893,9 @@ export function RadarClient({
                         <div className="sd-tabular text-xs text-[#A0A6B2]">
                           {reel.reel.format === "rrweb"
                             ? `rrweb DOM Telemetry (${reel.reel.rawEventCount} events)`
-                            : "Verified Ghost Split Timeline"}
+                            : reel.receipt.status === "unsigned_seed_ghost"
+                              ? "Sample Ghost Split Timeline (Unsigned)"
+                              : "Verified Ghost Split Timeline"}
                         </div>
                         <p className="mt-1 text-sm font-semibold text-[#F3F4F6]">
                           {activeEvent ? activeEvent.label : "Ready to play"}
@@ -895,6 +969,24 @@ export function RadarClient({
                         </div>
                       </div>
                     </div>
+
+                    {/* Unsigned Seed Preview Disclosure */}
+                    {reel.receipt.status === "unsigned_seed_ghost" ? (
+                      <div className="mt-3 rounded-xl border border-[#FDE68A] bg-[#FEF9EB] px-3 py-2.5 text-xs leading-[1.45] text-[#78350F]">
+                        <p className="font-bold text-[#78350F]">
+                          Sample Seed Preview (Unsigned)
+                        </p>
+                        <p className="mt-1">
+                          Seeded sample run used to preview the Skill Reel player. Live player duels generate verifiable Ed25519 Match Proof Receipts.
+                        </p>
+                        <Link
+                          href="/arena/bug-hunt"
+                          className="mt-1.5 inline-block font-bold text-[#5B21B6] underline underline-offset-2 hover:text-[#4C1D95]"
+                        >
+                          Play a live duel to mint a real signed receipt
+                        </Link>
+                      </div>
+                    ) : null}
 
                     {/* Expandable Receipt JSON Inspector */}
                     <div className="mt-3">
@@ -1036,35 +1128,7 @@ export function RadarClient({
         </div>
       </main>
 
-      <footer
-        data-surface="concrete"
-        className="border-t border-[var(--sd-border)] bg-[var(--sd-bg)] text-[var(--sd-ink-muted)]"
-      >
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 px-4 py-8 text-[0.8125rem] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span
-              className="font-extrabold text-[var(--sd-ink)]"
-              style={{ fontFamily: "var(--sd-font-display)" }}
-            >
-              SkillDuel
-            </span>
-            <span className="sd-tabular">skillduel.xyz</span>
-            <span>Subscription-only competition. Zero player cash wagers.</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 font-semibold">
-            <Link href="/arena" className="transition-colors hover:text-[var(--sd-ink)]">
-              Arenas
-            </Link>
-            <Link href="/scout" className="transition-colors hover:text-[var(--sd-ink)]">
-              Hire Talent
-            </Link>
-            <Link href="/settings" className="transition-colors hover:text-[var(--sd-ink)]">
-              Settings
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* Zero-Charge Team Early Access Dialog */}
       <dialog
@@ -1081,8 +1145,8 @@ export function RadarClient({
             >
               Reserve Team Access
             </h2>
-            <p className="mt-1 text-xs text-[#525866]">
-              Reserve early access for your hiring team. Zero charge today; billing starts only when you activate your seats.
+            <p className="mt-1 text-xs leading-[1.45] text-[#525866]">
+              $0 today during Live Preview waitlist and early access. Planned post-launch tiers are $499/mo Starter and $1,299/mo Growth. Players play free, with an optional $9/mo Pro tier planned.
             </p>
           </div>
           <button
@@ -1102,11 +1166,11 @@ export function RadarClient({
                 Early access reserved.
               </p>
               <p className="text-xs text-[#525866]">
-                Early access reserved for {reserveResult.companyName}. Zero charge today; we will reach out when team seats open.
+                Early access reserved for {reserveResult.companyName}. $0 today during Live Preview; we will reach out before planned launch pricing begins.
               </p>
               <div className="sd-tabular rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-3 text-xs font-medium text-[#1A1D24]">
-                {reserveResult.planTier === "b2b_growth" ? "Growth" : "Starter"} ·{" "}
-                {reserveResult.planTier === "b2b_growth" ? "$1,299/mo" : "$499/mo"} when activated · $0 due today
+                {reserveResult.planTier === "b2b_growth" ? "Growth" : "Starter"} · Planned{" "}
+                {reserveResult.planTier === "b2b_growth" ? "$1,299/mo" : "$499/mo"} post-launch · $0 today
               </div>
               <button
                 type="button"
@@ -1129,7 +1193,8 @@ export function RadarClient({
                   }`}
                 >
                   <div>Starter</div>
-                  <div className="sd-tabular mt-0.5 text-sm">$499/mo</div>
+                  <div className="sd-tabular mt-0.5 text-sm">$499/mo planned</div>
+                  <div className="mt-0.5 text-[11px] font-medium opacity-80">$0 today</div>
                 </button>
                 <button
                   type="button"
@@ -1141,7 +1206,8 @@ export function RadarClient({
                   }`}
                 >
                   <div>Growth</div>
-                  <div className="sd-tabular mt-0.5 text-sm">$1,299/mo</div>
+                  <div className="sd-tabular mt-0.5 text-sm">$1,299/mo planned</div>
+                  <div className="mt-0.5 text-[11px] font-medium opacity-80">$0 today</div>
                 </button>
               </div>
 

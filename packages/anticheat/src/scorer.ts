@@ -26,10 +26,18 @@ export type ParsedIntegrityTelemetry = z.output<typeof IntegrityTelemetrySchema>
 
 export type IntegrityStatus = "verified" | "unrated";
 
+export interface IntegrityBreakdownItem {
+  code: string;
+  label: string;
+  delta: number; // negative penalty (e.g. -0.04) or 0 for clean check
+  detail: string;
+}
+
 export interface IntegrityResult {
   integrityScore: number;
   status: IntegrityStatus;
   flags: string[];
+  breakdown: IntegrityBreakdownItem[];
   threshold: number;
   explanation: string;
 }
@@ -40,9 +48,13 @@ const MEDIUM_PASTE_CHARS = 30;
 const POST_BLUR_PASTE_WINDOW_MS = 5_000;
 const MIN_CADENCE_SAMPLES = 12;
 
+function roundScore(value: number): number {
+  return Math.round(value * 10_000) / 10_000;
+}
+
 function clampScore(value: number): number {
   const clamped = Math.max(0, Math.min(1, value));
-  return Math.round(clamped * 10_000) / 10_000;
+  return roundScore(clamped);
 }
 
 function computeStats(samples: number[]): {
@@ -75,20 +87,41 @@ export function computeIntegrityScore(rawTelemetry: IntegrityTelemetry): Integri
   const telemetry = IntegrityTelemetrySchema.parse(rawTelemetry);
   let score = 1.0;
   const flags: string[] = [];
+  const breakdown: IntegrityBreakdownItem[] = [];
 
   // 1. Tab focus blur frequency and duration
   if (telemetry.tabBlurCount > 0) {
-    const blurCountPenalty = Math.min(0.28, telemetry.tabBlurCount * 0.04);
+    const blurCountPenalty = roundScore(Math.min(0.28, telemetry.tabBlurCount * 0.04));
     score -= blurCountPenalty;
-    flags.push(
-      telemetry.tabBlurCount >= 3 ? "EXCESSIVE_TAB_BLURS" : "TAB_BLUR_DETECTED"
-    );
+    const blurCode =
+      telemetry.tabBlurCount >= 3 ? "EXCESSIVE_TAB_BLURS" : "TAB_BLUR_DETECTED";
+    flags.push(blurCode);
+    breakdown.push({
+      code: blurCode,
+      label: "Tab Focus",
+      delta: -blurCountPenalty,
+      detail: `${telemetry.tabBlurCount} tab ${telemetry.tabBlurCount === 1 ? "switch" : "switches"} detected (-${blurCountPenalty.toFixed(2)})`,
+    });
   }
   if (telemetry.tabBlurTotalMs > 5_000) {
     const excessRatio = (telemetry.tabBlurTotalMs - 5_000) / 30_000;
-    const durationPenalty = Math.min(0.16, excessRatio * 0.16);
+    const durationPenalty = roundScore(Math.min(0.16, excessRatio * 0.16));
     score -= durationPenalty;
     flags.push("EXTENDED_TAB_BLUR_DURATION");
+    breakdown.push({
+      code: "EXTENDED_TAB_BLUR_DURATION",
+      label: "Focus Away Duration",
+      delta: -durationPenalty,
+      detail: `Tab unfocused for ${(telemetry.tabBlurTotalMs / 1000).toFixed(1)}s (-${durationPenalty.toFixed(2)})`,
+    });
+  }
+  if (telemetry.tabBlurCount === 0 && telemetry.tabBlurTotalMs <= 5_000) {
+    breakdown.push({
+      code: "TAB_FOCUS_CLEAN",
+      label: "Tab Focus",
+      delta: 0,
+      detail: "Zero tab switches detected",
+    });
   }
 
   // 2. Paste bursts (heavily penalize large pastes, especially right after blur)
@@ -96,10 +129,14 @@ export function computeIntegrityScore(rawTelemetry: IntegrityTelemetry): Integri
   let sawLargePaste = false;
   let sawPostBlurLargePaste = false;
   let sawMediumPaste = false;
+  let flaggedPasteCount = 0;
+  let maxPasteChars = 0;
 
   for (const burst of telemetry.pasteBursts) {
     if (burst.chars >= LARGE_PASTE_CHARS) {
       sawLargePaste = true;
+      flaggedPasteCount += 1;
+      maxPasteChars = Math.max(maxPasteChars, burst.chars);
       pastePenalty += 0.22;
       if (burst.chars >= HUGE_PASTE_CHARS) {
         pastePenalty += 0.08;
@@ -113,19 +150,38 @@ export function computeIntegrityScore(rawTelemetry: IntegrityTelemetry): Integri
       }
     } else if (burst.chars >= MEDIUM_PASTE_CHARS) {
       sawMediumPaste = true;
+      flaggedPasteCount += 1;
+      maxPasteChars = Math.max(maxPasteChars, burst.chars);
       pastePenalty += 0.05;
     }
   }
 
   if (pastePenalty > 0) {
-    score -= Math.min(0.65, pastePenalty);
+    const appliedPastePenalty = roundScore(Math.min(0.65, pastePenalty));
+    score -= appliedPastePenalty;
+    let pasteCode = "MEDIUM_PASTE_BURST";
+    let pasteDetail = `Medium paste detected (${flaggedPasteCount} ${flaggedPasteCount === 1 ? "burst" : "bursts"}, max ${maxPasteChars} chars, -${appliedPastePenalty.toFixed(2)})`;
     if (sawPostBlurLargePaste) {
-      flags.push("POST_BLUR_LARGE_PASTE");
+      pasteCode = "POST_BLUR_LARGE_PASTE";
+      pasteDetail = `Large paste after tab switch (${flaggedPasteCount} ${flaggedPasteCount === 1 ? "burst" : "bursts"}, max ${maxPasteChars} chars, -${appliedPastePenalty.toFixed(2)})`;
     } else if (sawLargePaste) {
-      flags.push("LARGE_PASTE_BURST");
-    } else if (sawMediumPaste) {
-      flags.push("MEDIUM_PASTE_BURST");
+      pasteCode = "LARGE_PASTE_BURST";
+      pasteDetail = `Large paste detected (${flaggedPasteCount} ${flaggedPasteCount === 1 ? "burst" : "bursts"}, max ${maxPasteChars} chars, -${appliedPastePenalty.toFixed(2)})`;
     }
+    flags.push(pasteCode);
+    breakdown.push({
+      code: pasteCode,
+      label: "Paste Activity",
+      delta: -appliedPastePenalty,
+      detail: pasteDetail,
+    });
+  } else {
+    breakdown.push({
+      code: "PASTE_ACTIVITY_CLEAN",
+      label: "Paste Activity",
+      delta: 0,
+      detail: "Zero large pastes detected",
+    });
   }
 
   // 3. Keystroke cadence variance and typing speed
@@ -133,33 +189,102 @@ export function computeIntegrityScore(rawTelemetry: IntegrityTelemetry): Integri
     const stats = computeStats(telemetry.keystrokeIntervalsMs);
     const isInhumanlyUniform =
       stats.stdDev < 3 || stats.cv < 0.06 || stats.nearMedianRatio >= 0.85;
+    const isSuperhumanSpeed = stats.mean > 0 && stats.mean < 18;
 
     if (isInhumanlyUniform) {
       score -= 0.32;
       flags.push("BOT_UNIFORM_KEYSTROKE_CADENCE");
+      breakdown.push({
+        code: "BOT_UNIFORM_KEYSTROKE_CADENCE",
+        label: "Typing Cadence",
+        delta: -0.32,
+        detail: "Uniform keystroke intervals detected (-0.32)",
+      });
     }
 
-    if (stats.mean > 0 && stats.mean < 18) {
+    if (isSuperhumanSpeed) {
       score -= 0.25;
       flags.push("SUPERHUMAN_TYPING_SPEED");
+      breakdown.push({
+        code: "SUPERHUMAN_TYPING_SPEED",
+        label: "Typing Speed",
+        delta: -0.25,
+        detail: `Mean keystroke interval ${Math.round(stats.mean)}ms below 18ms floor (-0.25)`,
+      });
     }
+
+    if (!isInhumanlyUniform && !isSuperhumanSpeed) {
+      breakdown.push({
+        code: "TYPING_CADENCE_CLEAN",
+        label: "Typing Cadence",
+        delta: 0,
+        detail: `Natural typing cadence (${telemetry.keystrokeIntervalsMs.length} samples)`,
+      });
+    }
+  } else {
+    breakdown.push({
+      code: "TYPING_CADENCE_CLEAN",
+      label: "Typing Cadence",
+      delta: 0,
+      detail:
+        telemetry.keystrokeIntervalsMs.length > 0
+          ? `Clean (${telemetry.keystrokeIntervalsMs.length} keystroke samples)`
+          : "No typing cadence anomalies detected",
+    });
   }
 
   // 4. Solve time floor relative to puzzle plausibility
   if (telemetry.solveMs < telemetry.minPlausibleSolveMs) {
     score -= 0.3;
     flags.push("SOLVE_BELOW_HUMAN_FLOOR");
+    breakdown.push({
+      code: "SOLVE_BELOW_HUMAN_FLOOR",
+      label: "Solve Pacing",
+      delta: -0.3,
+      detail: `Solve time below ${(telemetry.minPlausibleSolveMs / 1000).toFixed(1)}s floor (-0.30)`,
+    });
+  } else {
+    breakdown.push({
+      code: "SOLVE_PACING_CLEAN",
+      label: "Solve Pacing",
+      delta: 0,
+      detail: `Solve time ${(telemetry.solveMs / 1000).toFixed(1)}s meets plausibility floor`,
+    });
   }
 
   // 5. Presence of arena-scoped rrweb DOM telemetry on live matches
-  if (!telemetry.isGhostReplay) {
-    if (telemetry.rrwebEventCount === 0) {
-      score -= 0.25;
-      flags.push("MISSING_RRWEB_TELEMETRY");
-    } else if (telemetry.rrwebEventCount < 3) {
-      score -= 0.08;
-      flags.push("SPARSE_RRWEB_TELEMETRY");
-    }
+  if (telemetry.isGhostReplay) {
+    breakdown.push({
+      code: "ARENA_TELEMETRY_GHOST",
+      label: "Arena Telemetry",
+      delta: 0,
+      detail: "Ghost replay run (live telemetry exempt)",
+    });
+  } else if (telemetry.rrwebEventCount === 0) {
+    score -= 0.25;
+    flags.push("MISSING_RRWEB_TELEMETRY");
+    breakdown.push({
+      code: "MISSING_RRWEB_TELEMETRY",
+      label: "Arena Telemetry",
+      delta: -0.25,
+      detail: "No arena telemetry events captured (-0.25)",
+    });
+  } else if (telemetry.rrwebEventCount < 3) {
+    score -= 0.08;
+    flags.push("SPARSE_RRWEB_TELEMETRY");
+    breakdown.push({
+      code: "SPARSE_RRWEB_TELEMETRY",
+      label: "Arena Telemetry",
+      delta: -0.08,
+      detail: `Sparse arena telemetry (${telemetry.rrwebEventCount} events, -0.08)`,
+    });
+  } else {
+    breakdown.push({
+      code: "ARENA_TELEMETRY_CLEAN",
+      label: "Arena Telemetry",
+      delta: 0,
+      detail: `Arena telemetry captured (${telemetry.rrwebEventCount} events)`,
+    });
   }
 
   const integrityScore = clampScore(score);
@@ -175,6 +300,7 @@ export function computeIntegrityScore(rawTelemetry: IntegrityTelemetry): Integri
     integrityScore,
     status,
     flags,
+    breakdown,
     threshold: INTEGRITY_THRESHOLD,
     explanation,
   };
