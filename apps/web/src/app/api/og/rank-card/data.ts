@@ -83,7 +83,7 @@ export function getShortMatchCode(matchId: string): string {
 }
 
 export function getDemoRankCardData(
-  baseUrl = "https://skillduel.gg"
+  baseUrl = "https://skillduel.xyz"
 ): MatchVerificationBundle {
   const matchId = "40000000-0000-4000-8000-000000000006";
   const cleanBase = baseUrl.replace(/\/+$/, "");
@@ -171,7 +171,7 @@ function extractReceiptEnvelope(row: DbReceiptRow): {
 
 export async function loadMatchVerificationData(
   matchId: string,
-  baseUrl = "https://skillduel.gg"
+  baseUrl = "https://skillduel.xyz"
 ): Promise<MatchVerificationBundle | null> {
   if (!isValidUuid(matchId)) {
     return null;

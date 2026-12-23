@@ -1,6 +1,6 @@
 # PRODUCT.md - SkillDuel Product Context
 
-**Product Name:** SkillDuel (`skillduel.gg`)
+**Product Name:** SkillDuel (`skillduel.xyz`)
 **Studio:** Codebyte Labs (`codebytelabs.com`)
 **Category:** Consumer Competitive Brain-Sport (B2C) + Verified Talent & Recruiting Network (B2B)
 **Core Thesis:** "Chess.com and GeoGuessr for real-world skills: 3-minute live 1v1 Elo battles that consumers play for fun and share daily, powering the verified human-skill layer that replaces AI-broken resumes."

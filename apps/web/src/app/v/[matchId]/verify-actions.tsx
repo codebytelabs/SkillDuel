@@ -29,7 +29,7 @@ export function VerifyActions({
 
   async function copyText(kind: "card" | "challenge") {
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "https://skillduel.gg";
+      typeof window !== "undefined" ? window.location.origin : "https://skillduel.xyz";
     const text =
       kind === "card"
         ? `${origin}${activeCardPath}`

@@ -30,7 +30,7 @@ function getBaseUrl(request: Request): string {
   if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
     return url.origin;
   }
-  return "https://skillduel.gg";
+  return "https://skillduel.xyz";
 }
 
 export async function GET(request: Request): Promise<Response> {
@@ -42,8 +42,23 @@ export async function GET(request: Request): Promise<Response> {
   const baseUrl = getBaseUrl(request);
 
   if (demoFlag) {
+    const demoKey = `demo:${format}:${baseUrl}`;
+    const cachedDemo = pngCache.get(demoKey);
+    if (cachedDemo) {
+      return new Response(new Uint8Array(cachedDemo.png), {
+        status: 200,
+        headers: {
+          "Content-Type": "image/png",
+          "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+          "X-SkillDuel-Card-Format": format,
+          "X-SkillDuel-Render-Ms": "1",
+          "X-SkillDuel-Cache": "HIT",
+        },
+      });
+    }
     const data = getDemoRankCardData(baseUrl);
     const result = await renderRankCardPng(data, format);
+    setCachedPng(demoKey, { png: result.png, renderMs: result.renderMs });
     return new Response(new Uint8Array(result.png), {
       status: 200,
       headers: {
@@ -51,6 +66,7 @@ export async function GET(request: Request): Promise<Response> {
         "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
         "X-SkillDuel-Card-Format": format,
         "X-SkillDuel-Render-Ms": String(result.renderMs),
+        "X-SkillDuel-Cache": "MISS",
       },
     });
   }

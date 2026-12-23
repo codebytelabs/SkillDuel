@@ -281,7 +281,7 @@ function buildCardElement(
   const integrityColor = data.integrityScore >= 0.8 ? "#A0A5B1" : "#FF5C5C";
   const arenaBadge = formatArenaBadge(data.arenaSlug);
   const shortDisplay = data.shortCode.toLowerCase();
-  const displayHost = `skillduel.gg/v/${shortDisplay}`;
+  const displayHost = `skillduel.xyz/v/${shortDisplay}`;
 
   const frameTicksUri = isSquare ? SQUARE_FRAME_TICKS : OG_FRAME_TICKS;
   const trackTicksUri = isSquare ? SQUARE_TRACK_TICKS : OG_TRACK_TICKS;

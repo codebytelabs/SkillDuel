@@ -26,7 +26,7 @@ export function SettlementPanel({
     const shareUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}${summary.receiptPath ?? `/v/${summary.matchId}`}`
-        : `https://skillduel.gg/v/${summary.matchId}`;
+        : `https://skillduel.xyz/v/${summary.matchId}`;
     const text = `Finished ${arenaTitle} in ${formatChrono(summary.solveMs)} (Integrity ${summary.integrityScore.toFixed(2)}). Receipt: ${shareUrl}`;
     try {
       await navigator.clipboard.writeText(text);

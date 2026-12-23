@@ -78,7 +78,7 @@ SkillDuel fuses **consumer competitive gaming** with **verifiable human-skill at
 ## 5. How SkillDuel Works (End-to-End Journeys)
 
 ### 5.1 B2C Player Journey (Zero Friction, Under 10 Seconds to First Match)
-1. **Instant Guest Entry:** User lands on `skillduel.gg` (or clicks a friend's shared Rank Card on X/Reddit/LinkedIn). Zero forced signup wall. One tap on **"Play Today's 3-Min Duel"** or **"1v1 Ranked"** starts immediately.
+1. **Instant Guest Entry:** User lands on `skillduel.xyz` (or clicks a friend's shared Rank Card on X/Reddit/LinkedIn). Zero forced signup wall. One tap on **"Play Today's 3-Min Duel"** or **"1v1 Ranked"** starts immediately.
 2. **Arena Selection:** Choose from launch tracks (V1 launches with **3 killer arenas** to concentrate matchmaking liquidity: *Bug Hunt*, *SQL Speedrun*, and *AI vs Real Media Forensics*).
 3. **3-Minute Live Duel:**
    - Countdown `3-2-1-GO`. Split progress header shows opponent's live milestone pips (e.g., *"Opponent solved Stage 1 of 3"*) for instant Chess/GeoGuessr adrenaline without leaking their answer.
@@ -115,8 +115,8 @@ New multiplayer apps normally die when two players cannot find each other at 3 A
 
 ### 6.2 Core Platform Features
 - **Ranked Ladders & Seasonal Resets:** 90-day seasons (`Season 1`, `Season 2`) with decay protection, division badges (`Bronze`, `Silver`, `Gold`, `Platinum`, `Master`, `Champion`), and country/university/company sub-leaderboards.
-- **Private Friend & College Rooms:** 1-click invite link (`skillduel.gg/room/x9k2`) for 2 to 32 players (classroom, Discord server, or team offsite bracket).
-- **Skill Profile & Embeddable Badge:** Public URL (`skillduel.gg/u/vishnu`) + live SVG badge embeddable in GitHub READMEs, portfolios, and LinkedIn (`Elo 1840 · Top 1.8% Bug Hunt · 42 Verified Matches`).
+- **Private Friend & College Rooms:** 1-click invite link (`skillduel.xyz/room/x9k2`) for 2 to 32 players (classroom, Discord server, or team offsite bracket).
+- **Skill Profile & Embeddable Badge:** Public URL (`skillduel.xyz/u/vishnu`) + live SVG badge embeddable in GitHub READMEs, portfolios, and LinkedIn (`Elo 1840 · Top 1.8% Bug Hunt · 42 Verified Matches`).
 - **Cryptographic Proof Receipts:** Every ranked match outputs a downloadable JSON receipt signed server-side (`Ed25519`, with optional `ML-DSA-65` hybrid verification reusing Codebyte Labs' `@zekko/pq-sdk` disclosure-compliant preview).
 - **Proctored Champion Verification (B2B Gate):** Players aiming for the **"Verified Proctored"** hiring checkmark complete one 10-minute webcam/screen-recorded Championship Gauntlet (running inside an isolated `E2B` microVM) to defeat second-monitor cheating for top-tier recruiting guarantees.
 

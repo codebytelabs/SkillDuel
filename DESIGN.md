@@ -7,7 +7,7 @@
 ---
 
 ## 1. Design Thesis (Premium-UI Gate)
-1. **Subject, Audience & One Job:** SkillDuel (`skillduel.gg`) converts visitors (developers, analysts, and daily brain-sport players) into a live 3-minute competitive duel in `<10s` with zero signup friction, while presenting replay-verified Elo proof to B2B hiring leaders.
+1. **Subject, Audience & One Job:** SkillDuel (`skillduel.xyz`) converts visitors (developers, analysts, and daily brain-sport players) into a live 3-minute competitive duel in `<10s` with zero signup friction, while presenting replay-verified Elo proof to B2B hiring leaders.
 2. **Dual Register:** **Persuade** (`/` landing, `/v/[match_id]` share verification) and **Operate** (`/arena/[slug]` 180s live duel, `/b2b/radar` Talent Radar).
 3. **Color Strategy:** Committed Dual-Surface Minimalism. 5 measured roles (`Instrument Concrete #F3F3EF`, `Anodized Graphite #111215`, `Signal Orange #FF4D00`, `Precision Teal #0B7A55 / #14C58A`, `Titanium Gold #8F6812 / #E0B145`). Zero purple gradients, zero neon hacker green.
 4. **Type Pairing:** `Bricolage Grotesque` (Display) + `IBM Plex Sans` (UI/B2B) + `JetBrains Mono` (strictly timers, code, Elo, hashes).
@@ -42,11 +42,11 @@
 - **Reference Mockup:** [mockup-rank-card-b2b.jpg](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/mockup-rank-card-b2b.jpg)
 - **Instant Post-Match Loop (Maximizing Rematch & Viral Share):**
   1. Primary Action (largest button): **`Rematch / Next Duel`** (Chess.com 1-click impulse loop).
-  2. Secondary Viral Action: **`Copy Rank Card PNG`** + **`Challenge Link`** (zero-friction 1-tap clipboard copy of the `1200x630` Satori PNG + prefilled curiosity-gap text: *"Solved SQL Speedrun #42 in 1:44.1 (Elo 1842, Top 1.8%). Beat my splits: skillduel.gg/v/9f4a"*).
+  2. Secondary Viral Action: **`Copy Rank Card PNG`** + **`Challenge Link`** (zero-friction 1-tap clipboard copy of the `1200x630` Satori PNG + prefilled curiosity-gap text: *"Solved SQL Speedrun #42 in 1:44.1 (Elo 1842, Top 1.8%). Beat my splits: skillduel.xyz/v/9f4a"*).
   3. Pro Upsell Hook (non-intrusive): Inline 1-line diff preview (*"You lost 18.4s on Stage 2 vs Top 10% -> Unlock Replay Coach ($9/mo)"*).
 - **Satori PNG Card Spec (`1200x630` OG & `1080x1080` Square):**
   - Anodized Graphite `#111215` slip with 1px micro-tick chronograph border + Signal Orange `#FF4D00` left calibration notch.
-  - Displays: Arena & Daily ID (`BUG HUNT #042`), huge tabular Display Elo (`1842`), Precision Teal delta (`+34 ELO`), Division pill (`MASTER · TOP 1.8%`), 3 proportional stage-split bars (`S1 0:24.1 | S2 0:41.8 | S3 0:38.2`), and verifiable footer (`INTEGRITY 0.99 · ED25519 SIGNED · skillduel.gg/v/9f4a` + QR code).
+  - Displays: Arena & Daily ID (`BUG HUNT #042`), huge tabular Display Elo (`1842`), Precision Teal delta (`+34 ELO`), Division pill (`MASTER · TOP 1.8%`), 3 proportional stage-split bars (`S1 0:24.1 | S2 0:41.8 | S3 0:38.2`), and verifiable footer (`INTEGRITY 0.99 · ED25519 SIGNED · skillduel.xyz/v/9f4a` + QR code).
   - If `@zekko/pq-sdk` hybrid `ML-DSA-65` preview is enabled, displays explicit disclosure note: *"ML-DSA-65 Developer Preview (audit pending; Ed25519 authoritative)."*
 
 ### 2.4 B2B Verified Talent Radar (`/b2b/radar`) - Operate Mode (Daylight Concrete `#F3F3EF`)

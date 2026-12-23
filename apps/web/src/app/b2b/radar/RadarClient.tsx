@@ -689,10 +689,14 @@ export function RadarClient({
           </div>
         ) : null}
 
-        {/* Split Workbench: Architectural Data Table + Right 420px Inspection Drawer */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        {/* Split Workbench: Architectural Data Table + Right 390px Inspection Drawer */}
+        <div
+          className={`grid grid-cols-1 items-start gap-5 ${
+            drawerOpen && selectedCandidate ? "xl:grid-cols-[minmax(0,1fr)_390px]" : ""
+          }`}
+        >
           <div
-            className="min-w-0 flex-1 overflow-x-auto"
+            className="min-w-0 overflow-x-auto"
             style={{
               background: "var(--sd-surface)",
               border: "1px solid var(--sd-border)",
@@ -721,7 +725,7 @@ export function RadarClient({
                 </button>
               </div>
             ) : (
-              <table className="w-full min-w-[680px] border-collapse text-left">
+              <table className="w-full border-collapse text-left">
                 <thead>
                   <tr
                     className="border-b text-xs font-semibold"
@@ -731,12 +735,12 @@ export function RadarClient({
                       background: "var(--sd-surface-sunk)",
                     }}
                   >
-                    <th scope="col" className="px-4 py-3">Candidate</th>
-                    <th scope="col" className="px-4 py-3">Arena</th>
-                    <th scope="col" className="px-4 py-3">Elo Rating</th>
-                    <th scope="col" className="px-4 py-3">Clean Matches</th>
-                    <th scope="col" className="px-4 py-3">Min Comp</th>
-                    <th scope="col" className="px-4 py-3 text-right">Actions</th>
+                    <th scope="col" className="px-3 py-3">Candidate</th>
+                    <th scope="col" className="px-3 py-3">Arena</th>
+                    <th scope="col" className="px-3 py-3">Elo Rating</th>
+                    <th scope="col" className="px-3 py-3">Clean</th>
+                    <th scope="col" className="px-3 py-3">Min Comp</th>
+                    <th scope="col" className="px-3 py-3 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -755,10 +759,10 @@ export function RadarClient({
                           background: isSelected ? "var(--sd-bg)" : "var(--sd-surface)",
                         }}
                       >
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-3">
+                        <td className="px-3 py-3.5">
+                          <div className="flex items-center gap-2.5">
                             <span
-                              className="sd-tabular inline-flex h-10 w-10 shrink-0 items-center justify-center rounded text-xs font-bold"
+                              className="sd-tabular inline-flex h-9 w-9 shrink-0 items-center justify-center rounded text-xs font-bold"
                               style={{
                                 border: "1px solid var(--sd-border)",
                                 background: "var(--sd-surface-sunk)",
@@ -792,7 +796,7 @@ export function RadarClient({
                                 ) : null}
                               </div>
                               <p
-                                className="mt-0.5 truncate text-xs"
+                                className={`mt-0.5 truncate text-xs ${drawerOpen ? "max-w-[175px]" : "max-w-[280px]"}`}
                                 style={{ color: "var(--sd-ink-muted)" }}
                               >
                                 {candidate.preferredRoles}
@@ -800,13 +804,19 @@ export function RadarClient({
                             </div>
                           </div>
                         </td>
-                        <td className="px-4 py-4 text-sm" style={{ color: "var(--sd-ink)" }}>
-                          {candidate.arenaTitle}
+                        <td className="px-3 py-3.5 text-sm" style={{ color: "var(--sd-ink)" }}>
+                          <div className="font-medium leading-tight">{candidate.arenaTitle}</div>
+                          <div
+                            className="sd-tabular mt-0.5 text-[11px]"
+                            style={{ color: "var(--sd-ink-muted)" }}
+                          >
+                            {candidate.arenaSlug}
+                          </div>
                         </td>
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-2">
+                        <td className="px-3 py-3.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span
-                              className="sd-tabular rounded px-2 py-1 text-sm font-bold"
+                              className="sd-tabular rounded px-2 py-0.5 text-sm font-bold"
                               style={{
                                 background: "var(--sd-surface-sunk)",
                                 color: "var(--sd-ink)",
@@ -830,29 +840,29 @@ export function RadarClient({
                           </div>
                         </td>
                         <td
-                          className="sd-tabular px-4 py-4 text-sm font-medium"
+                          className="sd-tabular px-3 py-3.5 text-sm font-medium"
                           style={{ color: "var(--sd-ink)" }}
                         >
                           {candidate.verifiedMatches}
                         </td>
                         <td
-                          className="sd-tabular px-4 py-4 text-xs font-medium"
+                          className="sd-tabular px-3 py-3.5 text-xs font-medium whitespace-nowrap"
                           style={{ color: "var(--sd-ink-muted)" }}
                         >
                           {candidate.minCompBand}
                         </td>
-                        <td className="px-4 py-4 text-right">
+                        <td className="px-3 py-3.5 text-right">
                           <button
                             type="button"
                             onClick={() => handleSelectCandidate(candidate)}
-                            className="inline-flex items-center justify-center whitespace-nowrap px-3 py-2 text-xs font-semibold"
+                            className="inline-flex items-center justify-center whitespace-nowrap px-2.5 py-2 text-xs font-semibold"
                             style={{
                               background: "var(--sd-accent)",
                               color: "var(--sd-accent-ink)",
                               borderRadius: "var(--sd-radius-sm)",
                             }}
                           >
-                            Request Scout Intro
+                            {drawerOpen ? "Scout Intro" : "Request Scout Intro"}
                           </button>
                         </td>
                       </tr>
@@ -863,11 +873,11 @@ export function RadarClient({
             )}
           </div>
 
-          {/* Right-Side 420px Inspection Drawer (Skill Reel + Receipt + Scout Intro Composer) */}
+          {/* Right-Side 390px Inspection Drawer (Skill Reel + Receipt + Scout Intro Composer) */}
           {drawerOpen && selectedCandidate ? (
             <aside
               aria-label={`Skill Reel and Scout Intro for ${selectedCandidate.pseudonym}`}
-              className="w-full shrink-0 lg:w-[420px]"
+              className="w-full shrink-0"
               style={{
                 background: "var(--sd-surface)",
                 border: "1px solid var(--sd-border)",

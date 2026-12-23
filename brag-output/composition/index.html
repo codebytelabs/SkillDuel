@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SkillDuel — Director's Cut Launch Film (25s)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Bricolage Grotesque'; font-weight: 700; font-style: normal; font-display: block; src: url('assets/fonts/BricolageGrotesque-700.woff2') format('woff2'); }
+      @font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-style: normal; font-display: block; src: url('assets/fonts/BricolageGrotesque-800.woff2') format('woff2'); }
+      @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url('assets/fonts/IBMPlexSans-400.woff2') format('woff2'); }
+      @font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url('assets/fonts/IBMPlexSans-500.woff2') format('woff2'); }
+      @font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url('assets/fonts/IBMPlexSans-600.woff2') format('woff2'); }
+      @font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url('assets/fonts/IBMPlexSans-700.woff2') format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; font-display: block; src: url('assets/fonts/JetBrainsMono-400.woff2') format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-style: normal; font-display: block; src: url('assets/fonts/JetBrainsMono-500.woff2') format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: normal; font-display: block; src: url('assets/fonts/JetBrainsMono-700.woff2') format('woff2'); }
+
+      :root {
+        --sd-concrete: #F3F3EF;
+        --sd-surface-light: #FFFFFF;
+        --sd-sunk-light: #E7E7E1;
+        --sd-border-light: #C8C8BE;
+        --sd-ink-dark: #111214;
+        --sd-muted-light: #434750;
+        --sd-orange: #FF4D00;
+        --sd-orange-text-light: #B83600;
+        --sd-teal-light: #096949;
+        --sd-danger-light: #A81E1E;
+
+        --sd-graphite: #111215;
+        --sd-surface-dark: #181A20;
+        --sd-sunk-dark: #0B0C0E;
+        --sd-border-dark: #2E323D;
+        --sd-ink-light: #F3F3EF;
+        --sd-muted-dark: #B6BBC6;
+        --sd-orange-text-dark: #FF6B2B;
+        --sd-teal-dark: #14C58A;
+        --sd-gold-dark: #E0B145;
+        --sd-danger-dark: #FF6B6B;
+
+        --font-display: 'Bricolage Grotesque', sans-serif;
+        --font-body: 'IBM Plex Sans', sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--sd-concrete);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--sd-concrete);
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+
+      .scene-inner {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      .safe {
+        position: absolute;
+        left: 192px;
+        top: 108px;
+        width: 1536px;
+        height: 864px;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .display {
+        font-family: var(--font-display);
+      }
+
+      /* Drafting hairline grids */
+      .grid-light {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(17, 18, 20, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(17, 18, 20, 0.055) 1px, transparent 1px);
+        background-size: 96px 96px;
+      }
+
+      .grid-dark {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(243, 243, 239, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(243, 243, 239, 0.05) 1px, transparent 1px);
+        background-size: 96px 96px;
+      }
+
+      /* Subtle edge vignette for graphite depth */
+      .chrono-glow-bar {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 1920px;
+        height: 8px;
+        background: var(--sd-orange);
+        transform-origin: left center;
+      }
+
+      /* Word reveal helper */
+      .word {
+        display: inline-block;
+      }
+
+      /* Top brand rail */
+      .brand-rail {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 52px;
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      /* CTA Buttons */
+      .btn-orange {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: var(--sd-orange);
+        color: var(--sd-ink-dark);
+        font-family: var(--font-display);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        border: none;
+        border-radius: 6px;
+      }
+
+      /* ==================== SCENE 1: HOOK ==================== */
+      #scene-1-wrap {
+        background: var(--sd-concrete);
+      }
+
+      #s1-resume-card {
+        position: absolute;
+        left: 380px;
+        top: 270px;
+        width: 776px;
+        height: 410px;
+        background: var(--sd-surface-light);
+        border: 2px solid var(--sd-border-light);
+        border-radius: 12px;
+        padding: 36px 44px;
+      }
+
+      .resume-line {
+        height: 18px;
+        background: #D4D6DC;
+        border-radius: 4px;
+        margin-bottom: 18px;
+      }
+
+      #s1-stamp {
+        position: absolute;
+        right: 36px;
+        bottom: 38px;
+        padding: 12px 24px;
+        border: 4px solid var(--sd-danger-light);
+        color: var(--sd-danger-light);
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        background: #FFFFFF;
+        border-radius: 6px;
+      }
+
+      #s1-slash {
+        position: absolute;
+        left: -260px;
+        top: 560px;
+        width: 2440px;
+        height: 36px;
+        background: var(--sd-orange);
+        transform-origin: center center;
+        pointer-events: none;
+      }
+
+      #s1-headline-1 {
+        position: absolute;
+        left: 0;
+        top: 108px;
+        width: 1536px;
+        text-align: center;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 98px;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        color: var(--sd-ink-dark);
+      }
+
+      #s1-headline-2 {
+        position: absolute;
+        left: 0;
+        top: 230px;
+        width: 1536px;
+        text-align: center;
+      }
+
+      /* ==================== SCENE 2: HERO ENTRY ==================== */
+      #scene-2-wrap {
+        background: var(--sd-concrete);
+      }
+
+      #s2-browser {
+        position: absolute;
+        left: 192px;
+        top: 108px;
+        width: 1536px;
+        height: 864px;
+        background: var(--sd-surface-light);
+        border: 2px solid var(--sd-border-light);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      #s2-chrome {
+        height: 64px;
+        background: var(--sd-sunk-light);
+        border-bottom: 2px solid var(--sd-border-light);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+      }
+
+      #s2-cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 58px;
+        height: 68px;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      #s2-flood {
+        position: absolute;
+        left: 440px;
+        top: 720px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: var(--sd-graphite);
+        transform-origin: center center;
+        pointer-events: none;
+        z-index: 30;
+      }
+
+      /* ==================== SCENE 3: 3 ARENAS ==================== */
+      #scene-3-wrap {
+        background: var(--sd-graphite);
+        color: var(--sd-ink-light);
+      }
+
+      .hud-bar {
+        position: absolute;
+        left: 192px;
+        top: 108px;
+        width: 1536px;
+        height: 84px;
+        background: var(--sd-surface-dark);
+        border: 2px solid var(--sd-border-dark);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        z-index: 15;
+      }
+
+      .stage-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 68px;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 6px;
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        border: 2px solid var(--sd-border-dark);
+        background: var(--sd-sunk-dark);
+        color: var(--sd-muted-dark);
+      }
+
+      .arena-panel {
+        position: absolute;
+        left: 192px;
+        top: 218px;
+        width: 1536px;
+        height: 754px;
+      }
+
+      .pane-dark {
+        background: var(--sd-surface-dark);
+        border: 2px solid var(--sd-border-dark);
+        border-radius: 12px;
+      }
+
+      .code-sunk {
+        background: var(--sd-sunk-dark);
+        border: 2px solid var(--sd-border-dark);
+        border-radius: 10px;
+        font-family: var(--font-mono);
+        font-size: 27px;
+        line-height: 1.55;
+        color: var(--sd-ink-light);
+      }
+
+      /* ==================== SCENE 4: GHOST & INTEGRITY ==================== */
+      #scene-4-wrap {
+        background: var(--sd-graphite);
+        color: var(--sd-ink-light);
+      }
+
+      /* ==================== SCENE 5: BADGES & RANK CARD ==================== */
+      #scene-5-wrap {
+        background: var(--sd-graphite);
+        color: var(--sd-ink-light);
+      }
+
+      .badge-card {
+        width: 236px;
+        height: 310px;
+        background: var(--sd-surface-dark);
+        border: 2px solid var(--sd-border-dark);
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      #s5-rank-card {
+        position: absolute;
+        left: 192px;
+        top: 200px;
+        width: 1536px;
+        height: 700px;
+        background: var(--sd-surface-dark);
+        border: 2px solid var(--sd-border-dark);
+        border-radius: 16px;
+        overflow: hidden;
+        padding: 48px 56px 40px 76px;
+      }
+
+      #s5-notch {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 16px;
+        height: 700px;
+        background: var(--sd-orange);
+      }
+
+      /* ==================== SCENE 6: B2B TALENT RADAR ==================== */
+      #scene-6-wrap {
+        background: var(--sd-concrete);
+        color: var(--sd-ink-dark);
+      }
+
+      /* ==================== SCENE 7: END CARD ==================== */
+      #scene-7-wrap {
+        background: var(--sd-graphite);
+        color: var(--sd-ink-light);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="25"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- ==================== AUDIO BED & SFX ==================== -->
+      <audio id="aud-music" class="clip" src="assets/music/skillduel-chrono-124bpm.mp3" data-start="0" data-duration="25" data-volume="0.85"></audio>
+      <audio id="aud-s1-bell" class="clip" src="assets/sfx/impactBell_heavy_000.ogg" data-start="0.08" data-duration="1.48" data-volume="0.34"></audio>
+      <audio id="aud-s1-slash" class="clip" src="assets/sfx/switch_004.ogg" data-start="1.15" data-duration="0.50" data-volume="0.40"></audio>
+      <audio id="aud-s1-slam" class="clip" src="assets/sfx/impactSoft_heavy_000.ogg" data-start="1.42" data-duration="0.50" data-volume="0.38"></audio>
+
+      <audio id="aud-s2-click" class="clip" src="assets/sfx/click_002.ogg" data-start="4.82" data-duration="0.01" data-volume="0.45"></audio>
+      <audio id="aud-s2-zoom" class="clip" src="assets/sfx/impactSoft_medium_001.ogg" data-start="5.08" data-duration="0.18" data-volume="0.40"></audio>
+
+      <audio id="aud-s3-sql-snap" class="clip" src="assets/sfx/chip-lay-1.ogg" data-start="7.22" data-duration="0.17" data-volume="0.42"></audio>
+      <audio id="aud-s3-whip-1" class="clip" src="assets/sfx/switch_004.ogg" data-start="7.92" data-duration="0.50" data-volume="0.34"></audio>
+      <audio id="aud-s3-bug-pass" class="clip" src="assets/sfx/chip-lay-2.ogg" data-start="8.90" data-duration="0.23" data-volume="0.42"></audio>
+      <audio id="aud-s3-whip-2" class="clip" src="assets/sfx/switch_006.ogg" data-start="9.52" data-duration="0.61" data-volume="0.34"></audio>
+      <audio id="aud-s3-ai-lock" class="clip" src="assets/sfx/click_004.ogg" data-start="10.48" data-duration="0.01" data-volume="0.45"></audio>
+
+      <audio id="aud-s4-ghost" class="clip" src="assets/sfx/switch_006.ogg" data-start="11.65" data-duration="0.61" data-volume="0.36"></audio>
+      <audio id="aud-s4-reject" class="clip" src="assets/sfx/impactMetal_light_002.ogg" data-start="12.78" data-duration="0.24" data-volume="0.40"></audio>
+
+      <audio id="aud-s5-fan" class="clip" src="assets/sfx/card-fan-1.ogg" data-start="14.58" data-duration="0.72" data-volume="0.42"></audio>
+      <audio id="aud-s5-place" class="clip" src="assets/sfx/card-place-2.ogg" data-start="15.92" data-duration="0.46" data-volume="0.44"></audio>
+      <audio id="aud-s5-bell" class="clip" src="assets/sfx/impactBell_heavy_003.ogg" data-start="16.18" data-duration="0.65" data-volume="0.36"></audio>
+
+      <audio id="aud-s6-slide" class="clip" src="assets/sfx/card-slide-3.ogg" data-start="18.80" data-duration="0.60" data-volume="0.40"></audio>
+      <audio id="aud-s6-chip" class="clip" src="assets/sfx/chip-lay-2.ogg" data-start="20.12" data-duration="0.23" data-volume="0.38"></audio>
+
+      <audio id="aud-s7-clash" class="clip" src="assets/sfx/impactSoft_heavy_000.ogg" data-start="22.22" data-duration="0.50" data-volume="0.44"></audio>
+      <audio id="aud-s7-bong" class="clip" src="assets/sfx/bong_001.ogg" data-start="22.62" data-duration="0.12" data-volume="0.40"></audio>
+
+      <!-- ==================== SCENE 1: HOOK (0.0s - 2.8s) ==================== -->
+      <div id="scene-1" class="clip" data-start="0" data-duration="2.8" data-track-index="0" data-track-kind="graphics" style="z-index: 1;">
+        <div id="scene-1-wrap" class="scene-inner">
+          <div class="grid-light"></div>
+          <div class="safe" data-layout-allow-overflow>
+            <div class="brand-rail">
+              <div class="brand-lockup">
+                <img src="assets/images/logo-mark.svg" alt="SkillDuel mark" width="44" height="44" />
+                <span class="display" style="font-size: 32px; font-weight: 800; letter-spacing: -0.025em; color: #111214;">SkillDuel</span>
+              </div>
+              <span class="mono" style="font-size: 26px; font-weight: 700; color: #434750;">SKILLDUEL.XYZ // 180s ARENA</span>
+            </div>
+
+            <!-- Generic blurred AI Resume Card -->
+            <div id="s1-resume-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; border-bottom: 2px solid #E7E7E1; padding-bottom: 18px;">
+                <span class="mono" style="font-size: 26px; font-weight: 700; color: #434750;">AI_RESUME_FINAL_V7.PDF</span>
+                <span class="mono" style="font-size: 26px; font-weight: 700; color: #434750;">5,000+ CLONES</span>
+              </div>
+              <div class="resume-line" style="width: 58%;"></div>
+              <div class="resume-line" style="width: 88%;"></div>
+              <div class="resume-line" style="width: 76%;"></div>
+              <div class="resume-line" style="width: 92%; margin-top: 28px;"></div>
+              <div class="resume-line" style="width: 68%;"></div>
+              <div class="resume-line" style="width: 82%;"></div>
+              <div id="s1-stamp" data-layout-allow-occlusion>UNVERIFIED</div>
+            </div>
+
+            <!-- Kinetic Headline 1 -->
+            <div id="s1-headline-1" data-layout-allow-overlap data-layout-allow-occlusion>
+              <span class="word s1-w1">RESUMES</span>
+              <span class="word s1-w1">ARE</span>
+              <span class="word s1-w1" style="color: #B83600;">BROKEN.</span>
+            </div>
+
+            <!-- Kinetic Headline 2 -->
+            <div id="s1-headline-2" data-layout-allow-overlap>
+              <div class="display" style="font-size: 132px; font-weight: 800; line-height: 0.96; letter-spacing: -0.04em; color: #111214;">
+                <span class="word s1-w2">PROVE</span>
+                <span class="word s1-w2">IT</span>
+                <span class="word s1-w2">IN</span><br />
+                <span class="word s1-w2" style="background: #FF4D00; color: #111214; padding: 6px 34px 12px 34px; border-radius: 10px; margin-top: 24px;">180s.</span>
+              </div>
+              <div class="mono s1-sub" style="margin-top: 40px; font-size: 28px; font-weight: 700; color: #434750; letter-spacing: 0.02em;">
+                LIVE 1V1 · ZERO SIGNUP · REPLAY-VERIFIED ELO
+              </div>
+            </div>
+          </div>
+
+          <!-- 45-degree Signal Orange Slash -->
+          <div id="s1-slash" data-layout-allow-overflow></div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 2: HERO ENTRY + ZOOM-THROUGH (2.8s - 6.2s) ==================== -->
+      <div id="scene-2" class="clip" data-start="2.8" data-duration="3.4" data-track-index="0" data-track-kind="graphics" style="z-index: 2;">
+        <div id="scene-2-wrap" class="scene-inner" data-layout-allow-overflow>
+          <div class="grid-light"></div>
+
+          <div id="s2-browser" data-layout-allow-overflow>
+            <!-- Browser Bar -->
+            <div id="s2-chrome">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 16px; height: 16px; border-radius: 50%; background: #C8C8BE;"></div>
+                <div style="width: 16px; height: 16px; border-radius: 50%; background: #C8C8BE;"></div>
+                <div style="width: 16px; height: 16px; border-radius: 50%; background: #C8C8BE;"></div>
+              </div>
+              <div class="mono" style="background: #FFFFFF; border: 2px solid #C8C8BE; border-radius: 6px; padding: 6px 40px; font-size: 26px; font-weight: 700; color: #111214;">
+                skillduel.xyz
+              </div>
+              <span class="mono" style="font-size: 26px; font-weight: 700; color: #096949;">READY</span>
+            </div>
+
+            <!-- Hero Body -->
+            <div style="display: flex; align-items: stretch; justify-content: space-between; gap: 44px; padding: 48px 54px; height: 800px;">
+              <!-- Left Persuasion Column -->
+              <div style="width: 840px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="brand-lockup" style="margin-bottom: 34px;">
+                    <img src="assets/images/logo-mark.svg" alt="SkillDuel mark" width="48" height="48" />
+                    <span class="display" style="font-size: 36px; font-weight: 800; color: #111214; letter-spacing: -0.025em;">SkillDuel</span>
+                  </div>
+
+                  <h1 class="display" style="font-size: 74px; font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; color: #111214;">
+                    3-Minute Skill Duels.<br />
+                    <span style="color: #B83600;">Verified Elo.</span>
+                  </h1>
+
+                  <p style="margin-top: 26px; font-size: 30px; line-height: 1.4; color: #434750; font-weight: 500; max-width: 780px;">
+                    Zero signup wall. Enter a live SQL, Bug Hunt, or AI Forensics duel in under 10 seconds.
+                  </p>
+                </div>
+
+                <div>
+                  <!-- Arena Switcher -->
+                  <div style="display: flex; gap: 12px; margin-bottom: 32px; background: #E7E7E1; padding: 8px; border-radius: 10px; border: 2px solid #C8C8BE; width: fit-content;">
+                    <span style="padding: 12px 24px; border-radius: 6px; font-size: 26px; font-weight: 700; color: #434750;">Bug Hunt</span>
+                    <span style="padding: 12px 24px; border-radius: 6px; font-size: 26px; font-weight: 700; background: #111214; color: #F3F3EF;">SQL Speedrun</span>
+                    <span style="padding: 12px 24px; border-radius: 6px; font-size: 26px; font-weight: 700; color: #434750;">AI vs Real</span>
+                  </div>
+
+                  <!-- Primary CTA -->
+                  <div style="display: flex; align-items: center; gap: 28px;">
+                    <div id="s2-cta-btn" class="btn-orange" data-layout-allow-occlusion style="width: 460px; height: 92px; font-size: 32px; cursor: pointer;">
+                      <span>PLAY TODAY'S DUEL</span>
+                      <span class="mono" style="font-size: 32px;">-&gt;</span>
+                    </div>
+                    <span class="mono" style="font-size: 26px; font-weight: 700; color: #434750;">GUEST READY</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Dark Arena Preview Card -->
+              <div style="width: 540px; background: #111215; border: 2px solid #2E323D; border-radius: 12px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; color: #F3F3EF;">
+                <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #2E323D; padding-bottom: 20px;">
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">LIVE PREVIEW</span>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #14C58A;">1.2ms WASM</span>
+                </div>
+
+                <div style="margin: 24px 0;">
+                  <div class="mono" style="font-size: 26px; color: #B6BBC6; margin-bottom: 12px;">DAILY #042 · POSTGRES</div>
+                  <div class="mono" style="font-size: 76px; font-weight: 700; color: #F3F3EF; letter-spacing: -0.03em;">01:48.4</div>
+                  <div style="display: flex; gap: 10px; margin-top: 22px;">
+                    <div style="height: 16px; flex: 1; background: #14C58A; border-radius: 4px;"></div>
+                    <div style="height: 16px; flex: 1; background: #FF4D00; border-radius: 4px;"></div>
+                    <div style="height: 16px; flex: 1; background: #2E323D; border-radius: 4px;"></div>
+                  </div>
+                </div>
+
+                <div style="background: #0B0C0E; border: 2px solid #2E323D; border-radius: 8px; padding: 20px 24px;">
+                  <div class="mono" style="font-size: 26px; color: #14C58A; font-weight: 700;">3 ROWS MATCHED</div>
+                  <div class="mono" style="font-size: 26px; color: #B6BBC6; margin-top: 8px;">PGLITE · $0 SERVER</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vector Cursor -->
+          <svg id="s2-cursor" viewBox="0 0 48 56" fill="none" aria-hidden="true" data-layout-allow-overflow>
+            <path d="M5 4L41 26L25 30L33 47L25 51L17 34L6 45V4Z" fill="#111214" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" />
+          </svg>
+
+          <!-- Colour Flood Circle centered on CTA click point -->
+          <div id="s2-flood" data-layout-allow-overflow></div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 3: 3 LIVE ARENAS FAST-CUT MONTAGE (6.2s - 11.2s) ==================== -->
+      <div id="scene-3" class="clip" data-start="6.2" data-duration="5.0" data-track-index="0" data-track-kind="graphics" style="z-index: 3;">
+        <div id="scene-3-wrap" class="scene-inner">
+          <div class="grid-dark"></div>
+
+          <!-- Shared 64px+ Split-Sector Telemetry HUD -->
+          <div class="hud-bar">
+            <div style="display: flex; align-items: center; gap: 18px;">
+              <span class="mono" style="font-size: 26px; font-weight: 700; color: #F3F3EF;">YOU 1420</span>
+              <span id="hud-s1" class="stage-pill" style="background: #FF4D00; color: #111214; border-color: #FF4D00;">S1</span>
+              <span id="hud-s2" class="stage-pill">S2</span>
+              <span id="hud-s3" class="stage-pill">S3</span>
+            </div>
+
+            <div style="text-align: center;">
+              <span id="hud-clock" class="mono" style="font-size: 46px; font-weight: 700; color: #F3F3EF; letter-spacing: -0.02em;">01:48.4</span>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <span id="hud-arena-label" class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">SQL SPEEDRUN</span>
+            </div>
+          </div>
+
+          <!-- Sub-shot 3A: SQL SPEEDRUN (6.2s - 8.0s) -->
+          <div id="s3-sql" class="arena-panel">
+            <div style="display: flex; gap: 36px; height: 754px;">
+              <!-- Left Brief -->
+              <div class="pane-dark" style="width: 590px; padding: 38px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">ARENA 01 // #042</span>
+                  <h2 class="display" style="margin-top: 14px; font-size: 54px; font-weight: 800; line-height: 1.05; color: #F3F3EF;">SQL Speedrun</h2>
+                  <p style="margin-top: 20px; font-size: 28px; line-height: 1.42; color: #B6BBC6;">
+                    Rank the top 3 customers by total paid order cents inside real browser Postgres.
+                  </p>
+
+                  <div style="margin-top: 34px; display: flex; flex-direction: column; gap: 14px;">
+                    <div class="mono" style="background: #0B0C0E; border: 2px solid #2E323D; border-radius: 8px; padding: 14px 20px; font-size: 26px; color: #F3F3EF;">customers(id, name)</div>
+                    <div class="mono" style="background: #0B0C0E; border: 2px solid #2E323D; border-radius: 8px; padding: 14px 20px; font-size: 26px; color: #F3F3EF;">orders(customer_id, amount_cents)</div>
+                  </div>
+                </div>
+
+                <div style="border-top: 2px solid #2E323D; padding-top: 22px; display: flex; align-items: center; justify-content: space-between;">
+                  <span class="mono" style="font-size: 26px; color: #B6BBC6;">ENGINE</span>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #14C58A;">PGLITE WASM</span>
+                </div>
+              </div>
+
+              <!-- Right Code + Result -->
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 26px;">
+                <div class="code-sunk" style="flex: 1; padding: 38px 42px; display: flex; flex-direction: column; justify-content: center;">
+                  <div class="sql-line"><span style="color: #FF6B2B; font-weight: 700;">SELECT</span> c.name, <span style="color: #E0B145;">SUM</span>(o.amount_cents) <span style="color: #FF6B2B; font-weight: 700;">AS</span> rev</div>
+                  <div class="sql-line"><span style="color: #FF6B2B; font-weight: 700;">FROM</span> customers c</div>
+                  <div class="sql-line"><span style="color: #FF6B2B; font-weight: 700;">JOIN</span> orders o <span style="color: #FF6B2B; font-weight: 700;">ON</span> o.customer_id = c.id</div>
+                  <div class="sql-line"><span style="color: #FF6B2B; font-weight: 700;">GROUP BY</span> c.name</div>
+                  <div class="sql-line"><span style="color: #FF6B2B; font-weight: 700;">ORDER BY</span> rev <span style="color: #FF6B2B; font-weight: 700;">DESC LIMIT</span> <span style="color: #14C58A;">3</span>;</div>
+                </div>
+
+                <!-- Result Strip -->
+                <div id="s3-sql-result" style="height: 220px; background: #0B0C0E; border: 3px solid #14C58A; border-radius: 12px; padding: 26px 36px; display: flex; flex-direction: column; justify-content: space-between;">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span class="mono" style="font-size: 28px; font-weight: 700; color: #14C58A;">PGLITE WASM · 1.2ms</span>
+                    <span class="mono" style="background: #14C58A; color: #0B0C0E; padding: 6px 18px; border-radius: 6px; font-size: 26px; font-weight: 700;">3 ROWS MATCHED</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 26px; color: #F3F3EF; border-top: 2px solid #2E323D; padding-top: 16px;" class="mono">
+                    <span>1. NORTHWIND</span><span>$48,200</span>
+                    <span>2. HELIOS LAB</span><span>$41,900</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-shot 3B: BUG HUNT (8.0s - 9.6s) -->
+          <div id="s3-bug" class="arena-panel">
+            <div style="display: flex; gap: 36px; height: 754px;">
+              <!-- Left Assertions -->
+              <div class="pane-dark" style="width: 590px; padding: 38px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">ARENA 02 // #019</span>
+                  <h2 class="display" style="margin-top: 14px; font-size: 54px; font-weight: 800; line-height: 1.05; color: #F3F3EF;">Bug Hunt</h2>
+                  <p style="margin-top: 20px; font-size: 28px; line-height: 1.42; color: #B6BBC6;">
+                    Fix the boundary defect merging touching time intervals.
+                  </p>
+
+                  <div style="margin-top: 38px; display: flex; flex-direction: column; gap: 18px;">
+                    <div class="bug-test" style="display: flex; justify-content: space-between; align-items: center; background: #0B0C0E; border: 2px solid #2E323D; border-radius: 8px; padding: 18px 24px;">
+                      <span class="mono" style="font-size: 26px; color: #F3F3EF;">empty_list</span>
+                      <span class="mono bug-badge" style="font-size: 26px; font-weight: 700; color: #14C58A;">PASS 1ms</span>
+                    </div>
+                    <div class="bug-test" style="display: flex; justify-content: space-between; align-items: center; background: #0B0C0E; border: 2px solid #2E323D; border-radius: 8px; padding: 18px 24px;">
+                      <span class="mono" style="font-size: 26px; color: #F3F3EF;">single_item</span>
+                      <span class="mono bug-badge" style="font-size: 26px; font-weight: 700; color: #14C58A;">PASS 2ms</span>
+                    </div>
+                    <div id="bug-test-3" style="display: flex; justify-content: space-between; align-items: center; background: #0B0C0E; border: 3px solid #FF6B6B; border-radius: 8px; padding: 18px 24px;">
+                      <span class="mono" style="font-size: 26px; color: #F3F3EF;">touching_edge</span>
+                      <span id="bug-badge-3" class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B6B;">FAIL</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mono" style="font-size: 26px; color: #14C58A; font-weight: 700; border-top: 2px solid #2E323D; padding-top: 22px;">
+                  JS WORKER · 4ms · ZERO SERVER
+                </div>
+              </div>
+
+              <!-- Right Code Diff -->
+              <div class="code-sunk" style="flex: 1; padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 18px;">
+                <div style="color: #B6BBC6; font-size: 26px; margin-bottom: 14px;">// mergeIntervals.js</div>
+                <div><span style="color: #FF6B2B; font-weight: 700;">for</span> (<span style="color: #FF6B2B;">const</span> curr <span style="color: #FF6B2B;">of</span> sorted) {</div>
+                <div style="padding-left: 34px;"><span style="color: #FF6B2B;">const</span> prev = out[out.length - 1];</div>
+                <div id="bug-line-old" style="margin-top: 12px; padding: 16px 24px; background: #2A1214; border-left: 6px solid #FF6B6B; color: #FF9999; border-radius: 6px;">
+                  -  if (curr[0] &lt; prev[1]) {
+                </div>
+                <div id="bug-line-new" style="padding: 16px 24px; background: #0C261E; border-left: 6px solid #14C58A; color: #14C58A; font-weight: 700; border-radius: 6px;">
+                  +  if (curr[0] &lt;= prev[1]) {
+                </div>
+                <div style="padding-left: 34px; margin-top: 10px;">prev[1] = Math.max(prev[1], curr[1]);</div>
+                <div style="padding-left: 34px;">}</div>
+                <div>}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-shot 3C: AI vs REAL FORENSICS (9.6s - 11.2s) -->
+          <div id="s3-ai" class="arena-panel">
+            <div style="display: flex; gap: 36px; height: 754px;">
+              <!-- Left Real Forensic Image -->
+              <div style="position: relative; width: 920px; height: 754px; border: 2px solid #2E323D; border-radius: 14px; overflow: hidden; background: #0B0C0E;" data-layout-allow-overflow>
+                <img src="assets/images/photo-cafe-ai.jpg" alt="Cafe forensic test image" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+
+                <!-- Reticle precisely centered over black menu board (60.4%, 39.7%) -->
+                <div id="s3-reticle" style="position: absolute; left: 492px; top: 224px; width: 132px; height: 132px; border: 5px solid #FF4D00; border-radius: 10px;" data-layout-allow-overflow>
+                  <div style="position: absolute; left: 50%; top: -18px; width: 4px; height: 18px; background: #FF4D00; margin-left: -2px;"></div>
+                  <div style="position: absolute; left: 50%; bottom: -18px; width: 4px; height: 18px; background: #FF4D00; margin-left: -2px;"></div>
+                </div>
+
+                <!-- Forensic Artifact Tag -->
+                <div id="s3-artifact-tag" style="position: absolute; left: 320px; top: 138px; background: #111215; border: 3px solid #14C58A; border-radius: 8px; padding: 12px 24px;" data-layout-allow-overflow>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #14C58A;">TEXT ARTIFACT: "COFFEE CFFEE"</span>
+                </div>
+              </div>
+
+              <!-- Right Forensics Control Panel -->
+              <div class="pane-dark" style="flex: 1; padding: 38px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">ARENA 03 // ROUND 7/10</span>
+                  <h2 class="display" style="margin-top: 14px; font-size: 54px; font-weight: 800; line-height: 1.05; color: #F3F3EF;">AI vs Real</h2>
+                  <p style="margin-top: 18px; font-size: 28px; line-height: 1.4; color: #B6BBC6;">
+                    Pin the synthetic tell before the 12s tick bar hits zero.
+                  </p>
+
+                  <!-- 12s Horizontal Tick Bar -->
+                  <div style="margin-top: 38px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                      <span class="mono" style="font-size: 26px; color: #B6BBC6;">ROUND CLOCK</span>
+                      <span id="s3-ai-clock" class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">12.0s</span>
+                    </div>
+                    <div style="height: 20px; background: #0B0C0E; border: 2px solid #2E323D; border-radius: 6px; overflow: hidden;">
+                      <div id="s3-ai-bar" style="width: 100%; height: 100%; background: #FF4D00; transform-origin: left center;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dual Verdict Controls -->
+                <div style="display: flex; flex-direction: column; gap: 18px;">
+                  <div style="height: 92px; border: 2px solid #2E323D; background: #0B0C0E; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px;">
+                    <span class="display" style="font-size: 32px; font-weight: 800; color: #B6BBC6;">REAL PHOTO</span>
+                    <span class="mono" style="font-size: 26px; color: #B6BBC6;">[1]</span>
+                  </div>
+                  <div id="s3-ai-verdict" style="height: 96px; border: 3px solid #FF4D00; background: #181A20; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px;">
+                    <span class="display" style="font-size: 32px; font-weight: 800; color: #F3F3EF;">SYNTHETIC AI</span>
+                    <span id="s3-ai-verdict-tag" class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">[2]</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audio-reactive bottom telemetry pulse bar -->
+          <div id="rms-bar-s3" class="chrono-glow-bar"></div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 4: GHOST & INTEGRITY ENGINE (11.2s - 14.4s) ==================== -->
+      <div id="scene-4" class="clip" data-start="11.2" data-duration="3.2" data-track-index="0" data-track-kind="graphics" style="z-index: 4;">
+        <div id="scene-4-wrap" class="scene-inner">
+          <div class="grid-dark"></div>
+          <div class="safe">
+            <div style="margin-bottom: 40px;">
+              <h2 id="s4-title" class="display" style="font-size: 64px; font-weight: 800; letter-spacing: -0.03em; color: #F3F3EF;">
+                ZERO EMPTY QUEUES. <span style="color: #14C58A;">ZERO CHEATING.</span>
+              </h2>
+            </div>
+
+            <div style="display: flex; gap: 44px; height: 700px;">
+              <!-- Left Panel: 8s Verified Ghost -->
+              <div id="s4-left" class="pane-dark" style="flex: 1; padding: 48px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #FF6B2B;">MATCHMAKING INVARIANT</span>
+                  <h3 class="display" style="margin-top: 14px; font-size: 48px; font-weight: 800; color: #F3F3EF;">8s Verified Ghost</h3>
+                  <p style="margin-top: 16px; font-size: 28px; line-height: 1.4; color: #B6BBC6;">
+                    Never stall in an empty lobby. At 8.0s, lock a recorded human timeline.
+                  </p>
+                </div>
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+                    <span id="s4-ghost-clock" class="mono" style="font-size: 72px; font-weight: 700; color: #F3F3EF;">00:08.0</span>
+                    <span class="mono" style="font-size: 26px; font-weight: 700; color: #14C58A;">LOCKED</span>
+                  </div>
+                  <div style="height: 22px; background: #0B0C0E; border: 2px solid #2E323D; border-radius: 6px; overflow: hidden;">
+                    <div id="s4-ghost-bar" style="width: 100%; height: 100%; background: #14C58A; transform-origin: left center;"></div>
+                  </div>
+                </div>
+
+                <div id="s4-ghost-card" style="background: #0B0C0E; border: 3px solid #14C58A; border-radius: 12px; padding: 28px 32px;">
+                  <div class="mono" style="font-size: 28px; font-weight: 700; color: #14C58A;">VERIFIED GHOST MATCHED</div>
+                  <div class="mono" style="margin-top: 10px; font-size: 26px; color: #F3F3EF;">1435 ELO · is_ghost: true</div>
+                </div>
+              </div>
+
+              <!-- Right Panel: rrweb Integrity Engine -->
+              <div id="s4-right" class="pane-dark" style="flex: 1; padding: 48px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span class="mono" style="font-size: 26px; font-weight: 700; color: #14C58A;">REPLAY VERIFICATION</span>
+                  <h3 class="display" style="margin-top: 14px; font-size: 48px; font-weight: 800; color: #F3F3EF;">rrweb Integrity Engine</h3>
+                  <p style="margin-top: 16px; font-size: 28px; line-height: 1.4; color: #B6BBC6;">
+                    Scoped solely to the arena root. AI copy-paste bursts drop straight to Unrated.
+                  </p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 26px;">
+                  <!-- Clean Human Run -->
+                  <div id="s4-row-clean" style="background: #0C261E; border: 3px solid #14C58A; border-radius: 12px; padding: 30px 32px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span class="mono" style="font-size: 28px; font-weight: 700; color: #14C58A;">INTEGRITY 0.99</span>
+                      <span class="mono" style="background: #14C58A; color: #0B0C0E; padding: 6px 18px; border-radius: 6px; font-size: 26px; font-weight: 700;">RATED</span>
+                    </div>
+                    <div class="mono" style="margin-top: 12px; font-size: 26px; color: #F3F3EF;">NATURAL KEYSTROKE CADENCE</div>
+                  </div>
+
+                  <!-- Spoofed Paste Burst -->
+                  <div id="s4-row-cheat" style="background: #2A1214; border: 3px solid #FF6B6B; border-radius: 12px; padding: 30px 32px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span class="mono" style="font-size: 28px; font-weight: 700; color: #FF6B6B;">220-CHAR PASTE</span>
+                      <span class="mono" style="background: #FF6B6B; color: #111214; padding: 6px 18px; border-radius: 6px; font-size: 26px; font-weight: 700;">UNRATED</span>
+                    </div>
+                    <div class="mono" style="margin-top: 12px; font-size: 26px; color: #F3F3EF;">0.08s BURST · ELO PROTECTED</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 5: 6 BADGES -> SATORI RANK CARD (14.4s - 18.6s) ==================== -->
+      <div id="scene-5" class="clip" data-start="14.4" data-duration="4.2" data-track-index="0" data-track-kind="graphics" style="z-index: 5;">
+        <div id="scene-5-wrap" class="scene-inner">
+          <div class="grid-dark"></div>
+
+          <!-- Top Title -->
+          <div style="position: absolute; left: 192px; top: 108px; width: 1536px; display: flex; justify-content: space-between; align-items: center;">
+            <span class="display" style="font-size: 46px; font-weight: 800; color: #F3F3EF; letter-spacing: -0.025em;">
+              6 EARNED DIVISIONS. <span style="color: #E0B145;">ONE VERIFIED RECEIPT.</span>
+            </span>
+            <span class="mono" style="font-size: 26px; font-weight: 700; color: #14C58A;">ED25519</span>
+          </div>
+
+          <!-- Phase 5A: 6 Division Badge Fan Cascade -->
+          <div id="s5-badge-row" style="position: absolute; left: 192px; top: 280px; width: 1536px; display: flex; justify-content: space-between; gap: 24px;" data-layout-allow-overflow>
+            <div class="badge-card s5-badge" style="border-color: #D99559;">
+              <svg width="112" height="112" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#D99559" stroke-width="6" fill="#221912" />
+                <polygon points="50,28 68,50 50,72 32,50" fill="#D99559" />
+              </svg>
+              <span class="display" style="font-size: 30px; font-weight: 800; color: #D99559;">BRONZE</span>
+              <span class="mono" style="font-size: 26px; color: #B6BBC6;">1000+</span>
+            </div>
+
+            <div class="badge-card s5-badge" style="border-color: #C8CFD8;">
+              <svg width="112" height="112" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#C8CFD8" stroke-width="6" fill="#1D2026" />
+                <path d="M32 62L50 32L68 62H32Z" fill="#C8CFD8" />
+              </svg>
+              <span class="display" style="font-size: 30px; font-weight: 800; color: #C8CFD8;">SILVER</span>
+              <span class="mono" style="font-size: 26px; color: #B6BBC6;">1250+</span>
+            </div>
+
+            <div class="badge-card s5-badge" style="border-color: #E6B94C;">
+              <svg width="112" height="112" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#E6B94C" stroke-width="6" fill="#241E11" />
+                <path d="M30 58L50 28L70 58L50 72L30 58Z" fill="#E6B94C" />
+              </svg>
+              <span class="display" style="font-size: 30px; font-weight: 800; color: #E6B94C;">GOLD</span>
+              <span class="mono" style="font-size: 26px; color: #B6BBC6;">1450+</span>
+            </div>
+
+            <div class="badge-card s5-badge" style="border-color: #6BE0E0;">
+              <svg width="112" height="112" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#6BE0E0" stroke-width="6" fill="#112226" />
+                <path d="M30 54L50 26L70 54M30 68L50 40L70 68" stroke="#6BE0E0" stroke-width="7" stroke-linecap="square" />
+              </svg>
+              <span class="display" style="font-size: 28px; font-weight: 800; color: #6BE0E0;">PLATINUM</span>
+              <span class="mono" style="font-size: 26px; color: #B6BBC6;">1650+</span>
+            </div>
+
+            <div class="badge-card s5-badge" style="border-color: #FF6B2B;">
+              <svg width="112" height="112" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#FF6B2B" stroke-width="6" fill="#2A160E" />
+                <path d="M26 52L50 24L74 52L62 72H38L26 52Z" fill="#FF6B2B" />
+              </svg>
+              <span class="display" style="font-size: 30px; font-weight: 800; color: #FF6B2B;">MASTER</span>
+              <span class="mono" style="font-size: 26px; color: #B6BBC6;">1800+</span>
+            </div>
+
+            <div class="badge-card s5-badge" style="border-color: #E0B145; border-width: 3px; background: #1F1B12;">
+              <svg width="112" height="112" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" stroke="#E0B145" stroke-width="7" fill="#2A220F" />
+                <path d="M24 62L36 32L50 48L64 32L76 62H24Z" fill="#E0B145" />
+                <rect x="26" y="68" width="48" height="8" fill="#E0B145" />
+              </svg>
+              <span class="display" style="font-size: 28px; font-weight: 800; color: #E0B145;">CHAMPION</span>
+              <span class="mono" style="font-size: 26px; color: #E0B145;">TOP 1%</span>
+            </div>
+          </div>
+
+          <!-- Phase 5B: Collectible Swiss Calibration Slip Satori Rank Card -->
+          <div id="s5-rank-card">
+            <div id="s5-notch"></div>
+
+            <!-- Card Header -->
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #2E323D; padding-bottom: 26px;">
+              <div style="display: flex; align-items: center; gap: 18px;">
+                <img src="assets/images/logo-mark-dark.svg" alt="SkillDuel dark mark" width="48" height="48" />
+                <span class="mono" style="font-size: 28px; font-weight: 700; color: #F3F3EF;">SQL SPEEDRUN #042</span>
+              </div>
+
+              <!-- Earned 6-division mini crest strip -->
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="width: 18px; height: 18px; border-radius: 4px; background: #D99559; display: inline-block;"></span>
+                <span style="width: 18px; height: 18px; border-radius: 4px; background: #C8CFD8; display: inline-block;"></span>
+                <span style="width: 18px; height: 18px; border-radius: 4px; background: #E6B94C; display: inline-block;"></span>
+                <span style="width: 18px; height: 18px; border-radius: 4px; background: #6BE0E0; display: inline-block;"></span>
+                <span style="width: 18px; height: 18px; border-radius: 4px; background: #FF6B2B; display: inline-block;"></span>
+                <span style="width: 24px; height: 24px; border-radius: 4px; background: #E0B145; display: inline-block;"></span>
+                <span class="mono" style="font-size: 26px; font-weight: 700; color: #E0B145; margin-left: 8px;">6/6</span>
+              </div>
+            </div>
+
+            <!-- Main Elo Row -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin: 44px 0 42px 0;">
+              <div style="display: flex; align-items: baseline; gap: 26px;">
+                <span id="s5-elo-num" class="display" style="font-size: 162px; font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; color: #F3F3EF;">1842</span>
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                  <span class="mono" style="font-size: 32px; font-weight: 700; color: #B6BBC6;">VERIFIED ELO</span>
+                  <span class="mono" style="background: #14C58A; color: #0B0C0E; padding: 8px 22px; border-radius: 8px; font-size: 32px; font-weight: 700; width: fit-content;">+34 ELO</span>
+                </div>
+              </div>
+
+              <!-- Master / Champion Emblem Block -->
+              <div style="background: #1F1B12; border: 3px solid #E0B145; border-radius: 14px; padding: 26px 36px; display: flex; align-items: center; gap: 24px;">
+                <svg width="78" height="78" viewBox="0 0 100 100" fill="none">
+                  <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" stroke="#E0B145" stroke-width="7" fill="#2A220F" />
+                  <path d="M24 62L36 32L50 48L64 32L76 62H24Z" fill="#E0B145" />
+                </svg>
+                <div>
+                  <div class="display" style="font-size: 40px; font-weight: 800; color: #E0B145; line-height: 1;">MASTER</div>
+                  <div class="mono" style="font-size: 28px; font-weight: 700; color: #F3F3EF; margin-top: 8px;">TOP 1.8%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Proportional Split-Sector Bars -->
+            <div style="margin-bottom: 42px;">
+              <div style="display: flex; gap: 12px; height: 28px; margin-bottom: 18px;">
+                <div style="flex: 24; background: #14C58A; border-radius: 6px;"></div>
+                <div style="flex: 40; background: #FF4D00; border-radius: 6px;"></div>
+                <div style="flex: 36; background: #14C58A; border-radius: 6px;"></div>
+              </div>
+              <div class="mono" style="display: flex; justify-content: space-between; font-size: 28px; font-weight: 700; color: #F3F3EF;">
+                <span>S1 0:24.1</span>
+                <span>S2 0:41.8</span>
+                <span>S3 0:38.2</span>
+              </div>
+            </div>
+
+            <!-- Verifiable Footer + Crisp QR Glyph -->
+            <div style="display: flex; align-items: center; justify-content: space-between; border-top: 2px solid #2E323D; padding-top: 26px;">
+              <div class="mono" style="font-size: 27px; font-weight: 700;">
+                <span style="color: #14C58A;">INTEGRITY 0.99</span>
+                <span style="color: #B6BBC6;"> · </span>
+                <span style="color: #E0B145;">ED25519 SIGNED</span>
+                <span style="color: #B6BBC6;"> · </span>
+                <span style="color: #F3F3EF;">skillduel.xyz/v/9f4a</span>
+              </div>
+              <!-- Crisp 5x5 geometric verification QR matrix -->
+              <svg width="78" height="78" viewBox="0 0 7 7" fill="none" style="background: #F3F3EF; padding: 6px; border-radius: 6px;">
+                <rect x="0" y="0" width="2" height="2" fill="#111214" />
+                <rect x="3" y="0" width="1" height="1" fill="#111214" />
+                <rect x="5" y="0" width="2" height="2" fill="#111214" />
+                <rect x="0" y="3" width="1" height="1" fill="#111214" />
+                <rect x="2" y="2" width="2" height="2" fill="#FF4D00" />
+                <rect x="5" y="3" width="2" height="1" fill="#111214" />
+                <rect x="0" y="5" width="2" height="2" fill="#111214" />
+                <rect x="3" y="5" width="1" height="2" fill="#111214" />
+                <rect x="5" y="5" width="2" height="2" fill="#111214" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Audio-reactive bottom telemetry pulse bar -->
+          <div id="rms-bar-s5" class="chrono-glow-bar" style="background: #E0B145;"></div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 6: B2B TALENT RADAR (18.6s - 22.0s) ==================== -->
+      <div id="scene-6" class="clip" data-start="18.6" data-duration="3.4" data-track-index="0" data-track-kind="graphics" style="z-index: 6;">
+        <div id="scene-6-wrap" class="scene-inner">
+          <div class="grid-light"></div>
+          <div class="safe">
+            <!-- Header -->
+            <div style="margin-bottom: 36px;">
+              <h2 class="display" style="font-size: 68px; font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; color: #111214;">
+                SKIP 5,000 AI RESUMES.
+              </h2>
+              <p style="margin-top: 14px; font-size: 30px; font-weight: 500; color: #434750;">
+                Watch 30s verified Skill Reels from opt-in Champions.
+              </p>
+            </div>
+
+            <!-- Architectural B2B Talent Radar Card -->
+            <div id="s6-radar-card" style="background: #FFFFFF; border: 2px solid #C8C8BE; border-radius: 16px; padding: 44px 48px; margin-bottom: 40px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #E7E7E1; padding-bottom: 26px;">
+                <div style="display: flex; align-items: center; gap: 22px;">
+                  <span class="mono" style="font-size: 36px; font-weight: 700; color: #111214;">CANDIDATE #9F4A</span>
+                  <span class="mono" style="background: #111214; color: #F3F3EF; padding: 8px 18px; border-radius: 6px; font-size: 26px; font-weight: 700;">1842 ELO</span>
+                  <span class="mono" style="color: #096949; font-size: 26px; font-weight: 700;">INTEGRITY 0.99</span>
+                </div>
+                <span class="mono" style="background: #E4F7EF; color: #096949; border: 2px solid #096949; padding: 8px 20px; border-radius: 999px; font-size: 26px; font-weight: 700;">OPEN TO INTROS</span>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 48px; margin-top: 38px;">
+                <!-- 30s Skill Reel Scrubber -->
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                    <span class="mono" style="font-size: 26px; font-weight: 700; color: #111214;">30s SKILL REEL (RRWEB)</span>
+                    <span id="s6-reel-time" class="mono" style="font-size: 26px; font-weight: 700; color: #B83600;">0:00 / 0:30</span>
+                  </div>
+
+                  <div style="position: relative; height: 28px; background: #E7E7E1; border: 2px solid #C8C8BE; border-radius: 8px; overflow: hidden;">
+                    <div id="s6-scrubber-fill" style="width: 100%; height: 100%; background: #FF4D00; transform-origin: left center;"></div>
+                  </div>
+
+                  <div class="mono" style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 26px; font-weight: 700; color: #434750;">
+                    <span>S1 0:08</span>
+                    <span>S2 0:19</span>
+                    <span>S3 0:27</span>
+                  </div>
+
+                  <div style="margin-top: 26px; font-size: 26px; font-weight: 500; color: #434750;">
+                    Pseudonymous until accepted. Zero fabricated facts.
+                  </div>
+                </div>
+
+                <!-- Right Scout Intro Box -->
+                <div style="width: 470px; background: #F3F3EF; border: 2px solid #C8C8BE; border-radius: 12px; padding: 30px 32px;">
+                  <div class="mono" style="font-size: 38px; font-weight: 700; color: #111214;">$185k-$220k</div>
+                  <div style="margin-top: 8px; font-size: 26px; font-weight: 600; color: #434750;">Double-Opt-In · Staff Data Eng</div>
+                  <div class="btn-orange" style="margin-top: 26px; width: 100%; height: 74px; font-size: 28px;">
+                    SEND SCOUT INTRO
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Use-Case Pill Strip -->
+            <div style="display: flex; justify-content: space-between; gap: 20px;">
+              <div class="s6-pill" style="flex: 1; text-align: center; background: #111214; color: #F3F3EF; border-radius: 10px; padding: 22px 16px; font-size: 27px; font-weight: 700;">Daily Streaks</div>
+              <div class="s6-pill" style="flex: 1; text-align: center; background: #FFFFFF; color: #111214; border: 2px solid #C8C8BE; border-radius: 10px; padding: 22px 16px; font-size: 27px; font-weight: 700;">1v1 Friend Rooms</div>
+              <div class="s6-pill" style="flex: 1; text-align: center; background: #FFFFFF; color: #111214; border: 2px solid #C8C8BE; border-radius: 10px; padding: 22px 16px; font-size: 27px; font-weight: 700;">GitHub Elo Badges</div>
+              <div class="s6-pill" style="flex: 1; text-align: center; background: #111214; color: #F3F3EF; border-radius: 10px; padding: 22px 16px; font-size: 27px; font-weight: 700;">Sponsored Arenas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 7: END CARD LOCKUP (22.0s - 25.0s) ==================== -->
+      <div id="scene-7" class="clip" data-start="22.0" data-duration="3.0" data-track-index="0" data-track-kind="graphics" style="z-index: 7;">
+        <div id="scene-7-wrap" class="scene-inner">
+          <div class="grid-dark"></div>
+          <div class="safe" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <!-- Animated Caliper-Clash Logo Mark -->
+            <svg width="210" height="210" viewBox="0 0 100 100" fill="none" role="img" aria-label="SkillDuel Caliper-Clash Mark" style="overflow: visible;">
+              <path id="s7-bracket-ul" d="M32 16H64L55 27H37L27 37V55L16 64V32L32 16Z" fill="#F3F3EF" />
+              <path id="s7-bracket-lr" d="M68 84H36L45 73H63L73 63V45L84 36V68L68 84Z" fill="#F3F3EF" />
+              <path id="s7-seam" d="M77 15L85 23L23 85L15 77L77 15Z" fill="#FF4D00" />
+            </svg>
+
+            <h1 id="s7-wordmark" class="display" style="margin-top: 26px; font-size: 122px; font-weight: 800; line-height: 1; letter-spacing: -0.035em; color: #F3F3EF;">
+              SkillDuel
+            </h1>
+
+            <div id="s7-domain" class="mono" style="margin-top: 22px; font-size: 38px; font-weight: 700; color: #FF6B2B; letter-spacing: 0.02em;">
+              skillduel.xyz
+            </div>
+
+            <div id="s7-cta" class="btn-orange" style="margin-top: 44px; width: 490px; height: 94px; font-size: 34px;">
+              <span>PLAY TODAY'S DUEL</span>
+              <span class="mono" style="font-size: 34px;">-&gt;</span>
+            </div>
+
+            <div id="s7-tag" class="mono" style="margin-top: 32px; font-size: 26px; font-weight: 700; color: #B6BBC6;">
+              CALIBRATED · HIGH-TEMPO · UN-FAKEABLE
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Downsampled 5Hz RMS envelope (150 samples across 25.0s, baked deterministically — zero network fetch!)
+      const RMS = [0.075,0,0.034,0.005,0,0.041,0.001,0.005,0.028,0.021,0.052,0.049,0.076,0.108,0.135,0.168,0.223,0.75,0.282,0.185,0.56,0.178,0.105,0.438,0.162,0.061,0.39,0.19,0.109,0.464,0.253,0.154,0.318,0.142,0.138,0.255,0.148,0.517,0.344,0.212,0.679,0.182,0.093,0.751,0.144,0.354,0.68,0.168,0.131,0.543,0.102,0.075,0.551,0.271,0.172,0.431,0.216,0.067,0.341,0.193,0.304,0.373,0.21,0.096,0.259,0.126,0.415,0.206,0.311,0.22,0.159,0.135,0.103,0.143,0.107,0.113,0.077,0.092,0.087,0.107,0.101,0.114,0.084,0.138,0.155,0.2,0.239,0.397,0.278,0.166,0.305,0.159,0.139,0.443,0.288,0.579,0.268,0.163,0.72,0.404,0.292,0.765,0.209,0.142,0.607,0.139,0.337,0.551,0.207,0.123,0.452,0.209,0.358,0.477,0.217,0.163,0.367,0.122,0.093,0.317,0.127,0.093,0.404,0.264,0.496,0.261,0.196,0.655,0.207,0.151,0.735,0.208,0.916,0.305,0.209,0.158,0.149,0.13,0.13,0.121,0.122,0.088,0.121,0.115,0.126,0.101,0.105,0.102,0.069,0.033];
+
+      function sampleRms(t) {
+        const idx = Math.max(0, Math.min(RMS.length - 1, (t / 25) * (RMS.length - 1)));
+        const i0 = Math.floor(idx);
+        const i1 = Math.min(RMS.length - 1, i0 + 1);
+        const f = idx - i0;
+        return RMS[i0] * (1 - f) + RMS[i1] * f;
+      }
+
+      const rmsBarS3 = document.getElementById("rms-bar-s3");
+      const rmsBarS5 = document.getElementById("rms-bar-s5");
+      const hudClock = document.getElementById("hud-clock");
+      const hudArenaLabel = document.getElementById("hud-arena-label");
+      const s4GhostClock = document.getElementById("s4-ghost-clock");
+      const s5EloNum = document.getElementById("s5-elo-num");
+      const s6ReelTime = document.getElementById("s6-reel-time");
+      const s3AiClock = document.getElementById("s3-ai-clock");
+
+      function formatClock(sec) {
+        const clamped = Math.max(0, sec);
+        const m = Math.floor(clamped / 60);
+        const s = Math.floor(clamped % 60);
+        const d = Math.floor((clamped - Math.floor(clamped)) * 10);
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + "." + d;
+      }
+
+      function applyTimeReadouts(t) {
+        const amp = sampleRms(t);
+        if (rmsBarS3) rmsBarS3.style.transform = "scaleX(" + (0.28 + amp * 0.72).toFixed(3) + ")";
+        if (rmsBarS5) rmsBarS5.style.transform = "scaleX(" + (0.25 + amp * 0.75).toFixed(3) + ")";
+
+        // Scene 3 ticking HUD clock (6.2s -> 11.2s)
+        if (t >= 6.2 && t <= 11.2) {
+          const remaining = 108.4 - (t - 6.2);
+          hudClock.textContent = formatClock(remaining);
+          if (t < 8.0) {
+            hudArenaLabel.textContent = "SQL SPEEDRUN";
+          } else if (t < 9.6) {
+            hudArenaLabel.textContent = "BUG HUNT";
+          } else {
+            hudArenaLabel.textContent = "AI VS REAL";
+            const aiLeft = Math.max(4.5, 12.0 - (t - 9.6) * 4.2);
+            s3AiClock.textContent = aiLeft.toFixed(1) + "s";
+          }
+        }
+
+        // Scene 4 ghost countdown sweep (11.2s -> 11.85s)
+        if (t >= 11.2 && t < 11.9) {
+          const g = Math.min(8.0, ((t - 11.2) / 0.65) * 8.0);
+          s4GhostClock.textContent = "00:0" + g.toFixed(1);
+        } else if (t >= 11.9) {
+          s4GhostClock.textContent = "00:08.0";
+        }
+
+        // Scene 5 Elo roll (15.95s -> 16.55s)
+        if (t < 15.95) {
+          s5EloNum.textContent = "1808";
+        } else if (t < 16.55) {
+          const p = (t - 15.95) / 0.6;
+          const eased = 1 - Math.pow(1 - p, 3);
+          s5EloNum.textContent = String(Math.round(1808 + 34 * eased));
+        } else {
+          s5EloNum.textContent = "1842";
+        }
+
+        // Scene 6 30s Skill Reel scrubber time
+        if (t >= 18.8 && t <= 21.4) {
+          const s = Math.min(30, Math.floor(((t - 18.8) / 2.6) * 30));
+          s6ReelTime.textContent = "0:" + String(s).padStart(2, "0") + " / 0:30";
+        } else if (t > 21.4) {
+          s6ReelTime.textContent = "0:30 / 0:30";
+        } else {
+          s6ReelTime.textContent = "0:00 / 0:30";
+        }
+      }
+
+      // Initial deterministic states set strictly via gsap.set (never CSS transforms on animated nodes!)
+      gsap.set("#s1-slash", { rotation: -22, scaleX: 0, opacity: 0 });
+      gsap.set("#s1-stamp", { rotation: -12, scale: 1.6, opacity: 0 });
+      gsap.set(".s1-w1", { opacity: 0, filter: "blur(10px)" });
+      gsap.set(".s1-w2", { opacity: 0, filter: "blur(12px)", y: 24 });
+      gsap.set(".s1-sub", { opacity: 0, y: 12 });
+      gsap.set("#s1-headline-2", { opacity: 0 });
+
+      gsap.set("#s2-browser", { scale: 0.9, opacity: 0, filter: "blur(10px)" });
+      gsap.set("#s2-cursor", { x: 1280, y: 900, opacity: 0 });
+      gsap.set("#s2-flood", { scale: 0, opacity: 0 });
+
+      gsap.set("#s3-sql", { opacity: 1, x: 0, scale: 1 });
+      gsap.set("#s3-sql-result", { opacity: 0, y: 20 });
+      gsap.set("#s3-bug", { opacity: 0, x: 120 });
+      gsap.set("#bug-line-new", { opacity: 0, x: -20 });
+      gsap.set("#s3-ai", { opacity: 0, x: 120 });
+      gsap.set("#s3-reticle", { scale: 1.8, opacity: 0 });
+      gsap.set("#s3-artifact-tag", { opacity: 0, y: 14 });
+      gsap.set("#s3-ai-bar", { scaleX: 1 });
+
+      gsap.set("#s4-title", { opacity: 0, filter: "blur(8px)" });
+      gsap.set("#s4-left", { opacity: 0, x: -60 });
+      gsap.set("#s4-right", { opacity: 0, x: 60 });
+      gsap.set("#s4-ghost-bar", { scaleX: 0 });
+      gsap.set("#s4-ghost-card", { opacity: 0, y: 18 });
+      gsap.set("#s4-row-clean", { opacity: 0, y: 14 });
+      gsap.set("#s4-row-cheat", { opacity: 0, x: 40, scale: 1.06 });
+
+      gsap.set(".s5-badge", { opacity: 0, y: 80, scale: 0.85 });
+      gsap.set("#s5-rank-card", { opacity: 0, y: 90, scale: 0.94 });
+
+      gsap.set("#s6-radar-card", { opacity: 0, scale: 0.88, y: 40 });
+      gsap.set("#s6-scrubber-fill", { scaleX: 0 });
+      gsap.set(".s6-pill", { opacity: 0, y: 22 });
+
+      gsap.set("#s7-bracket-ul", { x: -80, y: -80, opacity: 0 });
+      gsap.set("#s7-bracket-lr", { x: 80, y: 80, opacity: 0 });
+      gsap.set("#s7-seam", { scale: 0, transformOrigin: "center center", opacity: 0 });
+      gsap.set("#s7-wordmark", { opacity: 0, filter: "blur(10px)", y: 14 });
+      gsap.set("#s7-domain", { opacity: 0, y: 12 });
+      gsap.set("#s7-cta", { opacity: 0, scale: 0.92 });
+      gsap.set("#s7-tag", { opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+      const clockProxy = { t: 0 };
+      tl.to(clockProxy, {
+        t: 25,
+        duration: 25,
+        ease: "none",
+        onUpdate: function () { applyTimeReadouts(clockProxy.t); }
+      }, 0);
+
+      // ==================== SCENE 1 (0.0s - 2.8s) ====================
+      tl.fromTo("#s1-resume-card", { opacity: 0, scale: 0.88, rotation: -3 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.35, ease: "expo.out" }, 0.0);
+      tl.to("#s1-stamp", { scale: 1, opacity: 1, duration: 0.16, ease: "power4.out" }, 0.28);
+      tl.to(".s1-w1", { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power4.out" }, 0.18);
+
+      // Slash cuts resume away!
+      tl.to("#s1-slash", { scaleX: 1, opacity: 1, duration: 0.18, ease: "power3.in" }, 1.12);
+      tl.to("#s1-resume-card", { x: -1350, rotation: -18, opacity: 0, filter: "blur(14px)", duration: 0.32, ease: "power3.in" }, 1.24);
+      tl.to(".s1-w1", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 1.22);
+      tl.to("#s1-slash", { opacity: 0, duration: 0.18, ease: "power2.out" }, 1.38);
+
+      // Headline 2 slams cleanly & holds dead still
+      tl.to("#s1-headline-2", { opacity: 1, duration: 0.01 }, 1.40);
+      tl.to(".s1-w2", { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.20, stagger: 0.07, ease: "power4.out" }, 1.42);
+      tl.to(".s1-sub", { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 1.72);
+      // Whip-zoom exit
+      tl.to("#scene-1-wrap", { scale: 1.14, opacity: 0, filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 2.56);
+
+      // ==================== SCENE 2 (2.8s - 6.2s) ====================
+      tl.to("#s2-browser", { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 2.8);
+      tl.to("#s2-cursor", { opacity: 1, duration: 0.18, ease: "power2.out" }, 3.35);
+      // Cursor glides cleanly below tabs straight to PLAY TODAY'S DUEL button
+      tl.to("#s2-cursor", { x: 515, y: 816, duration: 1.25, ease: "power2.inOut" }, 3.45);
+      // Click press rebound
+      tl.to("#s2-cta-btn", { scale: 0.93, duration: 0.10, ease: "power2.in" }, 4.78);
+      tl.to("#s2-cursor", { scale: 0.85, duration: 0.10, ease: "power2.in" }, 4.78);
+      tl.to("#s2-cta-btn", { scale: 1.0, duration: 0.12, ease: "power2.out" }, 4.88);
+      tl.to("#s2-cursor", { scale: 1.0, duration: 0.12, ease: "power2.out" }, 4.88);
+      // Zoom-through-button + Colour Flood into Anodized Graphite!
+      tl.to("#s2-flood", { opacity: 1, duration: 0.05 }, 5.02);
+      tl.to("#s2-flood", { scale: 26, duration: 0.82, ease: "power3.in" }, 5.05);
+      tl.to("#s2-browser", { scale: 1.22, filter: "blur(10px)", duration: 0.72, ease: "power3.in" }, 5.10);
+      tl.to("#s2-cursor", { opacity: 0, duration: 0.18 }, 5.12);
+
+      // ==================== SCENE 3 (6.2s - 11.2s) ====================
+      // 3A: SQL Speedrun (6.2s - 8.0s)
+      tl.fromTo("#s3-sql", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }, 6.2);
+      tl.fromTo(".sql-line", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.18, stagger: 0.10, ease: "power3.out" }, 6.32);
+      tl.to("#s3-sql-result", { opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }, 7.16);
+      tl.to("#hud-s1", { backgroundColor: "#14C58A", borderColor: "#14C58A", color: "#0B0C0E", duration: 0.14 }, 7.22);
+
+      // Whip cut 3A -> 3B at 7.90s
+      tl.to("#s3-sql", { x: -240, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 7.82);
+      tl.to("#s3-bug", { x: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 7.96);
+      tl.to("#hud-s2", { backgroundColor: "#FF4D00", borderColor: "#FF4D00", color: "#111214", duration: 0.14 }, 7.96);
+
+      // 3B: Bug Hunt live fix (8.0s - 9.6s)
+      tl.to("#bug-line-old", { opacity: 0.35, duration: 0.16 }, 8.55);
+      tl.to("#bug-line-new", { opacity: 1, x: 0, duration: 0.20, ease: "expo.out" }, 8.62);
+      tl.to("#bug-test-3", { borderColor: "#14C58A", duration: 0.08 }, 8.86);
+      tl.set("#bug-badge-3", { textContent: "PASS 4ms", color: "#14C58A" }, 8.86);
+      tl.to("#hud-s2", { backgroundColor: "#14C58A", borderColor: "#14C58A", color: "#0B0C0E", duration: 0.06 }, 8.86);
+
+      // Whip cut 3B -> 3C at 9.50s
+      tl.to("#s3-bug", { x: -240, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 9.40);
+      tl.to("#s3-ai", { x: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 9.56);
+      tl.to("#hud-s3", { backgroundColor: "#FF4D00", borderColor: "#FF4D00", color: "#111214", duration: 0.06 }, 9.56);
+
+      // 3C: AI vs Real Forensics (9.6s - 11.2s)
+      tl.to("#s3-ai-bar", { scaleX: 0.48, duration: 1.50, ease: "none" }, 9.60);
+      tl.to("#s3-reticle", { opacity: 1, scale: 1, duration: 0.24, ease: "expo.out" }, 9.95);
+      tl.to("#s3-reticle", { borderColor: "#14C58A", duration: 0.08 }, 10.36);
+      tl.to("#s3-artifact-tag", { opacity: 1, y: 0, duration: 0.20, ease: "expo.out" }, 10.30);
+      tl.to("#s3-ai-verdict", { backgroundColor: "#14C58A", borderColor: "#14C58A", duration: 0.06 }, 10.40);
+      tl.set("#s3-ai-verdict span", { color: "#0B0C0E" }, 10.40);
+      tl.set("#s3-ai-verdict-tag", { textContent: "LOCKED" }, 10.40);
+      tl.to("#hud-s3", { backgroundColor: "#14C58A", borderColor: "#14C58A", color: "#0B0C0E", duration: 0.06 }, 10.40);
+
+      // Dip cut out of Scene 3
+      tl.to("#scene-3-wrap", { opacity: 0.35, duration: 0.10, ease: "power2.in" }, 11.10);
+
+      // ==================== SCENE 4 (11.2s - 14.4s) ====================
+      tl.to("#s4-title", { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 11.24);
+      tl.to("#s4-left", { opacity: 1, x: 0, duration: 0.34, ease: "expo.out" }, 11.30);
+      tl.to("#s4-right", { opacity: 1, x: 0, duration: 0.34, ease: "expo.out" }, 11.42);
+      tl.to("#s4-ghost-bar", { scaleX: 1, duration: 0.65, ease: "power2.inOut" }, 11.26);
+      tl.to("#s4-ghost-card", { opacity: 1, y: 0, duration: 0.26, ease: "expo.out" }, 11.90);
+      tl.to("#s4-row-clean", { opacity: 1, y: 0, duration: 0.26, ease: "expo.out" }, 12.15);
+      tl.to("#s4-row-cheat", { opacity: 1, x: 0, scale: 1, duration: 0.24, ease: "power4.out" }, 12.76);
+      tl.to("#scene-4-wrap", { opacity: 0.3, duration: 0.12, ease: "power2.in" }, 14.28);
+
+      // ==================== SCENE 5 (14.4s - 18.6s) ====================
+      // Phase 5A: 6 Badge Fan Cascade
+      tl.to(".s5-badge", { opacity: 1, y: 0, scale: 1, duration: 0.32, stagger: 0.08, ease: "expo.out" }, 14.48);
+      // Badges compress completely before Rank Card slams in!
+      tl.to("#s5-badge-row", { scale: 0.78, y: -90, opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 15.62);
+      tl.to("#s5-rank-card", { opacity: 1, y: 0, scale: 1, duration: 0.40, ease: "expo.out" }, 15.88);
+      // Subtle carry-across shrink out
+      tl.to("#s5-rank-card", { scale: 0.76, y: 20, opacity: 0, filter: "blur(8px)", duration: 0.32, ease: "power3.in" }, 18.28);
+
+      // ==================== SCENE 6 (18.6s - 22.0s) ====================
+      tl.fromTo("#scene-6-wrap", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, 18.6);
+      tl.to("#s6-radar-card", { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "expo.out" }, 18.68);
+      tl.to("#s6-scrubber-fill", { scaleX: 1, duration: 2.55, ease: "none" }, 18.80);
+      tl.to(".s6-pill", { opacity: 1, y: 0, duration: 0.24, stagger: 0.08, ease: "expo.out" }, 19.65);
+      tl.to("#scene-6-wrap", { opacity: 0.2, duration: 0.14, ease: "power2.in" }, 21.86);
+
+      // ==================== SCENE 7 (22.0s - 25.0s) ====================
+      tl.to("#s7-bracket-ul", { x: 0, y: 0, opacity: 1, duration: 0.32, ease: "expo.out" }, 22.10);
+      tl.to("#s7-bracket-lr", { x: 0, y: 0, opacity: 1, duration: 0.32, ease: "expo.out" }, 22.10);
+      tl.to("#s7-seam", { scale: 1, opacity: 1, duration: 0.24, ease: "power4.out" }, 22.34);
+      tl.to("#s7-wordmark", { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.28, ease: "expo.out" }, 22.48);
+      tl.to("#s7-domain", { opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }, 22.68);
+      tl.to("#s7-cta", { opacity: 1, scale: 1, duration: 0.26, ease: "expo.out" }, 22.80);
+      tl.to("#s7-tag", { opacity: 1, duration: 0.22, ease: "power2.out" }, 22.95);
+      // Dead still hold: 23.17s -> 25.0s (1.83s crisp lockup!)
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      applyTimeReadouts(0);
+    </script>
+  </body>
+</html>

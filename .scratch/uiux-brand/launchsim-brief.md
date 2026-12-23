@@ -1,7 +1,7 @@
 # SkillDuel — Swiss Chrono-Lab Brand & Dual-Engine UX Launch Brief
 
 ## Product Summary
-SkillDuel (skillduel.gg) is a 3-minute live 1v1 competitive skill arena ("Chess.com and GeoGuessr for real-world skills") paired with an opt-in verified B2B recruiting radar.
+SkillDuel (skillduel.xyz) is a 3-minute live 1v1 competitive skill arena ("Chess.com and GeoGuessr for real-world skills") paired with an opt-in verified B2B recruiting radar.
 
 ## Core V1 Arenas & UX Loop
 - **Zero-Friction Instant Entry (<10s):** Guest players start a 3-minute Daily Global Duel or 1v1 Ranked match immediately with zero forced signup wall.

@@ -1,7 +1,7 @@
 # Brand - SkillDuel
 
 **Canonical Identity System:** Swiss Chrono-Lab Telemetry
-**Domain:** `skillduel.gg`
+**Domain:** `skillduel.xyz`
 **Parent Studio:** Codebyte Labs (`codebytelabs.com`)
 **Version:** 1.0 (Dec 23, 2026)
 
