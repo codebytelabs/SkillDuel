@@ -51,6 +51,16 @@ const UUID_REGEX =
 
 const HEX_PREFIX_REGEX = /^[0-9a-f]{6,32}$/i;
 
+export const DEMO_MATCH_ALIASES = new Set([
+  "9f4a",
+  "9f4a00",
+  "9f4a0000-0000-4000-8000-000000000042",
+]);
+
+export function isDemoMatchLookupId(value: string): boolean {
+  return DEMO_MATCH_ALIASES.has(value.trim().toLowerCase());
+}
+
 export function isValidUuid(value: string): boolean {
   return UUID_REGEX.test(value);
 }
@@ -98,7 +108,7 @@ export function getDemoRankCardData(
   baseUrl = "https://skillduel.xyz"
 ): MatchVerificationBundle {
   const matchId = "40000000-0000-4000-8000-000000000006";
-  const shortCode = getShortMatchCode(matchId);
+  const shortCode = "9f4a";
   const cleanBase = baseUrl.replace(/\/+$/, "");
   return {
     matchId,
@@ -123,7 +133,7 @@ export function getDemoRankCardData(
     receipt: null,
     payload: null,
     pqPreviewDisclosure: null,
-    verifyUrl: `${cleanBase}/v/${shortCode}`,
+    verifyUrl: `${cleanBase}/v/9f4a`,
     shortCode,
     isDemo: true,
   };
@@ -187,6 +197,9 @@ export async function loadMatchVerificationData(
   baseUrl = "https://skillduel.xyz"
 ): Promise<MatchVerificationBundle | null> {
   const trimmed = rawId.trim();
+  if (isDemoMatchLookupId(trimmed)) {
+    return getDemoRankCardData(baseUrl);
+  }
   if (!isValidMatchLookupId(trimmed)) {
     return null;
   }

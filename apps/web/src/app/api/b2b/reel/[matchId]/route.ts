@@ -270,6 +270,7 @@ export async function GET(
     stageSplitsMs,
     elo: row.elo_after ?? row.elo_before ?? null,
     targetDurationMs: TARGET_REEL_MS,
+    hasArchivedReplay: Boolean(replayFile),
     storageKey: replayFile?.key ?? null,
     storageCompressed: replayFile?.isGzip ?? false,
     reel,

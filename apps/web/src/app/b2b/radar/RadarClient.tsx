@@ -41,6 +41,7 @@ interface ReelResponse {
   stageSplitsMs: number[];
   elo: number | null;
   targetDurationMs: number;
+  hasArchivedReplay?: boolean;
   storageKey: string | null;
   storageCompressed: boolean;
   reel: {
@@ -916,7 +917,9 @@ export function RadarClient({
 
                       {reel.arenaSlug && reel.arenaSlug !== selectedCandidate.arenaSlug ? (
                         <p className="mt-1.5 text-[11px] text-[#A0A6B2]">
-                          Archived reel: {reel.arenaTitle}
+                          {Boolean(reel.hasArchivedReplay ?? reel.storageKey)
+                            ? `Archived rrweb reel: ${reel.arenaTitle}`
+                            : `Sample split timeline (no archived rrweb file): ${reel.arenaTitle}`}
                         </p>
                       ) : null}
 
@@ -1008,7 +1011,7 @@ export function RadarClient({
                           Sample Seed Preview (Unsigned)
                         </p>
                         <p className="mt-1">
-                          Seeded sample run used to preview the Skill Reel player. Live player duels generate verifiable Ed25519 Match Proof Receipts.
+                          Seeded sample split timeline used to preview the Skill Reel player (no archived rrweb file on this sample). Opted-in live duels archive scoped rrweb replays and generate verifiable Ed25519 Match Proof Receipts.
                         </p>
                         <Link
                           href="/arena/bug-hunt"

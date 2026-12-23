@@ -19,7 +19,7 @@ export const IntegrityTelemetrySchema = z.object({
   minPlausibleSolveMs: z.number().finite().positive().default(2_500),
   rrwebEventCount: z.number().int().nonnegative().default(0),
   isGhostReplay: z.boolean().default(false),
-  stageCount: z.number().int().positive().max(5).default(1),
+  stageCount: z.number().int().positive().max(10).default(1),
 });
 export type IntegrityTelemetry = z.input<typeof IntegrityTelemetrySchema>;
 export type ParsedIntegrityTelemetry = z.output<typeof IntegrityTelemetrySchema>;

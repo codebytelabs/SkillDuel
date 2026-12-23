@@ -37,9 +37,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : data.eloDelta > 0
         ? `+${data.eloDelta} Elo`
         : `${data.eloDelta} Elo`;
-  const title = `${data.arenaTitle} · ${data.displayElo} Elo (${deltaLabel}) | SkillDuel`;
-  const description = `Solved in ${formatSplitMs(data.solveMs)} with Integrity ${data.integrityScore.toFixed(2)}. View cryptographic Match Proof Receipt and challenge this score.`;
-  const ogImage = `/api/og/rank-card?matchId=${encodeURIComponent(data.matchId)}&format=og`;
+  const title = data.isDemo
+    ? `${data.arenaTitle} · Sample Calibration Preview (Unsigned) | SkillDuel`
+    : `${data.arenaTitle} · ${data.displayElo} Elo (${deltaLabel}) | SkillDuel`;
+  const description = data.isDemo
+    ? "Sample Calibration Slip illustrating the SkillDuel proof format. Complete any live duel to mint a verifiable Ed25519 Match Proof Receipt."
+    : `Solved in ${formatSplitMs(data.solveMs)} with Integrity ${data.integrityScore.toFixed(2)}. View cryptographic Match Proof Receipt and challenge this score.`;
+  const ogImage = data.isDemo
+    ? "/api/og/rank-card?demo=1&format=og"
+    : `/api/og/rank-card?matchId=${encodeURIComponent(data.matchId)}&format=og`;
 
   return {
     title,
@@ -105,8 +111,12 @@ export default async function VerifyMatchPage({ params }: PageProps) {
     );
   }
 
-  const ogCardPath = `/api/og/rank-card?matchId=${encodeURIComponent(data.matchId)}&format=og`;
-  const squareCardPath = `/api/og/rank-card?matchId=${encodeURIComponent(data.matchId)}&format=square`;
+  const ogCardPath = data.isDemo
+    ? "/api/og/rank-card?demo=1&format=og"
+    : `/api/og/rank-card?matchId=${encodeURIComponent(data.matchId)}&format=og`;
+  const squareCardPath = data.isDemo
+    ? "/api/og/rank-card?demo=1&format=square"
+    : `/api/og/rank-card?matchId=${encodeURIComponent(data.matchId)}&format=square`;
   const solveFormatted = formatSplitMs(data.solveMs);
   const deltaFormatted = !data.rated
     ? "Unrated"
@@ -114,12 +124,27 @@ export default async function VerifyMatchPage({ params }: PageProps) {
       ? `+${data.eloDelta} ELO`
       : `${data.eloDelta} ELO`;
 
-  const statusMeta =
-    data.receiptState === "verified"
+  const statusMeta = data.isDemo
+    ? {
+        label: "Sample Calibration Preview (Unsigned)",
+        detail:
+          "Sample Calibration Slip illustrating the SkillDuel proof format. Not a live player duel and not cryptographically signed. Complete any live duel to mint a verifiable Ed25519 Match Proof Receipt.",
+        borderClass: "border-[#FDE68A]",
+        bgClass: "bg-[#FEF9EB]",
+        textClass: "text-[#92400E]",
+        icon: (
+          <ShieldQuestion
+            className="h-5 w-5 shrink-0 text-[#B45309]"
+            aria-hidden="true"
+          />
+        ),
+      }
+    : data.receiptState === "verified"
       ? {
           label: "Ed25519 Signature Valid",
           detail: `Verified against server public key${data.verification?.keyId ? ` (${data.verification.keyId})` : ""}.`,
           borderClass: "border-[var(--sd-verified)]",
+          bgClass: "bg-[var(--sd-surface)]",
           textClass: "text-[var(--sd-verified)]",
           icon: <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />,
         }
@@ -130,6 +155,7 @@ export default async function VerifyMatchPage({ params }: PageProps) {
               data.verification?.reason ??
               "Stored receipt signature did not validate against the canonical payload.",
             borderClass: "border-[var(--sd-danger)]",
+            bgClass: "bg-[var(--sd-surface)]",
             textClass: "text-[var(--sd-danger)]",
             icon: <ShieldAlert className="h-5 w-5 shrink-0" aria-hidden="true" />,
           }
@@ -138,19 +164,26 @@ export default async function VerifyMatchPage({ params }: PageProps) {
             detail:
               "This match record does not yet carry a signed Ed25519 Match Proof Receipt.",
             borderClass: "border-[var(--sd-border-strong)]",
+            bgClass: "bg-[var(--sd-surface)]",
             textClass: "text-[var(--sd-ink-muted)]",
             icon: <ShieldQuestion className="h-5 w-5 shrink-0" aria-hidden="true" />,
           };
 
-  const jsonPayload = {
-    verification: data.verification ?? {
-      valid: false,
-      status: data.receiptState,
-      authoritativeAlgorithm: "Ed25519",
-    },
-    receipt: data.receipt,
-    payload: data.payload,
-  };
+  const jsonPayload = data.isDemo
+    ? {
+        sample: true,
+        verified: false,
+        note: "Sample preview card only; complete a live duel to generate an Ed25519-signed Match Proof Receipt.",
+      }
+    : {
+        verification: data.verification ?? {
+          valid: false,
+          status: data.receiptState,
+          authoritativeAlgorithm: "Ed25519",
+        },
+        receipt: data.receipt,
+        payload: data.payload,
+      };
 
   return (
     <div
@@ -170,9 +203,9 @@ export default async function VerifyMatchPage({ params }: PageProps) {
               </h1>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--sd-ink-muted)]">
                 <span>
-                  Match ID{" "}
+                  {data.isDemo ? "Preview ID " : "Match ID "}
                   <span className="sd-tabular font-medium text-[var(--sd-ink)]">
-                    {data.matchId}
+                    {data.isDemo ? `${data.shortCode} (sample preview)` : data.matchId}
                   </span>
                 </span>
                 <a
@@ -186,7 +219,7 @@ export default async function VerifyMatchPage({ params }: PageProps) {
 
             <div
               role="status"
-              className={`inline-flex items-center gap-2 rounded-[var(--sd-radius-pill)] border bg-[var(--sd-surface)] px-4 py-2 text-sm font-semibold ${statusMeta.borderClass} ${statusMeta.textClass}`}
+              className={`inline-flex items-center gap-2 rounded-[var(--sd-radius-pill)] border px-4 py-2 text-sm font-semibold ${statusMeta.bgClass} ${statusMeta.borderClass} ${statusMeta.textClass}`}
             >
               {statusMeta.icon}
               <span>{statusMeta.label}</span>
@@ -196,6 +229,21 @@ export default async function VerifyMatchPage({ params }: PageProps) {
           <p className="max-w-[68ch] text-sm leading-relaxed text-[var(--sd-ink-muted)]">
             {statusMeta.detail}
           </p>
+
+          {data.isDemo ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--sd-radius-sm)] border border-[#FDE68A] bg-[#FEF9EB] px-4 py-3 text-sm text-[#78350F]">
+              <span>
+                This sample calibration preview is unsigned. Play a live duel to mint your own cryptographically signed Ed25519 Match Proof Receipt.
+              </span>
+              <a
+                href="/arena/bug-hunt"
+                className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-[var(--sd-radius-sm)] bg-[var(--sd-accent)] px-4 py-2 text-sm font-semibold text-[var(--sd-accent-ink)] transition-opacity duration-150 hover:opacity-90"
+              >
+                <span>Play Bug Hunt to Mint a Real Signed Receipt</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
 
           {!data.rated ? (
             <div className="rounded-[var(--sd-radius-sm)] border border-[var(--sd-danger)] bg-[var(--sd-surface)] px-4 py-3 text-sm text-[var(--sd-danger)]">
@@ -308,7 +356,7 @@ export default async function VerifyMatchPage({ params }: PageProps) {
         </section>
 
         <VerifyActions
-          matchId={data.matchId}
+          matchId={data.isDemo ? data.shortCode : data.matchId}
           arenaSlug={data.arenaSlug}
           arenaTitle={data.arenaTitle}
           displayElo={data.displayElo}

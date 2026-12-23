@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   getDemoRankCardData,
+  isDemoMatchLookupId,
   isValidMatchLookupId,
   loadMatchVerificationData,
   type CardFormat,
@@ -41,7 +42,7 @@ export async function GET(request: Request): Promise<Response> {
     url.searchParams.get("demo") === "1" || url.searchParams.get("demo") === "true";
   const baseUrl = getBaseUrl(request);
 
-  if (demoFlag) {
+  if (demoFlag || isDemoMatchLookupId(matchId)) {
     const demoKey = `demo:${format}:${baseUrl}`;
     const cachedDemo = pngCache.get(demoKey);
     if (cachedDemo) {

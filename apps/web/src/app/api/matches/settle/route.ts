@@ -44,7 +44,7 @@ const SettleRequestSchema = z
     userId: z.string().uuid().optional(),
     opponentUserId: z.string().uuid().optional(),
     isGhost: z.boolean().default(false),
-    submissions: z.array(StageSubmissionSchema).min(1).max(3),
+    submissions: z.array(StageSubmissionSchema).min(1).max(10),
     opponentRawScore: z.number().int().nonnegative().default(0),
     opponentSolveMs: z.number().int().nonnegative().default(90_000),
     opponentStageSplitsMs: z.array(z.number().int().nonnegative()).optional(),

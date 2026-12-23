@@ -463,8 +463,10 @@ export default function HomePage() {
                     Skip 5,000 AI Resumes. Scout Verified Champions.
                   </h2>
                   <p className="mt-3 text-[1rem] leading-[1.58] text-[var(--sd-ink-muted)]">
-                    Watch 30-second rrweb Skill Reels from opt-in players and send
-                    double-opt-in Scout Intros with an upfront compensation band.
+                    Preview accelerated Skill Reels from opted-in players (sample
+                    split timeline shown below; live opted-in duels archive scoped
+                    rrweb replays) and send double-opt-in Scout Intros with an
+                    upfront compensation band.
                   </p>
                 </div>
 
@@ -527,10 +529,10 @@ export default function HomePage() {
 
                   <div>
                     <div className="text-[0.75rem] font-medium text-[var(--sd-ink-muted)]">
-                      Replay Proof
+                      Timeline Preview
                     </div>
                     <div className="text-[0.875rem] font-bold text-[var(--sd-ink)]">
-                      30s rrweb Skill Reel
+                      Sample Split Timeline
                     </div>
                   </div>
 

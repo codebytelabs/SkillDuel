@@ -59,6 +59,7 @@ export default async function ArenaSlugPage({
       arena={bundle.arena}
       stages={bundle.stages}
       ghost={bundle.ghost}
+      playerElo={bundle.playerElo}
       initialMode={mode}
     />
   );

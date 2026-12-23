@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ClipboardEvent as ReactClipboardEvent,
+} from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -23,7 +30,6 @@ import {
 import type { IntegrityBreakdownItem } from "@skillduel/anticheat";
 import {
   computeDivision,
-  DEFAULT_DISPLAY_ELO,
   DISCONNECT_GRACE_MS,
   GHOST_FALLBACK_MS,
   type Division,
@@ -133,14 +139,24 @@ function getSettlementAccent(arenaSlug: string) {
   };
 }
 
+interface PendingPasteState {
+  text: string;
+  chars: number;
+  stageId: string;
+  selectionStart: number;
+  selectionEnd: number;
+  penalty: number;
+  projectedScore: number;
+  elapsedFromBlurMs?: number;
+}
+
 interface ArenaWorkbenchProps {
   arena: ClientArenaMeta;
   stages: ClientStagePuzzle[];
   ghost: GhostOpponentMeta;
+  playerElo?: number;
   initialMode?: string;
 }
-
-const DEFAULT_PLAYER_ELO = DEFAULT_DISPLAY_ELO + 240;
 
 function getGuestId(): string {
   if (typeof window === "undefined") return "guest-ssr";
@@ -195,10 +211,15 @@ export function ArenaWorkbench({
   arena,
   stages,
   ghost,
+  playerElo,
   initialMode,
 }: ArenaWorkbenchProps) {
   const totalDurationMs = arena.durationSec * 1000;
   const isInstantGhost = initialMode === "ghost";
+  const resolvedPlayerElo =
+    typeof playerElo === "number" && Number.isFinite(playerElo)
+      ? playerElo
+      : Math.max(0, ghost.displayElo - 35);
 
   const [phase, setPhase] = useState<MatchPhase>(isInstantGhost ? "active" : "queue");
   const [queueElapsedMs, setQueueElapsedMs] = useState(0);
@@ -228,6 +249,7 @@ export function ArenaWorkbench({
     message: string;
     severity: "warn" | "danger";
   } | null>(null);
+  const [pendingPaste, setPendingPaste] = useState<PendingPasteState | null>(null);
 
   // Per-stage editor buffers persisted in sessionStorage
   const [buffers, setBuffers] = useState<Record<string, string>>(() => {
@@ -251,6 +273,7 @@ export function ArenaWorkbench({
   const [stageStatusNote, setStageStatusNote] = useState<string | null>(null);
   const [showGhostBanner, setShowGhostBanner] = useState(true);
   const settlingGuardRef = useRef(false);
+  const editorRef = useRef<HTMLTextAreaElement | null>(null);
   const blurStartedAtRef = useRef<number | null>(null);
   const lastBlurEndedAtRef = useRef<number | null>(null);
   const tabBlurCountRef = useRef(0);
@@ -308,6 +331,7 @@ export function ArenaWorkbench({
     lastEditMilestoneAtRef.current = 0;
     setLivePreviewIntegrity(1.0);
     setIntegrityNotice(null);
+    setPendingPaste(null);
     recordMilestone("start", 0);
 
     const recordTabLeave = () => {
@@ -366,8 +390,10 @@ export function ArenaWorkbench({
     };
 
     const onPaste = (event: ClipboardEvent) => {
+      if (event.defaultPrevented) return;
       const target = event.target as HTMLElement | null;
       if (!target || !target.closest("#skillduel-arena-root")) return;
+      if (target.id === "arena-code-editor") return;
       const text = event.clipboardData?.getData("text") ?? "";
       if (text.length >= 30) {
         const openBlurMs =
@@ -548,6 +574,7 @@ export function ArenaWorkbench({
     setCopiedCard(false);
     setLivePreviewIntegrity(1.0);
     setIntegrityNotice(null);
+    setPendingPaste(null);
     settlingGuardRef.current = false;
   }, [totalDurationMs]);
 
@@ -651,7 +678,7 @@ export function ArenaWorkbench({
               rankCardUrl?: string;
               explanation?: string;
             };
-            const eloAfter = data.displayEloAfter ?? DEFAULT_PLAYER_ELO;
+            const eloAfter = data.displayEloAfter ?? resolvedPlayerElo;
             const matchId = data.matchId ?? fallbackMatchId;
             const isVerified = Boolean(data.verified);
             const isRated = Boolean(data.rated) && data.status !== "unrated";
@@ -681,7 +708,7 @@ export function ArenaWorkbench({
               arenaSlug: arena.slug,
               rated: isRated,
               won: isRated && isVerified && (eloDelta > 0 || (eloDelta === 0 && settledSolveMs <= ghost.solveMs)),
-              eloBefore: data.displayEloBefore ?? DEFAULT_PLAYER_ELO,
+              eloBefore: data.displayEloBefore ?? resolvedPlayerElo,
               eloAfter,
               eloDelta,
               division: data.division ?? computeDivision(eloAfter),
@@ -716,10 +743,10 @@ export function ArenaWorkbench({
         arenaSlug: arena.slug,
         rated: false,
         won: false,
-        eloBefore: DEFAULT_PLAYER_ELO,
-        eloAfter: DEFAULT_PLAYER_ELO,
+        eloBefore: resolvedPlayerElo,
+        eloAfter: resolvedPlayerElo,
         eloDelta: 0,
-        division: computeDivision(DEFAULT_PLAYER_ELO),
+        division: computeDivision(resolvedPlayerElo),
         integrityScore: livePreviewIntegrity,
         solveMs: totalSolveMs,
         stageSplitsMs: finalSplits.length > 0 ? finalSplits : [totalSolveMs],
@@ -745,6 +772,7 @@ export function ArenaWorkbench({
       livePreviewIntegrity,
       matchStartMs,
       recordMilestone,
+      resolvedPlayerElo,
       stopAndCollect,
       telemetry.tabSwitches,
       totalDurationMs,
@@ -790,6 +818,109 @@ export function ArenaWorkbench({
     submissions,
     totalDurationMs,
   ]);
+
+  const handleEditorPaste = useCallback(
+    (event: ReactClipboardEvent<HTMLTextAreaElement>) => {
+      if (phase !== "active" || !activeStage || activeStage.kind === "ai-vs-real") {
+        return;
+      }
+      const text = event.clipboardData?.getData("text") ?? "";
+      if (text.length < 30) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const textarea = event.currentTarget;
+      const selectionStart = textarea.selectionStart ?? currentBuffer.length;
+      const selectionEnd = textarea.selectionEnd ?? currentBuffer.length;
+      const openBlurMs =
+        blurStartedAtRef.current !== null
+          ? Math.max(0, Date.now() - blurStartedAtRef.current)
+          : 0;
+      const currentScore = computeAlignedIntegrityPreview(
+        tabBlurCountRef.current,
+        tabBlurTotalMsRef.current + openBlurMs,
+        pasteBurstsRef.current
+      );
+      const elapsedFromBlurMs =
+        lastBlurEndedAtRef.current !== null
+          ? Math.max(0, Date.now() - lastBlurEndedAtRef.current)
+          : undefined;
+      const candidateBurst = {
+        chars: text.length,
+        ...(elapsedFromBlurMs !== undefined ? { elapsedFromBlurMs } : {}),
+        stageIndex: activeStageIndexRef.current,
+      };
+      const projectedScore = computeAlignedIntegrityPreview(
+        tabBlurCountRef.current,
+        tabBlurTotalMsRef.current + openBlurMs,
+        [...pasteBurstsRef.current, candidateBurst]
+      );
+      const penalty = Math.max(0, roundScore(currentScore - projectedScore));
+
+      setPendingPaste({
+        text,
+        chars: text.length,
+        stageId: activeStage.id,
+        selectionStart,
+        selectionEnd,
+        penalty,
+        projectedScore,
+        ...(elapsedFromBlurMs !== undefined ? { elapsedFromBlurMs } : {}),
+      });
+    },
+    [activeStage, currentBuffer.length, phase]
+  );
+
+  const handleKeepTyping = useCallback(() => {
+    setPendingPaste(null);
+    editorRef.current?.focus();
+  }, []);
+
+  const handleConfirmPaste = useCallback(() => {
+    if (!pendingPaste) return;
+    const existing = buffers[pendingPaste.stageId] ?? "";
+    const start = Math.max(0, Math.min(pendingPaste.selectionStart, existing.length));
+    const end = Math.max(start, Math.min(pendingPaste.selectionEnd, existing.length));
+    const nextValue = existing.slice(0, start) + pendingPaste.text + existing.slice(end);
+    handleBufferChange(pendingPaste.stageId, nextValue);
+
+    const openBlurMs =
+      blurStartedAtRef.current !== null
+        ? Math.max(0, Date.now() - blurStartedAtRef.current)
+        : 0;
+    const prevScore = computeAlignedIntegrityPreview(
+      tabBlurCountRef.current,
+      tabBlurTotalMsRef.current + openBlurMs,
+      pasteBurstsRef.current
+    );
+    pasteBurstsRef.current.push({
+      chars: pendingPaste.chars,
+      ...(pendingPaste.elapsedFromBlurMs !== undefined
+        ? { elapsedFromBlurMs: pendingPaste.elapsedFromBlurMs }
+        : {}),
+      stageIndex: activeStageIndexRef.current,
+    });
+    const nextScore = refreshLivePreviewIntegrity();
+    const delta = Math.max(0, roundScore(prevScore - nextScore));
+    const label = pendingPaste.chars >= 80 ? "Large paste" : "Paste burst";
+    setIntegrityNotice({
+      severity: nextScore < 0.8 ? "danger" : "warn",
+      message: `${label} inserted (-${delta.toFixed(2)} Integrity). Live integrity is now ${nextScore.toFixed(2)}; duels below 0.80 settle as Unrated with 0 Elo change.`,
+    });
+
+    const caretPos = start + pendingPaste.text.length;
+    const targetStageId = pendingPaste.stageId;
+    setPendingPaste(null);
+    window.requestAnimationFrame(() => {
+      if (activeStage?.id === targetStageId && editorRef.current) {
+        editorRef.current.focus();
+        editorRef.current.setSelectionRange(caretPos, caretPos);
+      }
+    });
+  }, [activeStage?.id, buffers, handleBufferChange, pendingPaste, refreshLivePreviewIntegrity]);
 
   // Run SQL query preview or Bug Hunt unit tests locally
   const handleRun = useCallback(async () => {
@@ -918,6 +1049,7 @@ export function ArenaWorkbench({
     setTestResults([]);
     setConsoleLines([]);
     setSqlResult(null);
+    setPendingPaste(null);
     setStageStatusNote(`Stage ${activeStageIndex + 1} locked in. Advance to Stage ${activeStageIndex + 2}.`);
   }, [
     activeStage,
@@ -1000,7 +1132,7 @@ export function ArenaWorkbench({
     >
       <SplitSectorHud
         arenaTitle={arena.title}
-        playerElo={DEFAULT_PLAYER_ELO}
+        playerElo={resolvedPlayerElo}
         opponentLabel="OPPONENT"
         opponentElo={ghost.displayElo}
         isGhost={true}
@@ -1373,6 +1505,46 @@ export function ArenaWorkbench({
                   </button>
                 </div>
 
+                {/* Always-Visible Fair Play Policy Cue */}
+                <div className="flex shrink-0 items-center gap-2 border-b border-[#262A34] bg-[#14171D] px-4 py-1.5 text-[0.75rem] text-[#A0A6B2]">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#34D399]" aria-hidden="true" />
+                  <span>
+                    Fair Play Active: Type natively. Large pastes (&gt;=30 chars) are paused before any Integrity deduction.
+                  </span>
+                </div>
+
+                {/* Pre-Deduction Paste Warning Banner */}
+                {pendingPaste ? (
+                  <div
+                    role="alert"
+                    className="flex shrink-0 flex-col gap-2.5 border-b-2 border-[#F59E0B] bg-[#FFFBEB] px-4 py-3 text-[0.8125rem] text-[#78350F]"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
+                      <p className="sd-tabular font-semibold leading-[1.45]">
+                        Paste paused before deduction ({pendingPaste.chars} chars would deduct -{pendingPaste.penalty.toFixed(2)}, dropping Integrity to {pendingPaste.projectedScore.toFixed(2)}
+                        {pendingPaste.projectedScore < 0.8 ? " -> Unrated, 0 Elo" : ""}). Type your solution natively to keep {livePreviewIntegrity.toFixed(2)} Integrity.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleKeepTyping}
+                        className="inline-flex h-8 items-center rounded-lg border border-[#059669] bg-[#10B981] px-3 text-[0.75rem] font-bold text-[#06130E] transition-colors hover:bg-[#059669] hover:text-white"
+                      >
+                        Keep Typing ({livePreviewIntegrity.toFixed(2)} Integrity)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleConfirmPaste}
+                        className="inline-flex h-8 items-center rounded-lg border border-[#D97706] bg-white px-3 text-[0.75rem] font-bold text-[#92400E] transition-colors hover:bg-[#FEF3C7]"
+                      >
+                        Insert Paste Anyway (-{pendingPaste.penalty.toFixed(2)})
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+
                 {/* Editor Surface with Line Numbers */}
                 <div className="flex min-h-[220px] flex-[3] overflow-auto bg-[#16181D]">
                   <div
@@ -1388,8 +1560,10 @@ export function ArenaWorkbench({
                     {arena.slug === "sql-speedrun" ? "SQL query editor" : "JavaScript code editor"}
                   </label>
                   <textarea
+                    ref={editorRef}
                     id="arena-code-editor"
                     value={currentBuffer}
+                    onPaste={handleEditorPaste}
                     onChange={(event) => {
                       if (activeStage) {
                         handleBufferChange(activeStage.id, event.target.value);

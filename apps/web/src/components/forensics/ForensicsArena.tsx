@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Flame, RotateCcw, Share2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ArrowRight, Check, Flame, RotateCcw, Share2, ShieldCheck, X, ZoomIn, ZoomOut } from "lucide-react";
 
 type ForensicsMode = "daily" | "ranked";
 type ForensicsVerdict = "real" | "ai";
@@ -57,6 +57,8 @@ interface StreakRecord {
 
 interface RoundOutcome {
   roundId: string;
+  puzzleId: string;
+  submittedVerdict: ForensicsVerdict | "timeout";
   title: string;
   correct: boolean;
   timedOut: boolean;
@@ -66,6 +68,63 @@ interface RoundOutcome {
   expectedHash: string;
   explanation: string;
 }
+
+interface ArenaMilestoneEvent {
+  type: 5;
+  timestamp: number;
+  data: {
+    tag: "arena_milestone";
+    round: number;
+    action: string;
+  };
+}
+
+interface SettleApiResponse {
+  matchId: string;
+  rated: boolean;
+  integrityScore: number;
+  displayEloAfter: number;
+  eloDelta: number;
+  division: string;
+  explanation: string;
+  receiptSigned: boolean;
+  receiptUrl: string;
+  verificationResults?: Array<{ verified: boolean }>;
+}
+
+interface SettlementState {
+  settling: boolean;
+  matchId: string | null;
+  shortCode: string | null;
+  receiptSigned: boolean;
+  receiptUrl: string | null;
+  shortReceiptUrl: string | null;
+  eloDelta: number | null;
+  displayEloAfter: number | null;
+  division: string | null;
+  integrityScore: number | null;
+  rated: boolean | null;
+  explanation: string | null;
+  verifiedCount: number;
+  error: string | null;
+}
+
+const INITIAL_SETTLEMENT: SettlementState = {
+  settling: false,
+  matchId: null,
+  shortCode: null,
+  receiptSigned: false,
+  receiptUrl: null,
+  shortReceiptUrl: null,
+  eloDelta: null,
+  displayEloAfter: null,
+  division: null,
+  integrityScore: null,
+  rated: null,
+  explanation: null,
+  verifiedCount: 0,
+  error: null,
+};
 
 export interface ForensicsArenaProps {
   initialMode?: ForensicsMode;
@@ -163,13 +222,31 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
   const [outcomes, setOutcomes] = useState<RoundOutcome[]>([]);
   const [streak, setStreak] = useState(0);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [settlement, setSettlement] = useState<SettlementState>(INITIAL_SETTLEMENT);
 
   const roundStartedAtRef = useRef<number>(0);
   const submittedRoundRef = useRef<string | null>(null);
+  const settledSessionRef = useRef<string | null>(null);
+  const milestonesRef = useRef<ArenaMilestoneEvent[]>([]);
+  const tabBlurCountRef = useRef<number>(0);
+  const tabBlurTotalMsRef = useRef<number>(0);
+  const blurStartedAtRef = useRef<number | null>(null);
   const advanceTimerRef = useRef<number | null>(null);
   const sessionAbortRef = useRef<AbortController | null>(null);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+
+  const pushMilestone = useCallback((round: number, action: string) => {
+    milestonesRef.current.push({
+      type: 5,
+      timestamp: Date.now(),
+      data: {
+        tag: "arena_milestone",
+        round,
+        action,
+      },
+    });
+  }, []);
 
   const currentRound = session?.rounds[roundIdx] ?? null;
   const totalScore = outcomes.reduce((sum, item) => sum + item.roundScore, 0);
@@ -198,7 +275,13 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
       setZoomed(false);
       setZoomOrigin({ x: 50, y: 50 });
       setCopiedShare(false);
+      setSettlement(INITIAL_SETTLEMENT);
       submittedRoundRef.current = null;
+      settledSessionRef.current = null;
+      milestonesRef.current = [];
+      tabBlurCountRef.current = 0;
+      tabBlurTotalMsRef.current = 0;
+      blurStartedAtRef.current = null;
 
       try {
         const res = await fetch(`/api/forensics/session?mode=${encodeURIComponent(targetMode)}`, {
@@ -217,6 +300,7 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
         setSession(data);
         setRemainingMs(data.rounds[0].durationMs);
         roundStartedAtRef.current = performance.now();
+        pushMilestone(1, "round_start");
         setPhase("active");
       } catch (err) {
         if ((err as { name?: string }).name === "AbortError") {
@@ -226,7 +310,7 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
         setPhase("error");
       }
     },
-    [clearAdvanceTimer]
+    [clearAdvanceTimer, pushMilestone]
   );
 
   useEffect(() => {
@@ -238,6 +322,134 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
     };
   }, [mode, loadSession, clearAdvanceTimer]);
 
+  const settleSession = useCallback(
+    async (targetSession: ForensicsSession, finalOutcomes: RoundOutcome[]) => {
+      if (finalOutcomes.length === 0 || settledSessionRef.current === targetSession.sessionId) {
+        return;
+      }
+      settledSessionRef.current = targetSession.sessionId;
+
+      if (blurStartedAtRef.current !== null) {
+        tabBlurTotalMsRef.current += Math.max(
+          0,
+          Math.round(performance.now() - blurStartedAtRef.current)
+        );
+        blurStartedAtRef.current = null;
+      }
+
+      const localVerifiedCount = finalOutcomes.filter((o) => o.correct).length;
+      const totalSolveMs = finalOutcomes.reduce((sum, o) => sum + Math.max(500, o.responseMs), 0);
+      const milestones = [...milestonesRef.current];
+
+      setSettlement({
+        ...INITIAL_SETTLEMENT,
+        settling: true,
+        verifiedCount: localVerifiedCount,
+      });
+
+      try {
+        const res = await fetch("/api/matches/settle", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            arenaSlug: "ai-vs-real",
+            mode: targetSession.mode === "daily" ? "daily-global" : "ranked-1v1",
+            isGhost: true,
+            submissions: finalOutcomes.map((o) => ({
+              puzzleId: o.puzzleId,
+              label:
+                o.submittedVerdict === "timeout"
+                  ? "timeout"
+                  : o.submittedVerdict === "ai"
+                    ? "synthetic"
+                    : "real",
+              solveMs: Math.max(500, o.responseMs),
+            })),
+            opponentRawScore: 600,
+            opponentSolveMs: 62000,
+            telemetry: {
+              tabBlurCount: tabBlurCountRef.current,
+              tabBlurTotalMs: tabBlurTotalMsRef.current,
+              pasteBursts: [],
+              solveMs: totalSolveMs,
+              rrwebEventCount: milestones.length,
+            },
+            rrwebEvents: milestones,
+          }),
+        });
+
+        if (settledSessionRef.current !== targetSession.sessionId) {
+          return;
+        }
+
+        if (!res.ok) {
+          const errData = (await res.json().catch(() => ({}))) as { error?: string };
+          throw new Error(errData.error ?? `Settlement failed (${res.status}).`);
+        }
+
+        const data = (await res.json()) as SettleApiResponse;
+        const shortCode = data.matchId.replace(/-/g, "").slice(0, 6).toLowerCase();
+        const serverVerifiedCount = data.verificationResults
+          ? data.verificationResults.filter((r) => r.verified).length
+          : localVerifiedCount;
+
+        setSettlement({
+          settling: false,
+          matchId: data.matchId,
+          shortCode,
+          receiptSigned: Boolean(data.receiptSigned),
+          receiptUrl: data.receiptUrl,
+          shortReceiptUrl: `/v/${shortCode}`,
+          eloDelta: data.eloDelta,
+          displayEloAfter: data.displayEloAfter,
+          division: data.division,
+          integrityScore: data.integrityScore,
+          rated: data.rated,
+          explanation: data.explanation,
+          verifiedCount: serverVerifiedCount,
+          error: null,
+        });
+      } catch (err) {
+        if (settledSessionRef.current !== targetSession.sessionId) {
+          return;
+        }
+        setSettlement({
+          ...INITIAL_SETTLEMENT,
+          settling: false,
+          verifiedCount: localVerifiedCount,
+          error: err instanceof Error ? err.message : "Could not mint signed receipt.",
+        });
+      }
+    },
+    []
+  );
+
+  // Track real tab focus changes during active gameplay for integrity scoring
+  useEffect(() => {
+    if (phase !== "active" && phase !== "feedback") {
+      return;
+    }
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (blurStartedAtRef.current === null) {
+          tabBlurCountRef.current += 1;
+          blurStartedAtRef.current = performance.now();
+        }
+      } else if (blurStartedAtRef.current !== null) {
+        tabBlurTotalMsRef.current += Math.max(
+          0,
+          Math.round(performance.now() - blurStartedAtRef.current)
+        );
+        blurStartedAtRef.current = null;
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [phase]);
+
   const advanceRound = useCallback(() => {
     clearAdvanceTimer();
     if (!session) return;
@@ -248,6 +460,7 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
         session.mode === "daily" ? recordDailyCompletion(session.utcDate) : readStreak().streak;
       setStreak(updatedStreak);
       setPhase("complete");
+      void settleSession(session, outcomes);
       onCompleteRef.current?.({
         mode: session.mode,
         utcDate: session.utcDate,
@@ -267,8 +480,9 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
     setRemainingMs(session.rounds[nextIdx].durationMs);
     submittedRoundRef.current = null;
     roundStartedAtRef.current = performance.now();
+    pushMilestone(nextIdx + 1, "round_start");
     setPhase("active");
-  }, [clearAdvanceTimer, session, roundIdx, totalScore, correctCount, outcomes]);
+  }, [clearAdvanceTimer, session, roundIdx, totalScore, correctCount, outcomes, settleSession, pushMilestone]);
 
   const submitVerdict = useCallback(
     async (verdict: ForensicsVerdict | "timeout") => {
@@ -306,12 +520,15 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
           throw new Error(errData.error ?? `Verification failed (${res.status}).`);
         }
         const verified = (await res.json()) as VerifyResponse;
+        pushMilestone(roundIdx + 1, `verdict_${verdict}`);
         setFeedback(verified);
         setZoomed(false);
         setOutcomes((prev) => [
           ...prev,
           {
             roundId: verified.roundId,
+            puzzleId: verified.puzzleId,
+            submittedVerdict: verdict,
             title: currentRound.title,
             correct: verified.correct,
             timedOut: verified.timedOut,
@@ -331,7 +548,7 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
         setSubmitting(false);
       }
     },
-    [session, currentRound, phase, submitting]
+    [session, currentRound, phase, submitting, roundIdx, pushMilestone]
   );
 
   // 12.0s active round tick timer
@@ -412,7 +629,11 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
   const handleCopyShare = async () => {
     if (!session) return;
     const splits = outcomes.map((o) => (o.correct ? "T" : "F")).join("");
-    const text = `SkillDuel AI vs Real (${session.mode === "daily" ? session.utcDate : "Ranked"}): ${correctCount}/${session.rounds.length} verified, ${totalScore} pts [${splits}]`;
+    const receiptLine =
+      settlement.receiptSigned && settlement.shortCode
+        ? ` Receipt: https://skillduel.xyz/v/${settlement.shortCode}`
+        : "";
+    const text = `SkillDuel AI vs Real (${session.mode === "daily" ? session.utcDate : "Ranked"}): ${correctCount}/${session.rounds.length} verified, ${totalScore} pts [${splits}]${receiptLine}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedShare(true);
@@ -906,6 +1127,97 @@ export function ForensicsArena({ initialMode = "daily", onComplete }: ForensicsA
                     {streak}
                   </p>
                 </div>
+              </div>
+
+              {/* Ed25519 Match Proof Receipt Settlement Block */}
+              <div
+                className="flex flex-col gap-2.5 rounded-[8px] p-3"
+                style={{
+                  backgroundColor: "var(--sd-surface-sunk)",
+                  border: `1px solid ${settlement.receiptSigned ? "var(--sd-verified)" : "var(--sd-border)"}`,
+                }}
+                role="status"
+                aria-live="polite"
+              >
+                {settlement.settling ? (
+                  <p className="sd-tabular text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                    Signing Ed25519 Match Proof Receipt...
+                  </p>
+                ) : settlement.receiptSigned && settlement.shortReceiptUrl ? (
+                  <>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className="inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 text-[11px] font-bold"
+                        style={{
+                          backgroundColor: "rgba(34, 197, 94, 0.14)",
+                          color: "var(--sd-verified)",
+                          border: "1px solid var(--sd-verified)",
+                        }}
+                      >
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        Ed25519 Signed
+                      </span>
+                      <span className="sd-tabular text-[11px]" style={{ color: "var(--sd-ink-muted)" }}>
+                        {settlement.rated ? "Rated Duel" : "Unrated Duel"}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <p className="text-[11px]" style={{ color: "var(--sd-ink-muted)" }}>
+                          Arena Rating
+                        </p>
+                        <p className="sd-tabular text-sm font-bold" style={{ color: "var(--sd-ink)" }}>
+                          {settlement.displayEloAfter ?? 1000} Elo (
+                          {(settlement.eloDelta ?? 0) >= 0 ? "+" : ""}
+                          {settlement.eloDelta ?? 0})
+                        </p>
+                        {settlement.division && (
+                          <p className="text-[11px]" style={{ color: "var(--sd-ink-subtle)" }}>
+                            {settlement.division}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <p className="text-[11px]" style={{ color: "var(--sd-ink-muted)" }}>
+                          Integrity
+                        </p>
+                        <p className="sd-tabular text-sm font-bold" style={{ color: "var(--sd-ink)" }}>
+                          {(settlement.integrityScore ?? 0).toFixed(2)}
+                        </p>
+                        <p className="text-[11px]" style={{ color: "var(--sd-ink-subtle)" }}>
+                          {settlement.shortCode ? `Receipt #${settlement.shortCode}` : "Verified"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <a
+                      href={settlement.shortReceiptUrl}
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[6px] px-3 text-xs font-bold transition-opacity hover:opacity-90"
+                      style={{
+                        backgroundColor: "var(--sd-surface)",
+                        color: "var(--sd-verified)",
+                        border: "1px solid var(--sd-verified)",
+                        fontFamily: "var(--sd-font-display)",
+                      }}
+                    >
+                      <span>Inspect Signed Receipt</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </>
+                ) : settlement.verifiedCount === 0 ? (
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--sd-ink-muted)" }}>
+                    0 verified rounds - score at least 1/10 to mint a signed Ed25519 Match Proof Receipt.
+                  </p>
+                ) : settlement.error ? (
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--sd-danger)" }}>
+                    {settlement.error}
+                  </p>
+                ) : (
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--sd-ink-muted)" }}>
+                    {settlement.explanation ?? "Match settled without a signed Ed25519 receipt."}
+                  </p>
+                )}
               </div>
 
               {/* Per-round split matrix */}

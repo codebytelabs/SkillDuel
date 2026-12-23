@@ -336,11 +336,14 @@ function buildGhostDisclosure(ghostElo: number): string {
   return `Matched with Calibrated Ghost Benchmark (${ghostElo} Elo, within +/-150 Elo of your ladder rating).`;
 }
 
+const FALLBACK_PLAYER_ELO = 1200;
+
 function calibrateGhostElo(playerElo: number, candidateElo: number): number {
-  if (Math.abs(candidateElo - playerElo) > 120) {
-    return Math.max(850, playerElo + 35);
+  if (Math.abs(candidateElo - playerElo) <= 120) {
+    return candidateElo;
   }
-  return candidateElo;
+  const adjusted = Math.max(850, playerElo + 35);
+  return Math.max(playerElo - 120, Math.min(playerElo + 120, adjusted));
 }
 
 const FALLBACK_GHOSTS: Record<ArenaSlug, GhostOpponentMeta> = {
@@ -367,10 +370,10 @@ const FALLBACK_GHOSTS: Record<ArenaSlug, GhostOpponentMeta> = {
   "ai-vs-real": {
     userId: "10000000-0000-4000-8000-000000000001",
     label: "CALIBRATED GHOST",
-    displayElo: 1275,
-    division: computeDivision(1275),
+    displayElo: 1235,
+    division: computeDivision(1235),
     isGhost: true,
-    disclosure: buildGhostDisclosure(1275),
+    disclosure: buildGhostDisclosure(1235),
     solveMs: 54_000,
     stageSplitsMs: [11_000, 10_800, 10_900, 11_100, 10_200],
   },
@@ -380,6 +383,7 @@ export interface LoadedArenaBundle {
   arena: ClientArenaMeta;
   stages: ClientStagePuzzle[];
   ghost: GhostOpponentMeta;
+  playerElo: number;
   dbConnected: boolean;
 }
 
@@ -499,6 +503,7 @@ export async function loadArenaBundle(
         },
         stages,
         ghost,
+        playerElo,
         dbConnected: true,
       };
     }
@@ -513,6 +518,7 @@ export async function loadArenaBundle(
     },
     stages: FALLBACK_STAGES[slug],
     ghost: FALLBACK_GHOSTS[slug],
+    playerElo: FALLBACK_PLAYER_ELO,
     dbConnected: false,
   };
 }
