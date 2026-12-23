@@ -537,9 +537,10 @@ export default function HomePage() {
                     Hiring Teams / SkillDuel Scout
                   </h3>
                   <p className="mt-2 text-[0.9rem] leading-[1.58] text-[var(--sd-ink-muted)]">
-                    Filter opted-in Champions, watch 30s accelerated Skill Reels, verify
-                    Ed25519 receipts, and send double-opt-in Scout Intros with upfront
-                    compensation bands. Zero card charges during Live Preview.
+                    Built to filter opted-in Champions, review accelerated Skill
+                    Reels and Ed25519 receipts, and send double-opt-in Scout Intros
+                    with upfront compensation bands. Live Preview currently shows 1
+                    seeded sample profile (0 live opted-in); zero card charges today.
                   </p>
                 </div>
 
@@ -582,10 +583,10 @@ export default function HomePage() {
                     Skip 5,000 AI Resumes. Scout Verified Champions.
                   </h2>
                   <p className="mt-3 text-[1rem] leading-[1.58] text-[var(--sd-ink-muted)]">
-                    Preview accelerated Skill Reels from opted-in players (sample
-                    split timeline shown below; live opted-in duels archive scoped
-                    rrweb replays) and send double-opt-in Scout Intros with an
-                    upfront compensation band.
+                    Built for hiring teams to review accelerated Skill Reels and
+                    Ed25519 receipts from opted-in players with upfront compensation
+                    bands. Live Preview currently shows 1 seeded sample split
+                    timeline (0 live opted-in candidates).
                   </p>
                 </div>
 
