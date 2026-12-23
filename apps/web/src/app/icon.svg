@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="SkillDuel">
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="#111214" stroke="#2A2E39" stroke-width="1.5"/>
+  <path d="M20 10H41L35 17H24L17 24V35L10 41V20L20 10Z" fill="#FAF8F5"/>
+  <path d="M44 54H23L29 47H40L47 40V29L54 23V44L44 54Z" fill="#FAF8F5"/>
+  <path d="M49 9L55 15L15 55L9 49L49 9Z" fill="#FF5A2C"/>
+</svg>

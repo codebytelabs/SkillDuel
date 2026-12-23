@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { TopNav } from "@/components/chrome/TopNav";
 import type {
   RadarCandidateRow,
   RecruiterOrgSummary,
@@ -304,6 +305,15 @@ export function RadarClient({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [drawerOpen]);
 
+  // Refresh viewer and org credits when auth state changes in TopNav.
+  useEffect(() => {
+    const onAuthChanged = () => {
+      void syncUrlAndFetch({ arena, minElo, minClean, proctoredOnly });
+    };
+    window.addEventListener("skillduel:auth-changed", onAuthChanged);
+    return () => window.removeEventListener("skillduel:auth-changed", onAuthChanged);
+  }, [arena, minElo, minClean, proctoredOnly, syncUrlAndFetch]);
+
   const activeEvent = useMemo(() => {
     if (!reel || reel.reel.events.length === 0) return null;
     let current = reel.reel.events[0];
@@ -364,6 +374,7 @@ export function RadarClient({
       body: JSON.stringify({ email: "recruiter@local.dev" }),
     });
     if (res.ok) {
+      window.dispatchEvent(new Event("skillduel:auth-changed"));
       await syncUrlAndFetch({ arena, minElo, minClean, proctoredOnly });
     } else {
       setIntroFeedback({ kind: "error", text: "Could not start recruiter session." });
@@ -467,72 +478,31 @@ export function RadarClient({
   return (
     <div
       data-surface="concrete"
-      className="min-h-screen bg-[#FAF8F5] text-[#1A1D24]"
+      className="flex min-h-screen flex-col bg-[#FAF8F5] text-[#1A1D24]"
       style={{ fontFamily: "var(--sd-font-body)" }}
     >
-      {/* Top Header */}
-      <header className="border-b border-[#E5E2DC] bg-white">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 text-[18px] font-bold tracking-[-0.025em] text-[#1A1D24]"
-              style={{ fontFamily: "var(--sd-font-display)" }}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 100 100"
-                fill="none"
-                width="24"
-                height="24"
-                aria-hidden="true"
-              >
-                <path d="M32 16H64L55 27H37L27 37V55L16 64V32L32 16Z" fill="#1A1D24" />
-                <path d="M68 84H36L45 73H63L73 63V45L84 36V68L68 84Z" fill="#1A1D24" />
-                <path d="M77 15L85 23L23 85L15 77L77 15Z" fill="#FF5A2C" />
-              </svg>
-              <span>SkillDuel</span>
-            </Link>
-            <nav aria-label="Primary" className="hidden items-center gap-5 text-sm sm:flex">
-              <Link
-                href="/arena"
-                className="font-medium text-[#525866] hover:text-[#1A1D24]"
-              >
-                Arenas
-              </Link>
-              <Link
-                href="/scout"
-                className="font-bold text-[#1A1D24]"
-              >
-                Hire Talent
-              </Link>
-              <Link
-                href="/settings"
-                className="font-medium text-[#525866] hover:text-[#1A1D24]"
-              >
-                Settings
-              </Link>
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-3">
+      {/* Shared Top Header */}
+      <TopNav
+        variant="light"
+        rightSlot={
+          <div className="flex items-center gap-2">
             {org ? (
-              <span className="sd-tabular hidden rounded-full border border-[#DDD6FE] bg-[#F3F0FF] px-3 py-1 text-xs font-semibold text-[#5B21B6] md:inline-flex">
+              <span className="sd-tabular hidden rounded-full border border-[var(--sd-lavender-border)] bg-[var(--sd-lavender-bg)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--sd-lavender-ink)] xl:inline-flex">
                 {org.name} · {org.introCredits} credits
               </span>
             ) : null}
             <button
               type="button"
               onClick={openReserveModal}
-              className="rounded-xl border-b-[2px] border-[#000000] bg-[#1A1D24] px-3.5 py-2 text-xs font-bold text-white transition-[transform,background-color] duration-150 hover:bg-[#2A2E39] active:translate-y-[1px] sm:text-sm"
+              className="hidden h-9 items-center justify-center rounded-full border border-[#000000] border-b-[3px] bg-[#1C1917] px-3.5 text-[0.8125rem] font-bold text-white transition-[transform,background-color] duration-[var(--sd-dur-fast)] hover:bg-[#2A2E39] active:translate-y-[1px] active:border-b-[2px] sm:inline-flex"
             >
               Reserve Team Access
             </button>
           </div>
-        </div>
-      </header>
+        }
+      />
 
-      <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
         {/* Heading Row */}
         <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E2DC] pb-6 md:flex-row md:items-end">
           <div>
@@ -553,11 +523,18 @@ export function RadarClient({
               Open to Intros Only
             </span>
             <Link
-              href="/settings"
+              href={viewer ? "/settings" : "/sign-in?next=/scout"}
               className="rounded-xl border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-white px-3 py-1.5 font-semibold text-[#1A1D24] transition-colors hover:bg-[#FAF8F5]"
             >
               {viewer ? `Signed in: ${viewer.handle}` : "Sign In / Switch Account"}
             </Link>
+            <button
+              type="button"
+              onClick={openReserveModal}
+              className="inline-flex rounded-xl border-b-[2px] border-[#000000] bg-[#1C1917] px-3 py-1.5 text-xs font-bold text-white sm:hidden"
+            >
+              Reserve Team Access
+            </button>
           </div>
         </div>
 
@@ -968,10 +945,10 @@ export function RadarClient({
                         </button>
                       ) : null}
                       <Link
-                        href="/settings"
+                        href="/sign-in?next=/scout"
                         className="inline-flex items-center rounded-xl border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-white px-3 py-2 text-xs font-semibold text-[#1A1D24]"
                       >
-                        Go to Settings
+                        Sign In
                       </Link>
                     </div>
                   </div>
@@ -1058,6 +1035,36 @@ export function RadarClient({
           ) : null}
         </div>
       </main>
+
+      <footer
+        data-surface="concrete"
+        className="border-t border-[var(--sd-border)] bg-[var(--sd-bg)] text-[var(--sd-ink-muted)]"
+      >
+        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 px-4 py-8 text-[0.8125rem] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span
+              className="font-extrabold text-[var(--sd-ink)]"
+              style={{ fontFamily: "var(--sd-font-display)" }}
+            >
+              SkillDuel
+            </span>
+            <span className="sd-tabular">skillduel.xyz</span>
+            <span>Subscription-only competition. Zero player cash wagers.</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 font-semibold">
+            <Link href="/arena" className="transition-colors hover:text-[var(--sd-ink)]">
+              Arenas
+            </Link>
+            <Link href="/scout" className="transition-colors hover:text-[var(--sd-ink)]">
+              Hire Talent
+            </Link>
+            <Link href="/settings" className="transition-colors hover:text-[var(--sd-ink)]">
+              Settings
+            </Link>
+          </div>
+        </div>
+      </footer>
 
       {/* Zero-Charge Team Early Access Dialog */}
       <dialog

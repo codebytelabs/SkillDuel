@@ -15,6 +15,8 @@
     "test:b2b": "vitest run src/app/api/b2b"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.3.3",
+    "@resvg/resvg-js": "^2.6.2",
     "@skillduel/anticheat": "workspace:*",
     "@skillduel/auth": "workspace:*",
     "@skillduel/db": "workspace:*",
@@ -23,8 +25,8 @@
     "@skillduel/sandbox-wasm": "workspace:*",
     "@skillduel/shared": "workspace:*",
     "@skillduel/verifier": "workspace:*",
-    "@electric-sql/pglite": "^0.3.3",
-    "@resvg/resvg-js": "^2.6.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "colyseus.js": "^0.16.17",
     "lucide-react": "^0.511.0",
     "next": "^15.3.2",

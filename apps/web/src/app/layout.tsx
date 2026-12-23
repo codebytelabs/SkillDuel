@@ -38,6 +38,36 @@ export const metadata: Metadata = {
   description:
     "Live 3-minute 1v1 competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with replay-verified OpenSkill Elo and Ed25519 Match Proof Receipts.",
   metadataBase: new URL("https://skillduel.xyz"),
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    title: "SkillDuel | 3-Minute Skill Duels. Verified Elo.",
+    description:
+      "Live 3-minute 1v1 competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with replay-verified OpenSkill Elo and Ed25519 Match Proof Receipts.",
+    url: "https://skillduel.xyz",
+    siteName: "SkillDuel",
+    images: [
+      {
+        url: "/api/og/rank-card?demo=1",
+        width: 1200,
+        height: 630,
+        alt: "SkillDuel Verified Elo Calibration Slip",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SkillDuel | 3-Minute Skill Duels. Verified Elo.",
+    description:
+      "Live 3-minute 1v1 competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with replay-verified OpenSkill Elo and Ed25519 Match Proof Receipts.",
+    images: ["/api/og/rank-card?demo=1"],
+  },
 };
 
 export const viewport: Viewport = {

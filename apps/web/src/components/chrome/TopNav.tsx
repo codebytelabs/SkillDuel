@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
+import {
+  createSupabaseBrowserClient,
+  isSupabaseAuthConfigured,
+} from "@/lib/supabase/client";
 
 const NAV_LINKS = [
   { href: "/arena/daily", label: "Daily Duel" },
@@ -12,14 +16,49 @@ const NAV_LINKS = [
   { href: "/settings", label: "Settings" },
 ] as const;
 
-interface TopNavProps {
-  variant?: "light" | "dark";
+interface TopNavSessionUser {
+  id: string;
+  email: string;
+  name: string;
+  handle: string;
+  role: string;
+  planTier: string;
 }
 
-export function TopNav({ variant = "light" }: TopNavProps) {
+interface TopNavProps {
+  variant?: "light" | "dark";
+  rightSlot?: ReactNode;
+}
+
+export function TopNav({ variant = "light", rightSlot }: TopNavProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [user, setUser] = useState<TopNavSessionUser | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
   const isDark = variant === "dark";
+
+  const fetchSession = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/session", { cache: "no-store" });
+      if (!res.ok) {
+        setUser(null);
+        return;
+      }
+      const data = (await res.json()) as { user?: TopNavSessionUser | null };
+      setUser(data.user ?? null);
+    } catch {
+      setUser(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    void fetchSession();
+    const onAuthChanged = () => {
+      void fetchSession();
+    };
+    window.addEventListener("skillduel:auth-changed", onAuthChanged);
+    return () => window.removeEventListener("skillduel:auth-changed", onAuthChanged);
+  }, [fetchSession]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -31,6 +70,35 @@ export function TopNav({ variant = "light" }: TopNavProps) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sign-out" }),
+      });
+      if (isSupabaseAuthConfigured()) {
+        const supabase = createSupabaseBrowserClient();
+        if (supabase) {
+          await supabase.auth.signOut().catch(() => {});
+        }
+      }
+      setUser(null);
+      setMenuOpen(false);
+      window.dispatchEvent(new Event("skillduel:auth-changed"));
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
+  const signInHref =
+    pathname && pathname !== "/" && pathname !== "/sign-in"
+      ? `/sign-in?next=${encodeURIComponent(pathname)}`
+      : "/sign-in";
+
+  const avatarInitial = (user?.handle?.[0] ?? user?.name?.[0] ?? "S").toUpperCase();
 
   return (
     <header
@@ -106,17 +174,57 @@ export function TopNav({ variant = "light" }: TopNavProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href="/settings"
-            className={
-              isDark
-                ? "inline-flex h-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] px-4 text-[0.8125rem] font-semibold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#232732] active:translate-y-[1px] active:border-b-[2px]"
-                : "inline-flex h-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] px-4 text-[0.8125rem] font-bold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:border-[#D3CCC0] hover:bg-[var(--sd-surface-sunk)] active:translate-y-[1px] active:border-b-[2px]"
-            }
-          >
-            Sign in
-          </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          {rightSlot}
+
+          {user ? (
+            <>
+              <Link
+                href="/settings"
+                className={
+                  isDark
+                    ? "inline-flex h-9 items-center gap-2 rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] pl-1.5 pr-3.5 text-[0.8125rem] font-semibold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#232732] active:translate-y-[1px] active:border-b-[2px]"
+                    : "inline-flex h-9 items-center gap-2 rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] pl-1.5 pr-3.5 text-[0.8125rem] font-bold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:border-[#D3CCC0] hover:bg-[var(--sd-surface-sunk)] active:translate-y-[1px] active:border-b-[2px]"
+                }
+              >
+                <span
+                  aria-hidden="true"
+                  className={
+                    isDark
+                      ? "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#4C1D95] bg-[#2E1065] text-[0.6875rem] font-extrabold text-[#DDD6FE]"
+                      : "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--sd-lavender-border)] bg-[var(--sd-lavender-bg)] text-[0.6875rem] font-extrabold text-[var(--sd-lavender-ink)]"
+                  }
+                >
+                  {avatarInitial}
+                </span>
+                <span className="max-w-[110px] truncate">@{user.handle}</span>
+              </Link>
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={handleSignOut}
+                className={
+                  isDark
+                    ? "hidden h-9 items-center gap-1.5 rounded-full border border-[var(--sd-border)] bg-transparent px-3 text-[0.75rem] font-semibold text-[var(--sd-ink-muted)] transition-colors hover:bg-white/[0.06] hover:text-[var(--sd-ink)] disabled:opacity-50 sm:inline-flex"
+                    : "hidden h-9 items-center gap-1.5 rounded-full border border-transparent bg-transparent px-2.5 text-[0.75rem] font-bold text-[var(--sd-ink-muted)] transition-colors hover:bg-[var(--sd-surface-sunk)] hover:text-[var(--sd-ink)] disabled:opacity-50 sm:inline-flex"
+                }
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Sign out</span>
+              </button>
+            </>
+          ) : (
+            <Link
+              href={signInHref}
+              className={
+                isDark
+                  ? "inline-flex h-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] px-4 text-[0.8125rem] font-semibold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#232732] active:translate-y-[1px] active:border-b-[2px]"
+                  : "inline-flex h-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] px-4 text-[0.8125rem] font-bold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:border-[#D3CCC0] hover:bg-[var(--sd-surface-sunk)] active:translate-y-[1px] active:border-b-[2px]"
+              }
+            >
+              Sign in
+            </Link>
+          )}
 
           <button
             type="button"
@@ -174,6 +282,23 @@ export function TopNav({ variant = "light" }: TopNavProps) {
                 </li>
               );
             })}
+            {user ? (
+              <li className="mt-1 border-t border-[var(--sd-border)] pt-2">
+                <button
+                  type="button"
+                  disabled={signingOut}
+                  onClick={handleSignOut}
+                  className={`flex w-full items-center gap-2 rounded-[12px] px-3.5 py-2.5 text-left text-[0.9375rem] font-semibold ${
+                    isDark
+                      ? "text-[var(--sd-ink-muted)] hover:bg-white/[0.06] hover:text-[var(--sd-ink)]"
+                      : "text-[var(--sd-ink-muted)] hover:bg-[var(--sd-surface-sunk)] hover:text-[var(--sd-ink)]"
+                  }`}
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  <span>Sign out (@{user.handle})</span>
+                </button>
+              </li>
+            ) : null}
           </ul>
         </nav>
       ) : null}
