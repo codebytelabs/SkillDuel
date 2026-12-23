@@ -22,13 +22,15 @@ Live 1v1 competitive skill battles in browser WASM (`skillduel.xyz`) with an 8-s
 
 ---
 
-## 25-Second Product Demo Video
+## 25-Second Product Demo
 
-[![SkillDuel 25s Product Demo](apps/web/public/media/skillduel-demo-poster.jpg)](apps/web/public/media/skillduel-demo.mp4)
+<p align="center">
+  <a href="https://skillduel.xyz">
+    <img src="docs/assets/skillduel-demo.gif" alt="SkillDuel 25-second product demo" width="100%">
+  </a>
+</p>
 
-> *Click the poster above to play the 25-second product tour in GitHub's video viewer, or watch it live on [skillduel.xyz](https://skillduel.xyz).*
->
-> **Demo Media:** [`skillduel-demo.mp4`](apps/web/public/media/skillduel-demo.mp4) | Poster: [`skillduel-demo-poster.jpg`](apps/web/public/media/skillduel-demo-poster.jpg)
+> *Auto-playing 25-second preview. Click above to open the live experience with full audio at [skillduel.xyz](https://skillduel.xyz), or download the 1080p MP4: [`skillduel-demo.mp4`](apps/web/public/media/skillduel-demo.mp4).*
 
 ---
 
