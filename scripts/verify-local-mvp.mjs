@@ -333,8 +333,10 @@ async function main() {
       const html = await res.text();
       assert(res.status === 200, `GET / returned ${res.status}`);
       assert(
-        html.includes("Play Today&#x27;s Duel") || html.includes("Play Today's Duel"),
-        "GET / missing Play Today's Duel CTA"
+        html.includes("Play Bug Hunt Now") ||
+          html.includes("Play Today&#x27;s Duel") ||
+          html.includes("Play Today's Duel"),
+        "GET / missing primary Play Duel CTA"
       );
       assert(!html.includes("14,281"), "GET / contains banned fake stat 14,281");
       assert(!html.toLowerCase().includes("eyebrow"), "GET / contains eyebrow kicker reference");

@@ -4,9 +4,11 @@ import { Clock, ScanEye, ShieldCheck } from "lucide-react";
 interface DivisionTier {
   name: string;
   eloBand: string;
-  borderClass: string;
+  cardClass: string;
+  pillClass: string;
   badgeColor: string;
   accentColor: string;
+  fillColor: string;
   rankIndex: number;
   highlight?: boolean;
 }
@@ -15,58 +17,70 @@ const DIVISIONS: readonly DivisionTier[] = [
   {
     name: "Bronze",
     eloBand: "< 1050",
-    borderClass: "border-[#A9744F]/35",
+    cardClass: "border-[#E5CFC0] bg-white",
+    pillClass: "bg-[#FBF1EA] text-[#7C4A26]",
     badgeColor: "#A9744F",
-    accentColor: "#6B462B",
+    accentColor: "#7C4A26",
+    fillColor: "#FBF1EA",
     rankIndex: 1,
   },
   {
     name: "Silver",
     eloBand: "1050+",
-    borderClass: "border-[#B8C0CC]/35",
-    badgeColor: "#B8C0CC",
-    accentColor: "#6C7382",
+    cardClass: "border-[#D8DFE8] bg-white",
+    pillClass: "bg-[#F1F5F9] text-[#475569]",
+    badgeColor: "#64748B",
+    accentColor: "#475569",
+    fillColor: "#F1F5F9",
     rankIndex: 2,
   },
   {
     name: "Gold",
     eloBand: "1250+",
-    borderClass: "border-[#D4A33A]/40",
-    badgeColor: "#D4A33A",
-    accentColor: "#8A6518",
+    cardClass: "border-[#F0D68A] bg-white",
+    pillClass: "bg-[#FEF6DA] text-[#92400E]",
+    badgeColor: "#CA8A04",
+    accentColor: "#92400E",
+    fillColor: "#FEF6DA",
     rankIndex: 3,
   },
   {
     name: "Platinum",
     eloBand: "1500+",
-    borderClass: "border-[#8CD3E0]/40",
-    badgeColor: "#8CD3E0",
-    accentColor: "#3A7B88",
+    cardClass: "border-[#C2D8FF] bg-white",
+    pillClass: "bg-[#EEF4FF] text-[#1D4ED8]",
+    badgeColor: "#2563EB",
+    accentColor: "#1D4ED8",
+    fillColor: "#EEF4FF",
     rankIndex: 4,
   },
   {
     name: "Master",
     eloBand: "1750+",
-    borderClass: "border-[#14C58A]/45",
-    badgeColor: "#14C58A",
-    accentColor: "#0B7A55",
+    cardClass: "border-[#B5E8CE] bg-white",
+    pillClass: "bg-[#EBF9F2] text-[#047857]",
+    badgeColor: "#059669",
+    accentColor: "#047857",
+    fillColor: "#EBF9F2",
     rankIndex: 5,
   },
   {
     name: "Champion",
     eloBand: "2000+",
-    borderClass: "border-[#E0B145]/70",
-    badgeColor: "#E0B145",
-    accentColor: "#8F6812",
+    cardClass: "border-[#D9A72A] bg-[#FFFBEB]",
+    pillClass: "bg-[#FDE68A] text-[#78350F]",
+    badgeColor: "#B45309",
+    accentColor: "#78350F",
+    fillColor: "#FEF3C7",
     rankIndex: 6,
     highlight: true,
   },
 ];
 
 const FAIRNESS_PILLS = [
-  { label: "8s Verified Ghost", icon: Clock, colorClass: "text-[#FF5E1A]" },
-  { label: "rrweb Integrity >= 0.80", icon: ScanEye, colorClass: "text-[#14C58A]" },
-  { label: "Ed25519 Signed Proof", icon: ShieldCheck, colorClass: "text-[#E0B145]" },
+  { label: "8s Verified Ghost", icon: Clock, colorClass: "text-[var(--sd-accent-text)]" },
+  { label: "rrweb Integrity >= 0.80", icon: ScanEye, colorClass: "text-[var(--sd-verified)]" },
+  { label: "Ed25519 Signed Proof", icon: ShieldCheck, colorClass: "text-[var(--sd-champion)]" },
 ] as const;
 
 function DivisionEmblem({ tier }: { tier: DivisionTier }) {
@@ -79,46 +93,41 @@ function DivisionEmblem({ tier }: { tier: DivisionTier }) {
       aria-hidden="true"
       className="h-10 w-10 shrink-0"
     >
-      {/* Outer Swiss Shield Polygon */}
       <path
         d="M24 3L41 11V25.5C41 35 33.4 41.9 24 45C14.6 41.9 7 35 7 25.5V11L24 3Z"
-        fill="#0D0E12"
+        fill={tier.fillColor}
         stroke={tier.badgeColor}
-        strokeWidth={tier.highlight ? "2.25" : "1.5"}
+        strokeWidth={tier.highlight ? "2.4" : "1.8"}
+        strokeLinejoin="round"
       />
-      {/* Inner recessed geometric bevel */}
       <path
-        d="M24 8.5L36 14.2V24.8C36 31.4 30.6 36.4 24 39C17.4 36.4 12 31.4 12 24.8V14.2L24 8.5Z"
-        fill="#16181F"
+        d="M24 9L35.5 14.5V24.6C35.5 31 30.3 35.8 24 38.4C17.7 35.8 12.5 31 12.5 24.6V14.5L24 9Z"
+        fill="#FFFFFF"
         stroke={tier.accentColor}
         strokeWidth="1"
+        strokeLinejoin="round"
+        opacity="0.7"
       />
-      {/* Caliper tier chevrons / bars */}
       {tier.rankIndex >= 1 ? (
         <path
           d="M17.5 29L24 23.5L30.5 29"
           stroke={tier.badgeColor}
-          strokeWidth="2"
-          strokeLinecap="square"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       ) : null}
       {tier.rankIndex >= 3 ? (
         <path
           d="M17.5 22.5L24 17L30.5 22.5"
           stroke={tier.badgeColor}
-          strokeWidth="2"
-          strokeLinecap="square"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       ) : null}
       {tier.rankIndex >= 5 ? (
-        <circle cx="24" cy="13.5" r="2" fill={tier.badgeColor} />
-      ) : null}
-      {tier.highlight ? (
-        <path
-          d="M15 11.5L24 7.2L33 11.5"
-          stroke="#F7E19E"
-          strokeWidth="1.25"
-        />
+        <circle cx="24" cy="13.5" r="2.2" fill={tier.badgeColor} />
       ) : null}
     </svg>
   );
@@ -127,114 +136,107 @@ function DivisionEmblem({ tier }: { tier: DivisionTier }) {
 export function DivisionShowcase() {
   return (
     <section
-      data-surface="graphite"
+      data-surface="concrete"
       aria-labelledby="divisions-heading"
-      className="border-t border-white/[0.08] bg-[#111215] text-[#F3F3EF]"
+      className="bg-[var(--sd-bg)] text-[var(--sd-ink)]"
     >
-      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left 7 Columns: 6 Earned Division Shields + Compact Anti-Cheat Bar */}
-          <div className="lg:col-span-7">
-            <h2
-              id="divisions-heading"
-              className="text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#F3F3EF]"
-              style={{ fontFamily: "var(--sd-font-display)" }}
-            >
-              Earned Divisions. Un-Fakeable Proof.
-            </h2>
-            <p className="mt-3 max-w-[54ch] text-[0.9375rem] leading-[1.55] text-[#A0A5B1]">
-              Every finished duel re-verifies deterministic stage hashes on the server
-              before updating your OpenSkill Display Elo and printing a signed
-              Calibration Slip.
-            </p>
+      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="rounded-[28px] border border-[var(--sd-butter-border)] border-b-[4px] bg-[var(--sd-butter-bg)] p-6 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left 7 Columns: 6 Rounded Pastel Division Shields + Fairness Bar */}
+            <div className="lg:col-span-7">
+              <h2
+                id="divisions-heading"
+                className="text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--sd-ink)]"
+                style={{ fontFamily: "var(--sd-font-display)" }}
+              >
+                Earned Divisions. Verified Proof.
+              </h2>
+              <p className="mt-3 max-w-[54ch] text-[0.95rem] leading-[1.58] text-[var(--sd-ink-muted)]">
+                Every finished duel re-verifies deterministic stage hashes on the
+                server before updating your OpenSkill Display Elo and printing a
+                signed Calibration Slip.
+              </p>
 
-            {/* 6 Geometric Swiss-Emblem Division Badges */}
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {DIVISIONS.map((tier) => (
-                <div
-                  key={tier.name}
-                  className={`rounded-[14px] border bg-white/[0.03] p-1.5 ${tier.borderClass}`}
-                >
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {DIVISIONS.map((tier) => (
                   <div
-                    className={`flex items-center gap-3 rounded-[9px] px-3 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${
-                      tier.highlight ? "bg-[#1A160D]" : "bg-[#0D0E12]"
-                    }`}
+                    key={tier.name}
+                    className={`flex items-center gap-3 rounded-[18px] border border-b-[3px] px-3.5 py-3 shadow-[0_2px_6px_-4px_rgba(28,25,23,0.12)] ${tier.cardClass}`}
                   >
                     <DivisionEmblem tier={tier} />
                     <div className="min-w-0">
                       <div
-                        className="truncate text-[0.9375rem] font-bold leading-tight"
-                        style={{
-                          fontFamily: "var(--sd-font-display)",
-                          color: tier.highlight ? "#E0B145" : "#F3F3EF",
-                        }}
+                        className="truncate text-[0.95rem] font-extrabold leading-tight text-[var(--sd-ink)]"
+                        style={{ fontFamily: "var(--sd-font-display)" }}
                       >
                         {tier.name}
                       </div>
-                      <div className="sd-tabular mt-0.5 text-[0.75rem] text-[#A0A5B1]">
+                      <span
+                        className={`sd-tabular mt-1 inline-block rounded-full px-2 py-0.5 text-[0.6875rem] font-bold leading-none ${tier.pillClass}`}
+                      >
                         {tier.eloBand} Elo
-                      </div>
+                      </span>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                {FAIRNESS_PILLS.map((pill) => {
+                  const Icon = pill.icon;
+                  return (
+                    <span
+                      key={pill.label}
+                      className="sd-tabular inline-flex items-center gap-2 rounded-full border border-[var(--sd-butter-border)] bg-[var(--sd-surface)] px-3.5 py-1.5 text-[0.75rem] font-semibold text-[var(--sd-ink)]"
+                    >
+                      <Icon
+                        className={`h-3.5 w-3.5 shrink-0 ${pill.colorClass}`}
+                        aria-hidden="true"
+                      />
+                      {pill.label}
+                    </span>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Compact 3-Pill Anti-Cheat & Fairness Bar */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              {FAIRNESS_PILLS.map((pill) => {
-                const Icon = pill.icon;
-                return (
-                  <span
-                    key={pill.label}
-                    className="sd-tabular inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[0.75rem] font-medium text-[#F3F3EF]"
-                  >
-                    <Icon
-                      className={`h-3.5 w-3.5 shrink-0 ${pill.colorClass}`}
-                      aria-hidden="true"
-                    />
-                    {pill.label}
+            {/* Right 5 Columns: Live Dark Satori Calibration Slip in Rounded Pastel Frame */}
+            <div className="lg:col-span-5">
+              <div className="rounded-[24px] border border-[var(--sd-butter-border)] border-b-[4px] bg-[var(--sd-surface)] p-2.5 shadow-[0_18px_40px_-24px_rgba(28,25,23,0.18)]">
+                <div className="mb-2 flex items-center justify-between px-2 pt-1 text-[0.75rem]">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[var(--sd-verified)]">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    Calibration Slip
                   </span>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right 5 Columns: Live Collectible Satori Calibration Slip */}
-          <div className="lg:col-span-5">
-            <div className="rounded-[18px] bg-white/[0.04] p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.10),0_28px_64px_-24px_rgba(0,0,0,0.8)] transition-[box-shadow] duration-[var(--sd-dur-base)] ease-[var(--sd-ease-out)] hover:shadow-[0_0_0_1px_rgba(255,94,26,0.45),0_28px_64px_-24px_rgba(0,0,0,0.9)]">
-              <div className="overflow-hidden rounded-[12px] bg-[#0B0C0F] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_0_0_1px_rgba(255,255,255,0.08)]">
-                <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#15171D] px-4 py-2 text-[0.75rem]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#14C58A]">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    Satori Calibration Slip
+                  <span className="sd-tabular rounded-full bg-[var(--sd-butter-bg)] px-2.5 py-0.5 text-[0.6875rem] font-bold text-[var(--sd-butter-ink)]">
+                    Demo Fixture
                   </span>
-                  <span className="sd-tabular text-[#A0A5B1]">DEMO FIXTURE</span>
                 </div>
 
-                <div className="bg-[#0B0C0F] p-2">
+                <div className="overflow-hidden rounded-[16px] border border-[var(--sd-ide-border)] bg-[var(--sd-ide-bg)] p-2">
                   <img
                     src="/api/og/rank-card?demo=1"
                     alt="SkillDuel Verified Calibration Slip Rank Card"
                     width={1200}
                     height={630}
-                    className="block h-auto w-full rounded-[8px]"
+                    className="block h-auto w-full rounded-[10px]"
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#15171D] px-4 py-3">
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 px-2 pb-1">
                   <a
                     href="/api/og/rank-card?demo=1"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[0.8125rem] font-medium text-[#A0A5B1] underline decoration-white/25 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#F3F3EF]"
+                    className="text-[0.8125rem] font-semibold text-[var(--sd-ink-muted)] underline decoration-[var(--sd-border-strong)]/25 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[var(--sd-ink)]"
                   >
                     Inspect Live Receipt
                   </a>
 
                   <Link
-                    href="/arena/sql-speedrun?mode=daily"
-                    className="text-[0.8125rem] font-bold text-[#FF5E1A] underline decoration-[#FF4D00]/40 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#FF8A5B] hover:decoration-[#FF5E1A]"
+                    href="/arena/bug-hunt?mode=daily"
+                    className="text-[0.8125rem] font-extrabold text-[var(--sd-accent-text)] underline decoration-[var(--sd-accent)]/40 underline-offset-4 transition-colors duration-[var(--sd-dur-fast)] hover:text-[#9A3412]"
                   >
                     Play to Earn Yours
                   </Link>

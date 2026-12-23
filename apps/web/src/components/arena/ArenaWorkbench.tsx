@@ -54,6 +54,45 @@ function getGuestId(): string {
   return generated;
 }
 
+interface ArenaTheme {
+  pillClass: string;
+  barFillClass: string;
+  ctaClass: string;
+  iconTextClass: string;
+  caretClass: string;
+}
+
+function getArenaTheme(slug: string): ArenaTheme {
+  if (slug === "bug-hunt") {
+    return {
+      pillClass: "border-[#A7F3D0] bg-[#EBF9F2] text-[#065F46]",
+      barFillClass: "bg-[#10B981]",
+      ctaClass:
+        "border-b-[3px] border-[#059669] bg-[#10B981] text-[#06130E] hover:bg-[#059669] hover:text-white",
+      iconTextClass: "text-[#059669]",
+      caretClass: "caret-[#34D399]",
+    };
+  }
+  if (slug === "sql-speedrun") {
+    return {
+      pillClass: "border-[#BFDBFE] bg-[#EEF4FF] text-[#1E40AF]",
+      barFillClass: "bg-[#2563EB]",
+      ctaClass:
+        "border-b-[3px] border-[#1D4ED8] bg-[#2563EB] text-white hover:bg-[#1D4ED8]",
+      iconTextClass: "text-[#1D4ED8]",
+      caretClass: "caret-[#60A5FA]",
+    };
+  }
+  return {
+    pillClass: "border-[#FED7AA] bg-[#FFF1EB] text-[#9A3412]",
+    barFillClass: "bg-[#FF5A2C]",
+    ctaClass:
+      "border-b-[3px] border-[#C23B15] bg-[#FF5A2C] text-[#111214] hover:bg-[#E84D20]",
+    iconTextClass: "text-[#C2410C]",
+    caretClass: "caret-[#FF7A52]",
+  };
+}
+
 export function ArenaWorkbench({
   arena,
   stages,
@@ -586,12 +625,14 @@ export function ArenaWorkbench({
   );
 
   const queueRemainingPct = Math.min(100, (queueElapsedMs / GHOST_FALLBACK_MS) * 100);
+  const theme = getArenaTheme(arena.slug);
 
   return (
     <div
       id="skillduel-arena-root"
-      data-surface="graphite"
-      className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-[var(--sd-bg)] text-[var(--sd-ink)] md:h-[100dvh] md:overflow-hidden"
+      data-surface="concrete"
+      className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-[#FAF8F5] text-[#1A1D24] md:h-[100dvh] md:overflow-hidden"
+      style={{ fontFamily: "var(--sd-font-body)" }}
     >
       <SplitSectorHud
         arenaTitle={arena.title}
@@ -615,7 +656,7 @@ export function ArenaWorkbench({
       {!isOnline && reconnectGraceMs !== null ? (
         <div
           role="alert"
-          className="flex shrink-0 items-center justify-center gap-2 border-b border-[var(--sd-danger)] bg-[#2A1215] px-4 py-2 text-[0.8125rem] font-medium text-[var(--sd-danger)]"
+          className="flex shrink-0 items-center justify-center gap-2 border-b border-[#FECACA] bg-[#FEF2F2] px-4 py-2 text-[0.8125rem] font-semibold text-[#B91C1C]"
         >
           <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="sd-tabular">
@@ -626,12 +667,12 @@ export function ArenaWorkbench({
 
       {/* Transparent Verified Ghost Disclosure Strip */}
       {phase === "active" && showGhostBanner ? (
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--sd-border)] bg-[var(--sd-surface)] px-4 py-1.5 text-[0.75rem] text-[var(--sd-ink-muted)] sm:px-5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#DDD6FE] bg-[#F3F0FF] px-4 py-1.5 text-[0.75rem] font-medium text-[#4C1D95] sm:px-5">
           <span>{ghost.disclosure}</span>
           <button
             type="button"
             onClick={() => setShowGhostBanner(false)}
-            className="shrink-0 font-medium text-[var(--sd-ink-subtle)] hover:text-[var(--sd-ink)]"
+            className="shrink-0 rounded-lg px-2 py-0.5 font-bold text-[#5B21B6] hover:bg-white/70"
           >
             Dismiss
           </button>
@@ -644,54 +685,58 @@ export function ArenaWorkbench({
           <div
             role="status"
             aria-live="polite"
-            className="w-full max-w-[460px] rounded-[var(--sd-radius-lg)] border border-[var(--sd-border)] bg-[var(--sd-surface)] p-6 sm:p-7"
+            className="w-full max-w-[470px] rounded-[24px] border border-[#E5E2DC] border-b-[4px] border-b-[#D5D0C6] bg-white p-6 sm:p-7"
           >
-            <div className="sd-tabular flex items-center justify-between text-[0.75rem] text-[var(--sd-ink-muted)]">
-              <span>{arena.title.toUpperCase()} // MATCHMAKING</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[var(--sd-accent-text)]" aria-hidden="true" />
+            <div className="sd-tabular flex flex-wrap items-center justify-between gap-2 text-[0.75rem]">
+              <span
+                className={`rounded-full border px-2.5 py-0.5 font-bold ${theme.pillClass}`}
+              >
+                {arena.title}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#525866]">
+                <Clock className={`h-3.5 w-3.5 ${theme.iconTextClass}`} aria-hidden="true" />
                 {formatQueueSeconds(queueElapsedMs)} / 00:08.0
               </span>
             </div>
 
             <h1
-              className="mt-3 text-[1.5rem] font-bold tracking-[-0.025em] text-[var(--sd-ink)]"
+              className="mt-4 text-[1.625rem] font-extrabold tracking-[-0.025em] text-[#1A1D24]"
               style={{ fontFamily: "var(--sd-font-display)" }}
             >
               Searching +/-150 Elo...
             </h1>
 
-            <p className="mt-2 text-[0.875rem] leading-[1.5] text-[var(--sd-ink-muted)]">
+            <p className="mt-2 text-[0.9375rem] leading-[1.55] text-[#525866]">
               If no live player joins within 8 seconds, you match automatically
               with a disclosed Verified Ghost human run ({ghost.displayElo} Elo).
             </p>
 
             <div
               aria-hidden="true"
-              className="mt-5 h-1.5 w-full overflow-hidden rounded-[var(--sd-radius-pill)] bg-[var(--sd-surface-sunk)]"
+              className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-[#ECE9E2]"
             >
               <div
-                className="h-full origin-left bg-[var(--sd-accent)] transition-transform duration-100"
+                className={`h-full origin-left rounded-full transition-transform duration-100 ${theme.barFillClass}`}
                 style={{ transform: `scaleX(${queueRemainingPct / 100})` }}
               />
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={startMatchWithGhost}
-                className="inline-flex h-10 items-center justify-center rounded-[var(--sd-radius-sm)] bg-[var(--sd-accent)] px-4 text-[0.875rem] font-bold text-[var(--sd-accent-ink)] transition-colors duration-[var(--sd-dur-fast)] hover:bg-[#E84600]"
+                className={`inline-flex h-11 items-center justify-center rounded-xl px-5 text-[0.875rem] font-bold transition-[transform,background-color,color] duration-150 active:translate-y-[1px] active:border-b-[2px] ${theme.ctaClass}`}
               >
                 Start with Verified Ghost Now
               </button>
-              <span className="sd-tabular text-[0.75rem] text-[var(--sd-ink-subtle)]">
+              <span className="sd-tabular text-[0.75rem] font-medium text-[#606776]">
                 Guest session ready
               </span>
             </div>
           </div>
         </main>
       ) : arena.slug === "ai-vs-real" ? (
-        <main className="flex flex-1 flex-col overflow-y-auto">
+        <main className="flex flex-1 flex-col overflow-y-auto bg-[#FAF8F5]">
           <ForensicsRunner
             stages={forensicsStages}
             activeStageIndex={activeStageIndex}
@@ -700,23 +745,23 @@ export function ArenaWorkbench({
           />
         </main>
       ) : (
-        /* SQL Speedrun & Bug Hunt 40/60 Split Workbench */
-        <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        /* SQL Speedrun & Bug Hunt 40/60 Split Workbench (Daylight Cloud shell + Embedded Dark #16181D IDE) */
+        <main className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden p-3 sm:p-4">
           {/* Mobile Tab Bar */}
           <div
             role="tablist"
             aria-label="Workbench view"
-            className="grid shrink-0 grid-cols-2 border-b border-[var(--sd-border)] bg-[var(--sd-surface)] md:hidden"
+            className="grid shrink-0 grid-cols-2 gap-1 rounded-2xl border border-[#E5E2DC] bg-[#F1EEE8] p-1 md:hidden"
           >
             <button
               type="button"
               role="tab"
               aria-selected={mobileTab === "mission"}
               onClick={() => setMobileTab("mission")}
-              className={`h-10 text-[0.8125rem] font-semibold ${
+              className={`h-9 rounded-xl text-[0.8125rem] font-bold transition-colors ${
                 mobileTab === "mission"
-                  ? "border-b-2 border-[var(--sd-accent)] text-[var(--sd-ink)]"
-                  : "text-[var(--sd-ink-muted)]"
+                  ? "bg-white text-[#1A1D24] border border-[#DDD8CF]"
+                  : "text-[#525866]"
               }`}
             >
               Mission &amp; Tests
@@ -726,69 +771,76 @@ export function ArenaWorkbench({
               role="tab"
               aria-selected={mobileTab === "editor"}
               onClick={() => setMobileTab("editor")}
-              className={`h-10 text-[0.8125rem] font-semibold ${
+              className={`h-9 rounded-xl text-[0.8125rem] font-bold transition-colors ${
                 mobileTab === "editor"
-                  ? "border-b-2 border-[var(--sd-accent)] text-[var(--sd-ink)]"
-                  : "text-[var(--sd-ink-muted)]"
+                  ? "bg-white text-[#1A1D24] border border-[#DDD8CF]"
+                  : "text-[#525866]"
               }`}
             >
               Editor &amp; Output
             </button>
           </div>
 
-          <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[minmax(300px,40%)_1fr]">
-            {/* Left 40% Pane: Mission Brief + Schema + Test Assertions */}
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-[minmax(300px,38%)_1fr]">
+            {/* Left Pane: Soft Rounded Mission Card + Schema + Assertions */}
             <aside
-              className={`flex min-h-0 flex-col overflow-y-auto border-r border-[var(--sd-border)] bg-[var(--sd-bg)] ${
+              className={`flex min-h-0 flex-col overflow-y-auto rounded-2xl border border-[#E5E2DC] bg-white ${
                 mobileTab === "mission" ? "flex" : "hidden md:flex"
               }`}
             >
               {activeStage ? (
                 <>
-                  <section className="border-b border-[var(--sd-border)] p-4 sm:p-5">
-                    <div className="sd-tabular text-[0.75rem] text-[var(--sd-ink-muted)]">
+                  <section className="border-b border-[#ECE9E2] p-4 sm:p-5">
+                    <span
+                      className={`sd-tabular inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-bold ${theme.pillClass}`}
+                    >
                       Stage {activeStageIndex + 1} of {stages.length}
-                    </div>
+                    </span>
                     <h1
-                      className="mt-1.5 text-[1.25rem] font-bold tracking-[-0.02em] text-[var(--sd-ink)]"
+                      className="mt-2.5 text-[1.3125rem] font-extrabold tracking-[-0.02em] text-[#1A1D24]"
                       style={{ fontFamily: "var(--sd-font-display)" }}
                     >
                       {activeStage.title}
                     </h1>
-                    <p className="mt-2 text-[0.875rem] leading-[1.55] text-[var(--sd-ink-muted)]">
+                    <p className="mt-2 text-[0.875rem] leading-[1.58] text-[#525866]">
                       {activeStage.promptMarkdown}
                     </p>
 
                     {activeStage.kind === "sql-speedrun" ? (
-                      <div className="sd-tabular mt-3 rounded-[var(--sd-radius-xs)] border border-[var(--sd-border)] bg-[var(--sd-surface-sunk)] px-3 py-2 text-[0.75rem] text-[var(--sd-ink)]">
+                      <div className="sd-tabular mt-3 rounded-xl border border-[#BFDBFE] bg-[#EEF4FF] px-3 py-2 text-[0.75rem] font-semibold text-[#1E40AF]">
                         Result columns: {activeStage.expectedColumns.join(", ")}
                       </div>
                     ) : activeStage.kind === "bug-hunt" ? (
-                      <div className="sd-tabular mt-3 rounded-[var(--sd-radius-xs)] border border-[var(--sd-border)] bg-[var(--sd-surface-sunk)] px-3 py-2 text-[0.75rem] text-[var(--sd-ink)]">
+                      <div className="sd-tabular mt-3 rounded-xl border border-[#A7F3D0] bg-[#EBF9F2] px-3 py-2 text-[0.75rem] font-semibold text-[#065F46]">
                         Entry function: {activeStage.entryFn}()
                       </div>
                     ) : null}
                   </section>
 
                   {activeStage.kind === "sql-speedrun" ? (
-                    <section className="border-b border-[var(--sd-border)] p-4 sm:p-5">
-                      <h2 className="sd-tabular text-[0.75rem] font-semibold text-[var(--sd-ink-muted)]">
+                    <section className="border-b border-[#ECE9E2] p-4 sm:p-5">
+                      <h2 className="sd-tabular text-[0.75rem] font-bold text-[#525866]">
                         Schema: PostgreSQL
                       </h2>
-                      <div className="mt-3 space-y-3">
+                      <div className="mt-3 space-y-2.5">
                         {activeStage.tableColumns.map((tbl) => (
-                          <div key={tbl.table}>
-                            <div className="sd-tabular text-[0.8125rem] font-bold text-[var(--sd-ink)]">
+                          <div
+                            key={tbl.table}
+                            className="rounded-xl border border-[#ECE9E2] bg-[#FAF8F5] px-3 py-2.5"
+                          >
+                            <div className="sd-tabular text-[0.8125rem] font-bold text-[#1A1D24]">
                               {tbl.table}
                             </div>
-                            <ul className="mt-1 space-y-0.5 pl-3">
+                            <ul className="mt-1 space-y-0.5 pl-2">
                               {tbl.columns.map((col) => (
                                 <li
                                   key={col.name}
                                   className="sd-tabular flex items-baseline gap-2 text-[0.75rem]"
                                 >
-                                  <span className="text-[var(--sd-ink)]">{col.name}</span>
-                                  <span className="text-[var(--sd-ink-subtle)]">{col.type}</span>
+                                  <span className="font-medium text-[#1A1D24]">
+                                    {col.name}
+                                  </span>
+                                  <span className="text-[#606776]">{col.type}</span>
                                 </li>
                               ))}
                             </ul>
@@ -799,7 +851,7 @@ export function ArenaWorkbench({
                   ) : null}
 
                   <section className="flex-1 p-4 sm:p-5">
-                    <div className="sd-tabular flex items-center justify-between text-[0.75rem] font-semibold text-[var(--sd-ink-muted)]">
+                    <div className="sd-tabular flex items-center justify-between text-[0.75rem] font-bold text-[#525866]">
                       <span>Test Assertions</span>
                       <span>
                         {testResults.length > 0
@@ -815,28 +867,43 @@ export function ArenaWorkbench({
                             return (
                               <li
                                 key={tc.name}
-                                className="rounded-[var(--sd-radius-sm)] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-2.5"
+                                className={`rounded-xl border px-3 py-2.5 ${
+                                  res
+                                    ? res.passed
+                                      ? "border-[#A7F3D0] bg-[#EBF9F2]"
+                                      : "border-[#FECACA] bg-[#FEF2F2]"
+                                    : "border-[#ECE9E2] bg-[#FAF8F5]"
+                                }`}
                               >
                                 <div className="flex items-center justify-between gap-2 text-[0.8125rem]">
-                                  <span className="inline-flex items-center gap-2 text-[var(--sd-ink)]">
+                                  <span className="inline-flex items-center gap-2 font-medium text-[#1A1D24]">
                                     {res ? (
                                       res.passed ? (
-                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--sd-verified)]" aria-hidden="true" />
+                                        <CheckCircle2
+                                          className="h-4 w-4 shrink-0 text-[#059669]"
+                                          aria-hidden="true"
+                                        />
                                       ) : (
-                                        <XCircle className="h-4 w-4 shrink-0 text-[var(--sd-danger)]" aria-hidden="true" />
+                                        <XCircle
+                                          className="h-4 w-4 shrink-0 text-[#C62828]"
+                                          aria-hidden="true"
+                                        />
                                       )
                                     ) : (
-                                      <Circle className="h-4 w-4 shrink-0 text-[var(--sd-ink-subtle)]" aria-hidden="true" />
+                                      <Circle
+                                        className="h-4 w-4 shrink-0 text-[#9CA3AF]"
+                                        aria-hidden="true"
+                                      />
                                     )}
                                     <span>{tc.name}</span>
                                   </span>
                                   <span
-                                    className={`sd-tabular text-[0.6875rem] font-semibold ${
+                                    className={`sd-tabular text-[0.6875rem] font-bold ${
                                       res
                                         ? res.passed
-                                          ? "text-[var(--sd-verified)]"
-                                          : "text-[var(--sd-danger)]"
-                                        : "text-[var(--sd-ink-subtle)]"
+                                          ? "text-[#065F46]"
+                                          : "text-[#B91C1C]"
+                                        : "text-[#606776]"
                                     }`}
                                   >
                                     {res
@@ -845,7 +912,7 @@ export function ArenaWorkbench({
                                   </span>
                                 </div>
                                 {res && !res.passed ? (
-                                  <p className="sd-tabular mt-1.5 text-[0.75rem] text-[var(--sd-danger)]">
+                                  <p className="sd-tabular mt-1.5 text-[0.75rem] text-[#B91C1C]">
                                     {res.detail}
                                   </p>
                                 ) : null}
@@ -854,19 +921,19 @@ export function ArenaWorkbench({
                           })
                         : activeStage.kind === "sql-speedrun" ? (
                           <>
-                            <li className="flex items-center justify-between rounded-[var(--sd-radius-sm)] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-2.5 text-[0.8125rem]">
-                              <span className="text-[var(--sd-ink)]">
+                            <li className="flex items-center justify-between rounded-xl border border-[#ECE9E2] bg-[#FAF8F5] px-3 py-2.5 text-[0.8125rem]">
+                              <span className="font-medium text-[#1A1D24]">
                                 Columns match ({activeStage.expectedColumns.join(", ")})
                               </span>
-                              <span className="sd-tabular text-[0.6875rem] text-[var(--sd-ink-subtle)]">
+                              <span className="sd-tabular text-[0.6875rem] font-semibold text-[#606776]">
                                 SERVER CHECK
                               </span>
                             </li>
-                            <li className="flex items-center justify-between rounded-[var(--sd-radius-sm)] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-2.5 text-[0.8125rem]">
-                              <span className="text-[var(--sd-ink)]">
+                            <li className="flex items-center justify-between rounded-xl border border-[#ECE9E2] bg-[#FAF8F5] px-3 py-2.5 text-[0.8125rem]">
+                              <span className="font-medium text-[#1A1D24]">
                                 Canonical row hash verified
                               </span>
-                              <span className="sd-tabular text-[0.6875rem] text-[var(--sd-ink-subtle)]">
+                              <span className="sd-tabular text-[0.6875rem] font-semibold text-[#606776]">
                                 SERVER CHECK
                               </span>
                             </li>
@@ -878,166 +945,171 @@ export function ArenaWorkbench({
               ) : null}
             </aside>
 
-            {/* Right 60% Pane: Code/SQL Editor (top 60%) + Result Grid (bottom 40%) */}
+            {/* Right Pane: Embedded Traditional Dark #16181D Programming IDE + Tactile Action Bar */}
             <section
-              className={`flex min-h-0 flex-1 flex-col overflow-hidden bg-[var(--sd-surface-sunk)] ${
+              className={`flex min-h-0 flex-1 flex-col gap-3 overflow-hidden ${
                 mobileTab === "editor" ? "flex" : "hidden md:flex"
               }`}
             >
-              {/* Editor Tab Strip */}
-              <div className="flex h-10 shrink-0 items-center justify-between border-b border-[var(--sd-border)] bg-[var(--sd-surface)] px-4">
-                <span className="sd-tabular text-[0.75rem] font-medium text-[var(--sd-ink)]">
-                  {arena.slug === "sql-speedrun"
-                    ? "query.sql · PostgreSQL 16"
-                    : "solution.js · ES2022 Worker"}
-                </span>
-
-                <button
-                  type="button"
-                  disabled={running || phase !== "active"}
-                  onClick={() => void handleRun()}
-                  className="inline-flex h-7 items-center gap-1.5 rounded-[var(--sd-radius-xs)] border border-[var(--sd-border)] bg-[var(--sd-bg)] px-2.5 text-[0.75rem] font-semibold text-[var(--sd-ink)] transition-colors duration-[var(--sd-dur-fast)] hover:border-[var(--sd-border-strong)] disabled:opacity-50"
-                >
-                  <Play className="h-3 w-3 text-[var(--sd-verified)]" aria-hidden="true" />
-                  <span>{running ? "Running..." : arena.slug === "sql-speedrun" ? "Run Query" : "Run Tests"}</span>
-                </button>
-              </div>
-
-              {/* Editor Surface with Line Numbers */}
-              <div className="flex min-h-[220px] flex-[3] overflow-auto bg-[var(--sd-surface-sunk)]">
-                <div
-                  aria-hidden="true"
-                  className="sd-tabular shrink-0 select-none border-r border-[var(--sd-border)] px-3 py-3 text-right text-[0.8125rem] leading-[1.6] text-[var(--sd-ink-subtle)]"
-                >
-                  {Array.from({ length: editorLineCount }, (_, idx) => (
-                    <div key={idx}>{idx + 1}</div>
-                  ))}
-                </div>
-
-                <label htmlFor="arena-code-editor" className="sr-only">
-                  {arena.slug === "sql-speedrun" ? "SQL query editor" : "JavaScript code editor"}
-                </label>
-                <textarea
-                  id="arena-code-editor"
-                  value={currentBuffer}
-                  onChange={(event) => {
-                    if (activeStage) {
-                      handleBufferChange(activeStage.id, event.target.value);
-                    }
-                  }}
-                  spellCheck={false}
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  className="sd-tabular min-h-full w-full flex-1 resize-none bg-transparent p-3 text-[1rem] leading-[1.6] text-[var(--sd-ink)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--sd-accent-text)] md:text-[0.875rem]"
-                />
-              </div>
-
-              {/* Bottom Output Grid / Console Pane */}
-              <div className="flex min-h-[160px] flex-[2] flex-col overflow-hidden border-t border-[var(--sd-border)] bg-[var(--sd-bg)]">
-                <div className="sd-tabular flex h-9 shrink-0 items-center justify-between border-b border-[var(--sd-border)] bg-[var(--sd-surface)] px-4 text-[0.75rem] text-[var(--sd-ink-muted)]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--sd-ink)]">
-                    <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+              {/* Traditional Dark #16181D Code/SQL Editor & Deterministic Result Grid */}
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#262A34] bg-[#16181D] text-[#F3F4F6]">
+                {/* Editor Tab Strip */}
+                <div className="flex h-11 shrink-0 items-center justify-between border-b border-[#262A34] bg-[#1C1F26] px-4">
+                  <span className="sd-tabular inline-flex items-center gap-2 rounded-lg border border-[#2C313E] bg-[#16181D] px-2.5 py-1 text-[0.75rem] font-medium text-[#F3F4F6]">
                     {arena.slug === "sql-speedrun"
-                      ? `QUERY RESULT (${sqlResult ? sqlResult.rows.length : 0} ROWS)`
-                      : "CONSOLE & TEST OUTPUT"}
+                      ? "query.sql · PostgreSQL 16"
+                      : "solution.js · ES2022 Worker"}
                   </span>
-                  {sqlResult ? (
-                    <span>{sqlResult.durationMs}ms</span>
-                  ) : null}
+
+                  <button
+                    type="button"
+                    disabled={running || phase !== "active"}
+                    onClick={() => void handleRun()}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-[#343A4A] border-b-[2px] border-b-[#0B0D11] bg-[#252A36] px-3 text-[0.75rem] font-bold text-[#F3F4F6] transition-[background-color,transform] duration-150 hover:bg-[#2F3545] active:translate-y-[1px] disabled:opacity-50"
+                  >
+                    <Play className="h-3 w-3 text-[#34D399]" aria-hidden="true" />
+                    <span>
+                      {running
+                        ? "Running..."
+                        : arena.slug === "sql-speedrun"
+                          ? "Run Query"
+                          : "Run Tests"}
+                    </span>
+                  </button>
                 </div>
 
-                <div className="flex-1 overflow-auto p-3 sm:p-4">
-                  {stageStatusNote ? (
-                    <p
-                      role="status"
-                      className="mb-3 rounded-[var(--sd-radius-xs)] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-2 text-[0.8125rem] text-[var(--sd-ink)]"
-                    >
-                      {stageStatusNote}
-                    </p>
-                  ) : null}
+                {/* Editor Surface with Line Numbers */}
+                <div className="flex min-h-[220px] flex-[3] overflow-auto bg-[#16181D]">
+                  <div
+                    aria-hidden="true"
+                    className="sd-tabular shrink-0 select-none border-r border-[#262A34] bg-[#16181D] px-3 py-3 text-right text-[0.8125rem] leading-[1.6] text-[#7D8596]"
+                  >
+                    {Array.from({ length: editorLineCount }, (_, idx) => (
+                      <div key={idx}>{idx + 1}</div>
+                    ))}
+                  </div>
 
-                  {arena.slug === "sql-speedrun" ? (
-                    sqlResult ? (
-                      sqlResult.rows.length > 0 ? (
-                        <div className="overflow-x-auto">
-                          <table className="sd-tabular w-full border-collapse text-left text-[0.8125rem]">
-                            <thead>
-                              <tr className="border-b border-[var(--sd-border)] text-[var(--sd-ink-muted)]">
-                                {sqlResult.columns.map((col) => (
-                                  <th key={col} className="px-3 py-1.5 font-semibold">
-                                    {col}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {sqlResult.rows.map((row, idx) => (
-                                <tr
-                                  key={idx}
-                                  className="border-b border-[var(--sd-border)] text-[var(--sd-ink)]"
-                                >
+                  <label htmlFor="arena-code-editor" className="sr-only">
+                    {arena.slug === "sql-speedrun" ? "SQL query editor" : "JavaScript code editor"}
+                  </label>
+                  <textarea
+                    id="arena-code-editor"
+                    value={currentBuffer}
+                    onChange={(event) => {
+                      if (activeStage) {
+                        handleBufferChange(activeStage.id, event.target.value);
+                      }
+                    }}
+                    spellCheck={false}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    className={`sd-tabular min-h-full w-full flex-1 resize-none bg-transparent p-3 text-[1rem] leading-[1.6] text-[#F3F4F6] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#60A5FA] md:text-[0.875rem] ${theme.caretClass}`}
+                  />
+                </div>
+
+                {/* Bottom Output Grid / Console Pane */}
+                <div className="flex min-h-[150px] flex-[2] flex-col overflow-hidden border-t border-[#262A34] bg-[#111318]">
+                  <div className="sd-tabular flex h-9 shrink-0 items-center justify-between border-b border-[#262A34] bg-[#1C1F26] px-4 text-[0.75rem] text-[#A0A6B2]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#F3F4F6]">
+                      <Terminal className="h-3.5 w-3.5 text-[#A0A6B2]" aria-hidden="true" />
+                      {arena.slug === "sql-speedrun"
+                        ? `QUERY RESULT (${sqlResult ? sqlResult.rows.length : 0} ROWS)`
+                        : "CONSOLE & TEST OUTPUT"}
+                    </span>
+                    {sqlResult ? <span>{sqlResult.durationMs}ms</span> : null}
+                  </div>
+
+                  <div className="flex-1 overflow-auto p-3 sm:p-4">
+                    {stageStatusNote ? (
+                      <p
+                        role="status"
+                        className="mb-3 rounded-xl border border-[#2C313E] bg-[#1C1F26] px-3 py-2 text-[0.8125rem] text-[#F3F4F6]"
+                      >
+                        {stageStatusNote}
+                      </p>
+                    ) : null}
+
+                    {arena.slug === "sql-speedrun" ? (
+                      sqlResult ? (
+                        sqlResult.rows.length > 0 ? (
+                          <div className="overflow-x-auto">
+                            <table className="sd-tabular w-full border-collapse text-left text-[0.8125rem]">
+                              <thead>
+                                <tr className="border-b border-[#262A34] text-[#A0A6B2]">
                                   {sqlResult.columns.map((col) => (
-                                    <td key={col} className="px-3 py-1.5">
-                                      {String(row[col] ?? "")}
-                                    </td>
+                                    <th key={col} className="px-3 py-1.5 font-semibold">
+                                      {col}
+                                    </th>
                                   ))}
                                 </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
+                              </thead>
+                              <tbody>
+                                {sqlResult.rows.map((row, idx) => (
+                                  <tr
+                                    key={idx}
+                                    className="border-b border-[#1E222B] text-[#F3F4F6]"
+                                  >
+                                    {sqlResult.columns.map((col) => (
+                                      <td key={col} className="px-3 py-1.5">
+                                        {String(row[col] ?? "")}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        ) : (
+                          <p className="text-[0.8125rem] text-[#A0A6B2]">
+                            {sqlResult.message ?? "Query returned 0 rows."}
+                          </p>
+                        )
                       ) : (
-                        <p className="text-[0.8125rem] text-[var(--sd-ink-muted)]">
-                          {sqlResult.message ?? "Query returned 0 rows."}
+                        <p className="text-[0.8125rem] text-[#7D8596]">
+                          Press Run Query to preview output, or Cmd+Enter to submit this stage.
                         </p>
                       )
+                    ) : consoleLines.length > 0 || testResults.length > 0 ? (
+                      <div className="sd-tabular space-y-1 text-[0.8125rem]">
+                        {testResults.map((res) => (
+                          <div
+                            key={res.name}
+                            className={
+                              res.passed ? "text-[#34D399]" : "text-[#F87171]"
+                            }
+                          >
+                            [{res.passed ? "PASS" : "FAIL"}] {res.name}: {res.detail} ({res.durationMs}ms)
+                          </div>
+                        ))}
+                        {consoleLines.map((line, idx) => (
+                          <div key={idx} className="text-[#A0A6B2]">
+                            &gt; {line}
+                          </div>
+                        ))}
+                      </div>
                     ) : (
-                      <p className="text-[0.8125rem] text-[var(--sd-ink-subtle)]">
-                        Press Run Query to preview output, or Cmd+Enter to submit this stage.
+                      <p className="text-[0.8125rem] text-[#7D8596]">
+                        Press Run Tests to execute in an isolated JS Worker, or Cmd+Enter to submit this stage.
                       </p>
-                    )
-                  ) : consoleLines.length > 0 || testResults.length > 0 ? (
-                    <div className="sd-tabular space-y-1 text-[0.8125rem]">
-                      {testResults.map((res) => (
-                        <div
-                          key={res.name}
-                          className={
-                            res.passed
-                              ? "text-[var(--sd-verified)]"
-                              : "text-[var(--sd-danger)]"
-                          }
-                        >
-                          [{res.passed ? "PASS" : "FAIL"}] {res.name}: {res.detail} ({res.durationMs}ms)
-                        </div>
-                      ))}
-                      {consoleLines.map((line, idx) => (
-                        <div key={idx} className="text-[var(--sd-ink-muted)]">
-                          &gt; {line}
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-[0.8125rem] text-[var(--sd-ink-subtle)]">
-                      Press Run Tests to execute in an isolated JS Worker, or Cmd+Enter to submit this stage.
-                    </p>
-                  )}
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* 44px Telemetry Status Footer + SUBMIT STAGE [Cmd+Enter] */}
-              <footer className="flex min-h-[44px] shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1.5 sm:px-4">
-                <div className="sd-tabular flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] text-[var(--sd-ink-muted)]">
-                  <span>
+              {/* Studio Telemetry Status Footer + Tactile SUBMIT STAGE [Cmd+Enter] */}
+              <footer className="flex min-h-[54px] shrink-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E2DC] bg-white px-4 py-2">
+                <div className="sd-tabular flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.75rem] font-medium text-[#525866]">
+                  <span className="rounded-lg border border-[#ECE9E2] bg-[#FAF8F5] px-2 py-0.5 text-[#1A1D24]">
                     {arena.slug === "sql-speedrun"
-                      ? "PGLITE WASM · LOCAL SANDBOX"
+                      ? "PGLITE WASM · LOCAL"
                       : "JS WORKER · ISOLATED"}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[var(--sd-ink)]">
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#1A1D24]">
                     <ShieldCheck
                       className={`h-3.5 w-3.5 ${
                         telemetry.previewIntegrity >= 0.8
-                          ? "text-[var(--sd-verified)]"
-                          : "text-[var(--sd-danger)]"
+                          ? "text-[#059669]"
+                          : "text-[#C62828]"
                       }`}
                       aria-hidden="true"
                     />
@@ -1052,9 +1124,9 @@ export function ArenaWorkbench({
                   type="button"
                   disabled={submitting || phase !== "active"}
                   onClick={() => void handleSubmitStage()}
-                  className="inline-flex h-8 items-center justify-center gap-1.5 rounded-[var(--sd-radius-xs)] bg-[var(--sd-accent)] px-3.5 text-[0.75rem] font-bold tracking-[0.03em] text-[var(--sd-accent-ink)] transition-colors duration-[var(--sd-dur-fast)] hover:bg-[#E84600] disabled:opacity-50"
+                  className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-[0.8125rem] font-bold tracking-[0.015em] transition-[transform,background-color,color] duration-150 active:translate-y-[1px] active:border-b-[2px] disabled:opacity-50 ${theme.ctaClass}`}
                 >
-                  <Send className="h-3 w-3" aria-hidden="true" />
+                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {submitting ? "VERIFYING..." : "SUBMIT STAGE [Cmd+Enter]"}
                   </span>
@@ -1065,7 +1137,7 @@ export function ArenaWorkbench({
         </main>
       )}
 
-      {/* Post-Match Swiss Calibration Slip Settlement Modal */}
+      {/* Post-Match Calibration Slip Settlement Modal */}
       {phase === "settled" && settlement ? (
         <SettlementPanel
           summary={settlement}

@@ -1,22 +1,22 @@
 # Brand - SkillDuel
 
-**Canonical Identity System:** Swiss Chrono-Lab Telemetry
+**Canonical Identity System:** Soft Arcade Studio (Juicy Pastel Platform + Embedded Traditional Dark IDE)
 **Domain:** `skillduel.xyz`
 **Parent Studio:** Codebyte Labs (`codebytelabs.com`)
-**Version:** 1.0 (Dec 23, 2026)
+**Version:** 2.0 (Dec 23, 2026)
 
 ---
 
 ## 1. Brand Essence
 - **One-liner:** 3-minute live 1v1 skill duels that consumers play for Elo status and employers trust as replay-verified proof of human competence.
 - **Audience:** Dual-engine. Front door (B2C): ambitious software engineers, SQL/data analysts, CS students, and casual Wordle/Chess.com/GeoGuessr players (via AI vs Real Forensics). Back door (B2B): startup CTOs, engineering VPs, and technical recruiters drowning in AI-generated resumes.
-- **Emotional Promise:** Instant competitive adrenaline without corporate HR exam anxiety, converting daily 3-minute play into un-fakeable career signal.
-- **Personality (3 words):** Calibrated. High-Tempo. Un-Fakeable.
-- **Metaphor / Signature Idea:** **Swiss Chrono-Lab Telemetry** (Teenage Engineering precision hardware meets F1 Pit-Wall split-sector timing and Chess Grandmaster broadcast). Every match feels like stepping onto a physical timing instrument, and every finished match prints a collectible **Calibration Slip** (`Rank Card`) signed with `Ed25519`.
+- **Emotional Promise:** Instant competitive joy without corporate HR exam anxiety, converting daily 3-minute play into un-fakeable career signal.
+- **Personality (3 words):** Tactile. High-Tempo. Un-Fakeable.
+- **Metaphor / Signature Idea:** **Soft Arcade Studio (Juicy Pastel Platform + Embedded Traditional Dark IDE)**. The surrounding platform shell feels inviting, rounded, and tactile on warm Daylight Cloud (`#FAF8F5`) with pastel arena cards (Sky, Mint, Peach) and bottom-lipped `border-b-[3px]` buttons, while the coding/SQL editor inside live matches stays a crisp, low-glare dark `#16181D` programming workbench. Every finished match prints a collectible **Calibration Slip** (`Rank Card`) signed with `Ed25519`.
 - **Anti-References (Category Clichés We Reject):**
   1. *HackerRank / Codility*: Neon hacker green on dark slate that triggers stressful HR exam trauma.
   2. *CodinGame / Generic Esports*: Cyberpunk neon purple/pink arcade clutter that CTOs dismiss as a toy.
-  3. *AI-Generated SaaS Slop*: Purple-indigo gradients, warm cream + terracotta serif editorial templates, Inter-only typography, eyebrow pill badges, and fake "Trusted by 10,000+ teams" counters.
+  3. *AI-Generated SaaS Slop*: Purple-indigo gradients, Inter-only typography, eyebrow pill badges, and fake "Trusted by 10,000+ teams" counters.
 
 ---
 
@@ -29,7 +29,7 @@ SkillDuel claims the **empty upper-right quadrant** combining **High Consumer Ad
                                     ^
                                     |
        CodeSignal / Mercor          |        ★ SKILLDUEL
-     (Clinical, cold, zero fun)     |    (Swiss Chrono-Lab Telemetry:
+     (Clinical, cold, zero fun)     |    (Soft Arcade Studio:
                                     |     Tactile Sport + Verified Proof)
   LOW CONSUMER FUN <----------------+----------------> HIGH CONSUMER ADRENALINE
                                     |
@@ -45,7 +45,7 @@ SkillDuel claims the **empty upper-right quadrant** combining **High Consumer Ad
 ## 3. Brand Voice & Copy System
 
 ### We Sound Like
-- A Formula 1 race engineer calling split times on pit radio: terse, exact, zero fluff.
+- A friendly race engineer calling crisp split times on pit radio: clear, energetic, zero fluff.
 - A respected chess club arbiter: fair, transparent about rules (`Verified Ghost`, `Unrated`, `Integrity 0.99`), proud of craft.
 - Direct, punchy verbs that respect the player's clock.
 
@@ -65,33 +65,36 @@ SkillDuel claims the **empty upper-right quadrant** combining **High Consumer Ad
 
 ## 4. Logo System ("The Caliper-Clash Mark")
 
-- **Production Master SVGs:** [logo-mark.svg](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/logo-mark.svg) (Light Concrete), [logo-mark-dark.svg](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/logo-mark-dark.svg) (Dark Graphite / App Icon).
+- **Production Master SVGs:** [logo-mark.svg](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/logo-mark.svg) (Light Cloud), [logo-mark-dark.svg](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/logo-mark-dark.svg) (Dark IDE / App Icon).
 - **Visual Board:** [brandkit-board.png](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/brandkit-board.png).
-- **Concept Logic:** Two opposing precision caliper brackets (representing 1v1 head-to-head measurement) split by a diagonal **Signal Orange** duel seam (`/`), forming an abstract geometric `S` in negative space. No generic lightning bolts, no 4-point AI sparkles, no cartoon shields.
-- **Wordmark Rules:** `SkillDuel` set in `Bricolage Grotesque` Bold (`700`), tracking `-0.025em`, mixed case (`SkillDuel`, never `SKILLDUEL` in primary lockup; uppercase allowed only on micro telemetry stamps like `SKILLDUEL // ARENA`).
+- **Concept Logic:** Two opposing precision caliper brackets (representing 1v1 head-to-head measurement) split by a diagonal **Coral** duel seam (`/`), forming an abstract geometric `S` in negative space. No generic lightning bolts, no 4-point AI sparkles, no cartoon shields.
+- **Wordmark Rules:** `SkillDuel` set in `Outfit` Bold (`700` / `800`), tracking `-0.025em`, mixed case (`SkillDuel`, never `SKILLDUEL` in primary lockup; uppercase allowed only on micro telemetry stamps like `SKILLDUEL // ARENA`).
 - **Clear Space & Minimum Size:** Minimum clear space equal to `0.5x` mark height on all four sides. Minimum digital size: `16x16px` (favicon / tab bar) and `24x24px` (header lockup).
 - **Logo Don'ts:**
   - Never apply purple gradients, outer glow halos, or drop shadows to the mark.
   - Never rotate the diagonal clash seam or stretch the aspect ratio.
-  - Never place the obsidian mark on dark Graphite without switching to the Concrete-white inverted master.
+  - Never place the dark mark on `#16181D` IDE frames without switching to the light inverted master.
 
 ---
 
 ## 5. Color System (WCAG 2.1 Measured)
 
-**Strategy:** **Dual-Surface Committed Minimalism (5 disciplined roles)**. Daylight **Instrument Concrete** (`#F3F3EF`) drives landing persuasion, public Rank Card verification, and B2B Talent Radar credibility; **Anodized Graphite** (`#111215`) drives low-glare 180-second live duel focus.
+**Strategy:** **Soft Arcade Studio Dual-Context Palette**. Warm **Daylight Cloud** (`#FAF8F5`) drives the platform shell, Arena Picker, B2B Talent Radar, Settings, and Calibration Slips with juicy pastel arena surfaces (**Sky** `#EEF4FF`, **Mint** `#EBF9F2`, **Peach** `#FFF1EB`, **Lavender** `#F3F0FF`). Inside live matches, the **Embedded Dark IDE** (`#16181D`) preserves traditional low-glare coding ergonomics.
 
-| Role | Light Surface (Concrete) | Dark Surface (Graphite) | Measured WCAG 2.1 Contrast | Strict Usage Rule |
+| Role | Light Shell (Daylight Cloud) | Embedded Dark IDE (`#16181D`) | Measured WCAG 2.1 Contrast | Strict Usage Rule |
 | :--- | :--- | :--- | :---: | :--- |
-| **Ground (`--sd-bg`)** | Instrument Concrete `#F3F3EF` | Anodized Graphite `#111215` | Base | Primary canvas (cool architectural tone, never warm cream) |
-| **Primary Ink (`--sd-ink`)** | Obsidian `#111214` | Concrete White `#F3F3EF` | **16.85:1 (AAA)** / **16.84:1 (AAA)** | Headlines, primary body, active tabs, code |
-| **Muted Ink (`--sd-ink-muted`)** | Slate `#4B4F58` | Silver `#A0A5B1` | **7.38:1 (AAA)** / **7.59:1 (AAA)** | Subheads, secondary table columns, labels |
-| **Primary Accent (`--sd-accent`)** | Signal Orange `#FF4D00` (fill) / `#CC3D00` (text) | Signal Orange `#FF4D00` (fill) / `#FF5E1A` (text) | **5.63:1 (AA w/ Obsidian)** / **4.96:1 (AA)** / **6.13:1 (AA)** | Primary Duel CTA, active stage indicator, timer tension (<30s) |
-| **Verified / Pass (`--sd-verified`)** | Precision Teal `#0B7A55` | Precision Teal Bright `#14C58A` | **4.80:1 (AA)** / **8.37:1 (AAA)** | Passed tests, positive Elo delta, `Ed25519` Verified badge |
-| **Champion Prestige (`--sd-champion`)** | Titanium Gold `#8F6812` | Titanium Gold Bright `#E0B145` | **4.54:1 (AA)** / **9.40:1 (AAA)** | Strictly earned at Master / Champion divisions |
-| **Fault / Unrated (`--sd-danger`)** | Crimson Fault `#C62828` | Crimson Fault Bright `#FF5C5C` | **5.05:1 (AA)** / **6.19:1 (AA)** | Failed assertions, clock `<10s`, Integrity `<0.80` Unrated |
+| **Platform Ground** | Daylight Cloud `#FAF8F5` | Dark IDE `#16181D` | Base | Primary outer shell vs embedded code/SQL editor pane |
+| **Primary Ink** | Deep Slate `#1A1D24` | IDE White `#F3F4F6` | **15.91:1 (AAA)** / **16.14:1 (AAA)** | Headlines, primary body, table cells, editor code |
+| **Muted Ink** | Slate `#525866` | Silver `#A0A6B2` | **6.72:1 (AA)** / **7.27:1 (AAA)** | Subheads, secondary table columns, labels |
+| **Subtle Ink** | Cool Gray `#606776` | Slate Gray `#7D8596` | **5.36:1 (AA)** / **4.79:1 (AA)** | Line numbers, metadata, timestamps |
+| **Bug Hunt (Mint Flagship)** | Pastel `#EBF9F2` / Fill `#10B981` (ink `#06130E`) | Bright Mint `#34D399` | **17.28:1 (AAA)** / **7.48:1 (AAA)** / **9.24:1 (AAA)** | Flagship center card, passed stage pills, verified badges |
+| **SQL Speedrun (Sky/Cobalt)** | Pastel `#EEF4FF` / Fill `#2563EB` (ink `#FFFFFF`) | Bright Sky `#60A5FA` | **16.97:1 (AAA)** / **5.17:1 (AA)** / **6.99:1 (AA)** | SQL Speedrun card, Cobalt CTA button, SQL highlights |
+| **AI vs Real (Peach/Coral)** | Pastel `#FFF1EB` / Fill `#FF5A2C` (ink `#111214`) | Bright Coral `#FF7A52` | **16.99:1 (AAA)** / **6.03:1 (AA)** / **6.90:1 (AA)** | Forensics card, primary duel CTAs, active stage pill |
+| **Privacy / Ghost (Lavender)** | Pastel `#F3F0FF` / Text `#5B21B6` | N/A | **16.71:1 (AAA)** / **8.01:1 (AAA)** | Ghost disclosure strip, privacy controls, monograms |
+| **Champion Prestige** | Titanium Gold `#8F6812` | Gold Bright `#FBBF24` | **4.77:1 (AA)** / **10.64:1 (AAA)** | Strictly earned at Master / Champion divisions |
+| **Fault / Unrated** | Crimson `#C62828` | Danger Bright `#F87171` | **5.30:1 (AA)** / **6.42:1 (AA)** | Failed assertions, clock `<15s`, Integrity `<0.80` Unrated |
 
-*All 13 contrast pairs verified programmatically via WCAG 2.1 relative luminance script (`docs/tokens.css`).*
+*All contrast pairs calculated programmatically via WCAG 2.1 relative luminance (`>= 4.5:1` for normal text).*
 
 ---
 
@@ -101,24 +104,23 @@ All faces are **SIL Open Font License (OFL)** via Google Fonts, self-hosted via 
 
 | Role | Font Family | Weights & Features | Tracking & Leading | Strict Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| **Display / Voice** | **`Bricolage Grotesque`** | `700` Bold, `800` ExtraBold (`opsz` auto) | `-0.025em` to `-0.035em` / `1.05` | Hero headlines, Arena titles, Division banners, Wordmark |
-| **UI / Body / B2B** | **`IBM Plex Sans`** | `400` Regular, `500` Medium, `600` SemiBold (`tnum`) | `0em` / `1.5` (65-75ch max measure) | Descriptions, mission briefs, B2B Talent Radar tables, settings |
-| **Telemetry / Code** | **`JetBrains Mono`** | `400` Regular, `500` Medium, `700` Bold (`tnum`, `zero`) | `0em` / `1.4` | Live `01:48.4` clock, Elo numbers, SQL/JS/Python code, `Ed25519` hashes ONLY (never decorative) |
+| **Display / Voice** | **`Outfit`** | `700` Bold, `800` ExtraBold | `-0.025em` to `-0.03em` / `1.06` | Hero headlines, Arena titles, card headers, Wordmark |
+| **UI / Body / B2B** | **`Plus Jakarta Sans`** | `400` Regular, `500` Medium, `600` SemiBold, `700` Bold | `0em` / `1.5` (65-75ch max measure) | Descriptions, mission briefs, B2B Talent Radar tables, settings |
+| **Telemetry / Code** | **`JetBrains Mono`** | `400` Regular, `500` Medium, `700` Bold (`tnum`, `zero`) | `0em` / `1.6` (editor) | Live `01:48.4` clock, Elo numbers, SQL/JS code, `Ed25519` hashes ONLY |
 
 ---
 
 ## 7. Motion & Sonic Signature
 
-- **Motion Physics:** Mechanical, taut, zero bouncy springs. Exponential ease-out `cubic-bezier(0.16, 1, 0.3, 1)` (`120ms` micro-toggles, `220ms` drawer/panel reveals, `420ms` post-match Elo settle). Full `prefers-reduced-motion: reduce` fallback.
+- **Motion Physics:** Crisp, tactile press physics. Buttons use subtle `border-b-[2px]` / `border-b-[3px]` bottom lips with `active:translate-y-[1px]` depression. Panels settle with exponential ease-out `cubic-bezier(0.16, 1, 0.3, 1)` (`120ms` micro-toggles, `220ms` drawer reveals). Full `prefers-reduced-motion: reduce` fallback.
 - **Signature Moments (2 authored moments only):**
-  1. *Split-Sector Lock-In*: When a stage passes deterministic verification, its top-bar segment snaps from Signal Orange to Precision Teal with a `140ms` horizontal wipe and subtle mechanical click.
-  2. *Calibration Slip Print*: At match end, the Satori Rank Card slides vertically into view like a freshly calibrated timing slip with tabular Elo delta roll (`1420 -> 1456`).
-- **Optional Sonic Cues (Muted by default on first visit, 1-click toggle):** Crisp mechanical chronograph click on `3-2-1-GO`, subtle wood/switch tap on stage pass, clean low-frequency chime on duel finish (Chess.com/Lichess tactile standard).
+  1. *Split-Sector Lock-In*: When a stage passes deterministic verification, its rounded top-bar pill shifts from Coral `#FF5A2C` to Emerald `#10B981`.
+  2. *Calibration Slip Print*: At match end, the rounded `24px` Calibration Slip overlay presents Elo settlement, transparent Ghost disclosure, stage-split bars, and copyable `skillduel.xyz` receipt link.
+- **Optional Sonic Cues (Muted by default on first visit, 1-click toggle):** Crisp mechanical click on `3-2-1-GO`, soft switch tap on stage pass, clean chime on duel finish.
 
 ---
 
 ## 8. Applications & Assets Index
 - **Design Tokens CSS:** [docs/tokens.css](file:///Users/vishnuvardhanmedara/SkillDuel/docs/tokens.css)
 - **Design System & UI/UX Spec:** [DESIGN.md](file:///Users/vishnuvardhanmedara/SkillDuel/DESIGN.md)
-- **Full Research, Simulations & Architecture Report:** [docs/UIUX_BRAND_ARCHITECTURE.md](file:///Users/vishnuvardhanmedara/SkillDuel/docs/UIUX_BRAND_ARCHITECTURE.md)
 - **Visual Mockups:** [brandkit-board.png](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/brandkit-board.png), [mockup-landing-hero.png](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/mockup-landing-hero.png), [mockup-live-arena.jpg](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/mockup-live-arena.jpg), [mockup-rank-card-b2b.jpg](file:///Users/vishnuvardhanmedara/SkillDuel/docs/assets/mockup-rank-card-b2b.jpg)

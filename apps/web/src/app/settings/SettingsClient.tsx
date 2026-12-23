@@ -267,19 +267,16 @@ export function SettingsClient() {
   return (
     <div
       data-surface="concrete"
-      className="min-h-screen"
-      style={{ background: "var(--sd-bg)", color: "var(--sd-ink)" }}
+      className="min-h-screen bg-[#FAF8F5] text-[#1A1D24]"
+      style={{ fontFamily: "var(--sd-font-body)" }}
     >
-      <header
-        className="border-b"
-        style={{ borderColor: "var(--sd-border)", background: "var(--sd-surface)" }}
-      >
+      <header className="border-b border-[#E5E2DC] bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="flex items-center gap-2.5 text-[18px] font-bold tracking-[-0.025em]"
-              style={{ fontFamily: "var(--sd-font-display)", color: "var(--sd-ink)" }}
+              className="flex items-center gap-2.5 text-[18px] font-bold tracking-[-0.025em] text-[#1A1D24]"
+              style={{ fontFamily: "var(--sd-font-display)" }}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -289,20 +286,20 @@ export function SettingsClient() {
                 height="24"
                 aria-hidden="true"
               >
-                <path d="M32 16H64L55 27H37L27 37V55L16 64V32L32 16Z" fill="#111214" />
-                <path d="M68 84H36L45 73H63L73 63V45L84 36V68L68 84Z" fill="#111214" />
-                <path d="M77 15L85 23L23 85L15 77L77 15Z" fill="#FF4D00" />
+                <path d="M32 16H64L55 27H37L27 37V55L16 64V32L32 16Z" fill="#1A1D24" />
+                <path d="M68 84H36L45 73H63L73 63V45L84 36V68L68 84Z" fill="#1A1D24" />
+                <path d="M77 15L85 23L23 85L15 77L77 15Z" fill="#FF5A2C" />
               </svg>
               <span>SkillDuel</span>
             </Link>
             <nav aria-label="Primary" className="hidden items-center gap-5 text-sm sm:flex">
-              <Link href="/arena/sql-speedrun" style={{ color: "var(--sd-ink-muted)" }} className="hover:underline">
-                Arena
+              <Link href="/arena" className="font-medium text-[#525866] hover:text-[#1A1D24]">
+                Arenas
               </Link>
-              <Link href="/b2b/radar" style={{ color: "var(--sd-ink-muted)" }} className="hover:underline">
+              <Link href="/b2b/radar" className="font-medium text-[#525866] hover:text-[#1A1D24]">
                 Talent Radar
               </Link>
-              <Link href="/settings" className="font-semibold" style={{ color: "var(--sd-ink)" }}>
+              <Link href="/settings" className="font-bold text-[#1A1D24]">
                 Settings
               </Link>
             </nav>
@@ -311,12 +308,7 @@ export function SettingsClient() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="px-3 py-1.5 text-xs font-semibold"
-              style={{
-                border: "1px solid var(--sd-border)",
-                borderRadius: "var(--sd-radius-sm)",
-                color: "var(--sd-ink)",
-              }}
+              className="rounded-xl border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-white px-3.5 py-1.5 text-xs font-bold text-[#1A1D24] transition-colors hover:bg-[#FAF8F5]"
             >
               Sign Out
             </button>
@@ -324,15 +316,15 @@ export function SettingsClient() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
-        <div className="border-b pb-5" style={{ borderColor: "var(--sd-border)" }}>
+      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+        <div className="border-b border-[#E5E2DC] pb-5">
           <h1
-            className="text-3xl font-extrabold tracking-[-0.03em]"
+            className="text-3xl font-extrabold tracking-[-0.03em] text-[#1A1D24]"
             style={{ fontFamily: "var(--sd-font-display)", lineHeight: 1.05 }}
           >
             Account &amp; Talent Privacy
           </h1>
-          <p className="mt-2 max-w-[68ch] text-sm" style={{ color: "var(--sd-ink-muted)" }}>
+          <p className="mt-2 max-w-[68ch] text-sm text-[#525866]">
             Opt-in recruiting visibility defaults to off. Even when enabled, Talent Radar displays only your pseudonym until you accept a double-opt-in Scout Intro.
           </p>
         </div>
@@ -340,114 +332,80 @@ export function SettingsClient() {
         {/* Account / Local Auth Switcher */}
         <section
           aria-labelledby="account-heading"
-          className="rounded-lg p-6"
-          style={{
-            background: "var(--sd-surface)",
-            border: "1px solid var(--sd-border)",
-          }}
+          className="rounded-[20px] border border-[#E5E2DC] bg-white p-6"
         >
           <h2
             id="account-heading"
-            className="text-lg font-bold tracking-[-0.02em]"
+            className="text-lg font-extrabold tracking-[-0.02em] text-[#1A1D24]"
             style={{ fontFamily: "var(--sd-font-display)" }}
           >
             {user ? `Signed in as ${user.name}` : "Sign In to SkillDuel"}
           </h2>
 
           {loading ? (
-            <p className="mt-3 text-sm" style={{ color: "var(--sd-ink-muted)" }}>
-              Checking session...
-            </p>
+            <p className="mt-3 text-sm text-[#525866]">Checking session...</p>
           ) : user ? (
-            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-              <span className="sd-tabular font-medium">{user.email}</span>
-              <span
-                className="rounded-full px-2.5 py-0.5 text-xs font-medium"
-                style={{
-                  border: "1px solid var(--sd-border)",
-                  background: "var(--sd-surface-sunk)",
-                  color: "var(--sd-ink)",
-                }}
-              >
+            <div className="mt-3 flex flex-wrap items-center gap-2.5 text-sm">
+              <span className="sd-tabular font-semibold text-[#1A1D24]">{user.email}</span>
+              <span className="rounded-full border border-[#DDD6FE] bg-[#F3F0FF] px-3 py-0.5 text-xs font-bold text-[#5B21B6]">
                 Role: {user.role}
               </span>
-              <span
-                className="rounded-full px-2.5 py-0.5 text-xs font-medium"
-                style={{
-                  border: "1px solid var(--sd-border)",
-                  background: "var(--sd-surface-sunk)",
-                  color: "var(--sd-ink)",
-                }}
-              >
+              <span className="rounded-full border border-[#BFDBFE] bg-[#EEF4FF] px-3 py-0.5 text-xs font-bold text-[#1E40AF]">
                 Plan: {user.planTier}
               </span>
             </div>
           ) : (
             <form onSubmit={handleEmailAuth} className="mt-4 grid max-w-md gap-3">
-              <div className="flex gap-2 text-xs font-semibold">
+              <div className="flex gap-2 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => setAuthMode("sign-in")}
-                  className="rounded px-3 py-1.5"
-                  style={{
-                    background:
-                      authMode === "sign-in" ? "var(--sd-ink)" : "var(--sd-surface-sunk)",
-                    color: authMode === "sign-in" ? "var(--sd-bg)" : "var(--sd-ink)",
-                  }}
+                  className={`rounded-xl px-3.5 py-2 ${
+                    authMode === "sign-in"
+                      ? "border-b-[2px] border-[#000000] bg-[#1A1D24] text-white"
+                      : "border border-[#DDD8CF] bg-[#FAF8F5] text-[#1A1D24]"
+                  }`}
                 >
                   Sign In
                 </button>
                 <button
                   type="button"
                   onClick={() => setAuthMode("sign-up")}
-                  className="rounded px-3 py-1.5"
-                  style={{
-                    background:
-                      authMode === "sign-up" ? "var(--sd-ink)" : "var(--sd-surface-sunk)",
-                    color: authMode === "sign-up" ? "var(--sd-bg)" : "var(--sd-ink)",
-                  }}
+                  className={`rounded-xl px-3.5 py-2 ${
+                    authMode === "sign-up"
+                      ? "border-b-[2px] border-[#000000] bg-[#1A1D24] text-white"
+                      : "border border-[#DDD8CF] bg-[#FAF8F5] text-[#1A1D24]"
+                  }`}
                 >
                   Create Account
                 </button>
               </div>
 
               {authMode === "sign-up" ? (
-                <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                <label className="block text-xs font-semibold text-[#525866]">
                   Display Name
                   <input
                     type="text"
                     required
                     value={nameInput}
                     onChange={(e) => setNameInput(e.target.value)}
-                    className="mt-1 h-10 w-full px-3 text-base"
-                    style={{
-                      background: "var(--sd-bg)",
-                      border: "1px solid var(--sd-border)",
-                      borderRadius: "var(--sd-radius-sm)",
-                      color: "var(--sd-ink)",
-                    }}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-3 text-base text-[#1A1D24]"
                   />
                 </label>
               ) : null}
 
-              <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+              <label className="block text-xs font-semibold text-[#525866]">
                 Email
                 <input
                   type="email"
                   required
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
-                  className="mt-1 h-10 w-full px-3 text-base"
-                  style={{
-                    background: "var(--sd-bg)",
-                    border: "1px solid var(--sd-border)",
-                    borderRadius: "var(--sd-radius-sm)",
-                    color: "var(--sd-ink)",
-                  }}
+                  className="mt-1 h-10 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-3 text-base text-[#1A1D24]"
                 />
               </label>
 
-              <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+              <label className="block text-xs font-semibold text-[#525866]">
                 Password
                 <input
                   type="password"
@@ -455,24 +413,16 @@ export function SettingsClient() {
                   minLength={8}
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  className="mt-1 h-10 w-full px-3 text-base"
-                  style={{
-                    background: "var(--sd-bg)",
-                    border: "1px solid var(--sd-border)",
-                    borderRadius: "var(--sd-radius-sm)",
-                    color: "var(--sd-ink)",
-                  }}
+                  className="mt-1 h-10 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-3 text-base text-[#1A1D24]"
                 />
               </label>
 
               {authMessage ? (
                 <p
                   role={authMessage.kind === "error" ? "alert" : "status"}
-                  className="text-xs font-medium"
-                  style={{
-                    color:
-                      authMessage.kind === "error" ? "var(--sd-danger)" : "var(--sd-verified)",
-                  }}
+                  className={`text-xs font-semibold ${
+                    authMessage.kind === "error" ? "text-[#B91C1C]" : "text-[#065F46]"
+                  }`}
                 >
                   {authMessage.text}
                 </p>
@@ -480,12 +430,7 @@ export function SettingsClient() {
 
               <button
                 type="submit"
-                className="h-10 text-sm font-semibold"
-                style={{
-                  background: "var(--sd-accent)",
-                  color: "var(--sd-accent-ink)",
-                  borderRadius: "var(--sd-radius-sm)",
-                }}
+                className="h-10 rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] text-sm font-bold text-[#111214] transition-[transform,background-color] duration-150 hover:bg-[#E84D20] active:translate-y-[1px]"
               >
                 {authMode === "sign-in" ? "Sign In with Better Auth" : "Create Account"}
               </button>
@@ -493,11 +438,11 @@ export function SettingsClient() {
           )}
 
           {demoEnabled && demoAccounts.length > 0 ? (
-            <div className="mt-6 border-t pt-4" style={{ borderColor: "var(--sd-border)" }}>
-              <p className="text-xs font-semibold" style={{ color: "var(--sd-ink-muted)" }}>
+            <div className="mt-6 border-t border-[#ECE9E2] pt-4">
+              <p className="text-xs font-bold text-[#525866]">
                 Local Dev Quick-Switch
                 {passwordHint ? (
-                  <span className="sd-tabular ml-2 font-normal">
+                  <span className="sd-tabular ml-2 font-normal text-[#606776]">
                     (password: {passwordHint})
                   </span>
                 ) : null}
@@ -510,18 +455,14 @@ export function SettingsClient() {
                       key={acc.id}
                       type="button"
                       onClick={() => handleQuickSwitch(acc.email)}
-                      className="px-3 py-2 text-left text-xs font-semibold"
-                      style={{
-                        border: active
-                          ? "2px solid var(--sd-accent-text)"
-                          : "1px solid var(--sd-border)",
-                        background: active ? "var(--sd-bg)" : "var(--sd-surface-sunk)",
-                        color: "var(--sd-ink)",
-                        borderRadius: "var(--sd-radius-sm)",
-                      }}
+                      className={`rounded-xl px-3 py-2 text-left text-xs font-bold transition-colors ${
+                        active
+                          ? "border-2 border-[#FF5A2C] bg-[#FFF1EB] text-[#9A3412]"
+                          : "border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-[#FAF8F5] text-[#1A1D24] hover:bg-[#F1EDE6]"
+                      }`}
                     >
                       <div>{acc.label}</div>
-                      <div className="sd-tabular font-normal" style={{ color: "var(--sd-ink-muted)" }}>
+                      <div className="sd-tabular font-normal text-[#525866]">
                         {acc.email}
                       </div>
                     </button>
@@ -536,32 +477,26 @@ export function SettingsClient() {
         {user ? (
           <section
             aria-labelledby="privacy-heading"
-            className="rounded-lg p-6"
-            style={{
-              background: "var(--sd-surface)",
-              border: "1px solid var(--sd-border)",
-            }}
+            className="rounded-[20px] border border-[#E5E2DC] bg-white p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2
                 id="privacy-heading"
-                className="text-lg font-bold tracking-[-0.02em]"
+                className="text-lg font-extrabold tracking-[-0.02em] text-[#1A1D24]"
                 style={{ fontFamily: "var(--sd-font-display)" }}
               >
                 Talent Profile Privacy Controls
               </h2>
               {profile ? (
                 <span
-                  className="sd-tabular inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
-                  style={{
-                    border: "1px solid var(--sd-border)",
-                    color: profile.proctoredVerified
-                      ? "var(--sd-verified)"
-                      : "var(--sd-ink-muted)",
-                  }}
+                  className={`sd-tabular inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
+                    profile.proctoredVerified
+                      ? "border-[#A7F3D0] bg-[#EBF9F2] text-[#065F46]"
+                      : "border-[#E5E2DC] bg-[#FAF8F5] text-[#525866]"
+                  }`}
                 >
                   {profile.proctoredVerified ? (
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
                   ) : (
                     <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
@@ -573,19 +508,13 @@ export function SettingsClient() {
 
             <form onSubmit={handleSaveProfile} className="mt-5 space-y-5">
               {/* Explicit Opt-In Switch */}
-              <div
-                className="flex items-start justify-between gap-4 rounded p-4"
-                style={{
-                  background: "var(--sd-bg)",
-                  border: "1px solid var(--sd-border)",
-                }}
-              >
+              <div className="flex items-start justify-between gap-4 rounded-xl border border-[#DDD6FE] bg-[#F3F0FF] p-4">
                 <div>
-                  <div className="flex items-center gap-2 text-sm font-semibold">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#4C1D95]">
+                    <ShieldCheck className="h-4 w-4 text-[#5B21B6]" aria-hidden="true" />
                     <span>Open to Verified Scout Intros</span>
                   </div>
-                  <p className="mt-1 text-xs" style={{ color: "var(--sd-ink-muted)" }}>
+                  <p className="mt-1 text-xs text-[#525866]">
                     Defaults to off. When enabled, verified B2B Scout orgs can inspect your pseudonym and 30-second Skill Reels. Your email and name stay hidden until you accept an intro.
                   </p>
                 </div>
@@ -595,13 +524,12 @@ export function SettingsClient() {
                   aria-checked={openToIntros}
                   aria-label="Open to Verified Scout Intros"
                   onClick={() => setOpenToIntros((v) => !v)}
-                  className="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors"
-                  style={{
-                    background: openToIntros ? "var(--sd-verified)" : "var(--sd-border)",
-                  }}
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors ${
+                    openToIntros ? "bg-[#10B981]" : "bg-[#C8C3B9]"
+                  }`}
                 >
                   <span
-                    className="inline-block h-6 w-6 rounded-full bg-white transition-transform"
+                    className="inline-block h-6 w-6 rounded-full bg-white shadow-sm transition-transform"
                     style={{
                       transform: openToIntros ? "translateX(20px)" : "translateX(0px)",
                     }}
@@ -610,7 +538,7 @@ export function SettingsClient() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                <label className="block text-xs font-semibold text-[#525866]">
                   Minimum Compensation Band
                   <input
                     type="text"
@@ -618,17 +546,11 @@ export function SettingsClient() {
                     value={minCompBand}
                     onChange={(e) => setMinCompBand(e.target.value)}
                     placeholder="$170k-$210k"
-                    className="sd-tabular mt-1 h-10 w-full px-3 text-base"
-                    style={{
-                      background: "var(--sd-bg)",
-                      border: "1px solid var(--sd-border)",
-                      borderRadius: "var(--sd-radius-sm)",
-                      color: "var(--sd-ink)",
-                    }}
+                    className="sd-tabular mt-1 h-10 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-3 text-base text-[#1A1D24]"
                   />
                 </label>
 
-                <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                <label className="block text-xs font-semibold text-[#525866]">
                   Preferred Roles
                   <input
                     type="text"
@@ -636,13 +558,7 @@ export function SettingsClient() {
                     value={preferredRoles}
                     onChange={(e) => setPreferredRoles(e.target.value)}
                     placeholder="Staff Backend Engineer, Systems Engineer"
-                    className="mt-1 h-10 w-full px-3 text-base"
-                    style={{
-                      background: "var(--sd-bg)",
-                      border: "1px solid var(--sd-border)",
-                      borderRadius: "var(--sd-radius-sm)",
-                      color: "var(--sd-ink)",
-                    }}
+                    className="mt-1 h-10 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-3 text-base text-[#1A1D24]"
                   />
                 </label>
               </div>
@@ -650,33 +566,31 @@ export function SettingsClient() {
               {/* Pinned Skill Reels */}
               {replays.length > 0 ? (
                 <div>
-                  <h3 className="text-xs font-semibold" style={{ color: "var(--sd-ink-muted)" }}>
+                  <h3 className="text-xs font-bold text-[#525866]">
                     Pinned 30s Skill Reels
                   </h3>
-                  <ul className="mt-2 divide-y rounded border" style={{ borderColor: "var(--sd-border)" }}>
+                  <ul className="mt-2 divide-y divide-[#ECE9E2] overflow-hidden rounded-xl border border-[#E5E2DC] bg-[#FAF8F5]">
                     {replays.map((r) => {
                       const pinned = pinnedMatchIds.includes(r.matchId);
                       return (
                         <li
                           key={r.matchId}
-                          className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 text-xs"
+                          className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
                         >
                           <div className="flex flex-wrap items-center gap-3">
-                            <span className="font-semibold">{r.arenaTitle}</span>
-                            <span className="sd-tabular" style={{ color: "var(--sd-ink-muted)" }}>
+                            <span className="font-bold text-[#1A1D24]">{r.arenaTitle}</span>
+                            <span className="sd-tabular text-[#525866]">
                               {r.elo ? `${r.elo} Elo` : "Unrated"} · {(r.solveMs / 1000).toFixed(1)}s · Integrity {r.integrityScore.toFixed(2)}
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => togglePin(r.matchId)}
-                            className="inline-flex items-center gap-1 rounded px-2.5 py-1 font-semibold"
-                            style={{
-                              border: pinned
-                                ? "1px solid var(--sd-verified)"
-                                : "1px solid var(--sd-border)",
-                              color: pinned ? "var(--sd-verified)" : "var(--sd-ink)",
-                            }}
+                            className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold ${
+                              pinned
+                                ? "border border-[#A7F3D0] border-b-[2px] border-b-[#10B981] bg-[#EBF9F2] text-[#065F46]"
+                                : "border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-white text-[#1A1D24]"
+                            }`}
                           >
                             <Pin className="h-3 w-3" aria-hidden="true" />
                             {pinned ? "Pinned" : "Pin Reel"}
@@ -691,13 +605,11 @@ export function SettingsClient() {
               {profileFeedback ? (
                 <p
                   role={profileFeedback.kind === "error" ? "alert" : "status"}
-                  className="text-xs font-medium"
-                  style={{
-                    color:
-                      profileFeedback.kind === "error"
-                        ? "var(--sd-danger)"
-                        : "var(--sd-verified)",
-                  }}
+                  className={`text-xs font-semibold ${
+                    profileFeedback.kind === "error"
+                      ? "text-[#B91C1C]"
+                      : "text-[#065F46]"
+                  }`}
                 >
                   {profileFeedback.text}
                 </p>
@@ -706,12 +618,7 @@ export function SettingsClient() {
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="h-10 px-5 text-sm font-semibold disabled:opacity-50"
-                style={{
-                  background: "var(--sd-accent)",
-                  color: "var(--sd-accent-ink)",
-                  borderRadius: "var(--sd-radius-sm)",
-                }}
+                className="h-10 rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] px-5 text-sm font-bold text-[#111214] transition-[transform,background-color] duration-150 hover:bg-[#E84D20] active:translate-y-[1px] disabled:opacity-50"
               >
                 {savingProfile ? "Saving..." : "Save Privacy Preferences"}
               </button>
@@ -723,15 +630,11 @@ export function SettingsClient() {
         {user ? (
           <section
             aria-labelledby="intros-heading"
-            className="rounded-lg p-6"
-            style={{
-              background: "var(--sd-surface)",
-              border: "1px solid var(--sd-border)",
-            }}
+            className="rounded-[20px] border border-[#E5E2DC] bg-white p-6"
           >
             <h2
               id="intros-heading"
-              className="text-lg font-bold tracking-[-0.02em]"
+              className="text-lg font-extrabold tracking-[-0.02em] text-[#1A1D24]"
               style={{ fontFamily: "var(--sd-font-display)" }}
             >
               {introPerspective === "recruiter"
@@ -740,7 +643,7 @@ export function SettingsClient() {
             </h2>
 
             {intros.length === 0 ? (
-              <p className="mt-3 text-sm" style={{ color: "var(--sd-ink-muted)" }}>
+              <p className="mt-3 text-sm text-[#525866]">
                 {introPerspective === "recruiter"
                   ? "No Scout Intros dispatched yet. Visit Talent Radar to review opted-in Champions."
                   : "No Scout Intros yet. Organizations must share role title and compensation band upfront."}
@@ -750,18 +653,14 @@ export function SettingsClient() {
                 {intros.map((intro) => (
                   <li
                     key={intro.id}
-                    className="rounded border p-4"
-                    style={{
-                      borderColor: "var(--sd-border)",
-                      background: "var(--sd-bg)",
-                    }}
+                    className="rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="text-sm font-bold">
+                        <p className="text-sm font-bold text-[#1A1D24]">
                           {intro.offerSummary.role_title}
                         </p>
-                        <p className="text-xs" style={{ color: "var(--sd-ink-muted)" }}>
+                        <p className="text-xs text-[#525866]">
                           {introPerspective === "recruiter"
                             ? `To ${intro.pseudonym ?? "Candidate"}`
                             : `From ${intro.orgName}`}
@@ -770,37 +669,28 @@ export function SettingsClient() {
                         </p>
                       </div>
                       <span
-                        className="rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize"
-                        style={{
-                          border: "1px solid var(--sd-border)",
-                          color:
-                            intro.status === "accepted"
-                              ? "var(--sd-verified)"
-                              : intro.status === "declined"
-                                ? "var(--sd-danger)"
-                                : "var(--sd-ink)",
-                        }}
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-bold capitalize ${
+                          intro.status === "accepted"
+                            ? "border-[#A7F3D0] bg-[#EBF9F2] text-[#065F46]"
+                            : intro.status === "declined"
+                              ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
+                              : "border-[#E5E2DC] bg-white text-[#1A1D24]"
+                        }`}
                       >
                         {intro.status}
                       </span>
                     </div>
 
-                    <div
-                      className="sd-tabular mt-2 inline-block rounded px-2.5 py-1 text-xs font-semibold"
-                      style={{
-                        background: "var(--sd-surface)",
-                        border: "1px solid var(--sd-border)",
-                      }}
-                    >
+                    <div className="sd-tabular mt-2 inline-block rounded-lg border border-[#FED7AA] bg-[#FFF1EB] px-2.5 py-1 text-xs font-bold text-[#9A3412]">
                       Comp Band: {intro.offerSummary.comp_band}
                     </div>
 
-                    <p className="mt-2 text-sm" style={{ color: "var(--sd-ink-muted)" }}>
+                    <p className="mt-2 text-sm text-[#525866]">
                       {intro.offerSummary.message}
                     </p>
 
                     {introPerspective === "recruiter" && intro.unlockedContact ? (
-                      <p className="mt-2 text-xs font-semibold" style={{ color: "var(--sd-verified)" }}>
+                      <p className="mt-2 text-xs font-bold text-[#065F46]">
                         Contact unlocked: {intro.unlockedContact.name} ({intro.unlockedContact.email})
                       </p>
                     ) : null}
@@ -811,12 +701,7 @@ export function SettingsClient() {
                           type="button"
                           disabled={respondingId === intro.id}
                           onClick={() => handleRespondIntro(intro.id, "accept")}
-                          className="h-9 px-4 text-xs font-semibold disabled:opacity-50"
-                          style={{
-                            background: "var(--sd-verified)",
-                            color: "#FFFFFF",
-                            borderRadius: "var(--sd-radius-sm)",
-                          }}
+                          className="h-9 rounded-xl border-b-[2px] border-[#059669] bg-[#10B981] px-4 text-xs font-bold text-[#06130E] transition-[transform,background-color] duration-150 hover:bg-[#059669] hover:text-white active:translate-y-[1px] disabled:opacity-50"
                         >
                           Accept Intro (Share Email)
                         </button>
@@ -824,12 +709,7 @@ export function SettingsClient() {
                           type="button"
                           disabled={respondingId === intro.id}
                           onClick={() => handleRespondIntro(intro.id, "decline")}
-                          className="h-9 px-4 text-xs font-semibold disabled:opacity-50"
-                          style={{
-                            border: "1px solid var(--sd-border)",
-                            color: "var(--sd-ink)",
-                            borderRadius: "var(--sd-radius-sm)",
-                          }}
+                          className="h-9 rounded-xl border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-white px-4 text-xs font-bold text-[#1A1D24] hover:bg-[#F3F0EA] disabled:opacity-50"
                         >
                           Decline
                         </button>

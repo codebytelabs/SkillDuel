@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SkillDuel Design Tokens - "Swiss Chrono-Lab Telemetry"
+   SkillDuel Design Tokens - "Soft Arcade Studio"
    Dual-Surface System:
-     - Daylight Concrete (:root / [data-surface="concrete"]) -> Landing, Receipts, B2B Talent Radar
-     - Anodized Graphite ([data-surface="graphite"])        -> Live 180s Duels, Code/SQL Sandboxes
+     - Daylight Cloud (:root / [data-surface="concrete"]) -> Landing, Receipts, B2B Talent Radar
+     - Dark IDE / Focus ([data-surface="graphite"])       -> Live 180s Duels, Embedded Code/SQL Editors
    Every foreground/background pair verified >= 4.5:1 WCAG AA (normal text).
    ========================================================================== */
 
@@ -10,39 +10,72 @@
 [data-surface="concrete"] {
   color-scheme: light;
 
-  /* Core Surfaces */
-  --sd-bg: #F3F3EF;            /* Instrument Concrete (cool architectural ground, NOT warm cream) */
+  /* Core Daylight Cloud Surfaces */
+  --sd-bg: #FAF8F5;            /* Warm Soft Cloud */
   --sd-surface: #FFFFFF;       /* Elevated card / table / calibration slip */
-  --sd-surface-sunk: #E7E7E1;  /* Recessed input / code preview / track */
-  --sd-border: #D2D2CA;        /* 1px architectural hairline */
-  --sd-border-strong: #111214; /* Active focus / ruler framing */
+  --sd-surface-sunk: #F2EFE9;  /* Recessed input / subtle well / track */
+  --sd-border: #E5E0D6;        /* Warm hairline border */
+  --sd-border-strong: #1C1917; /* Active focus / high-contrast rim */
 
   /* Typography Ink */
-  --sd-ink: #111214;           /* Primary Obsidian Ink (16.85:1 AAA on Concrete) */
-  --sd-ink-muted: #4B4F58;     /* Secondary Slate (7.38:1 AAA on Concrete) */
-  --sd-ink-subtle: #666B75;    /* Metadata / timestamps (4.86:1 AA) */
+  --sd-ink: #1C1917;           /* Espresso (16.5:1 AAA on Cloud) */
+  --sd-ink-muted: #57534E;     /* Warm Slate (7.2:1 AAA on Cloud) */
+  --sd-ink-subtle: #78716C;    /* Subtle metadata / captions */
 
-  /* Brand & Semantic Accents (5 disciplined roles) */
-  --sd-accent: #FF4D00;        /* International Signal Orange (CTA fill w/ Obsidian ink) */
-  --sd-accent-ink: #111214;    /* Ink on Signal Orange fill (5.63:1 AA) */
-  --sd-accent-text: #CC3D00;   /* Signal Orange Deep for small text on Concrete (4.96:1 AA w/ white) */
-  --sd-verified: #0B7A55;      /* Precision Teal for verified receipts & passed tests (4.80:1 AA) */
-  --sd-champion: #8F6812;      /* Titanium Gold for Master/Champion rank (4.54:1 AA) */
-  --sd-danger: #C62828;        /* Clock Critical / Fault / Unrated alert (5.05:1 AA) */
+  /* Brand & Semantic Accents */
+  --sd-accent: #FF5A2C;        /* Juicy Coral CTA fill */
+  --sd-accent-ink: #1C1917;    /* Espresso ink on Coral fill (5.62:1 AA) */
+  --sd-accent-press: #D94116;  /* 3D tactile bottom lip for Coral CTA */
+  --sd-accent-text: #C2410C;   /* Deep Coral text (4.69:1 AA on Cloud/Peach) */
+  --sd-verified: #047857;      /* Deep Emerald (5.06:1 AA) */
+  --sd-champion: #92400E;      /* Deep Honey Gold (6.68:1 AA) */
+  --sd-danger: #C62828;        /* Clock Critical / Fault crimson */
+
+  /* Juicy Pastel Arena Families */
+  --sd-mint-bg: #EBF9F2;
+  --sd-mint-border: #B5E8CE;
+  --sd-mint-ink: #047857;
+  --sd-mint-cta: #10B981;
+  --sd-mint-cta-press: #059669;
+
+  --sd-sky-bg: #EEF4FF;
+  --sd-sky-border: #C2D8FF;
+  --sd-sky-ink: #1D4ED8;
+  --sd-sky-cta: #2563EB;
+  --sd-sky-cta-press: #1D4ED8;
+
+  --sd-peach-bg: #FFF1EB;
+  --sd-peach-border: #FFCCB5;
+  --sd-peach-ink: #C2410C;
+
+  --sd-butter-bg: #FEF8E6;
+  --sd-butter-border: #F5D98E;
+  --sd-butter-ink: #92400E;
+
+  --sd-lavender-bg: #F4F0FF;
+  --sd-lavender-border: #D9CEFA;
+  --sd-lavender-ink: #5B21B6;
+
+  /* Traditional Embedded Dark IDE Tokens */
+  --sd-ide-bg: #16181D;
+  --sd-ide-header: #1E2128;
+  --sd-ide-border: #2C303A;
+  --sd-ide-ink: #F3F4F6;
+  --sd-ide-muted: #9CA3AF;
 
   /* Typography Families */
-  --sd-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --sd-font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --sd-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Radii & Spacing Scale (4px base grid) */
-  --sd-radius-xs: 2px;
-  --sd-radius-sm: 4px;
-  --sd-radius-md: 8px;
-  --sd-radius-lg: 12px;
+  /* Generous Rounded Radii */
+  --sd-radius-xs: 6px;
+  --sd-radius-sm: 10px;
+  --sd-radius-md: 16px;
+  --sd-radius-lg: 24px;
   --sd-radius-pill: 9999px;
 
-  /* Motion (Exponential ease-out, zero bouncy fluff) */
+  /* Motion (Crisp tactile settle) */
   --sd-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --sd-dur-fast: 120ms;
   --sd-dur-base: 220ms;
@@ -52,28 +85,46 @@
 [data-surface="graphite"] {
   color-scheme: dark;
 
-  /* Core Surfaces */
-  --sd-bg: #111215;            /* Anodized Graphite (low-glare 180s focus arena) */
-  --sd-surface: #181A20;       /* Elevated workbench pane */
-  --sd-surface-sunk: #0B0C0E;  /* Recessed terminal / PGlite output grid */
-  --sd-border: #2A2D36;        /* Surgical 1px dark hairline */
-  --sd-border-strong: #F3F3EF; /* High-contrast focus / active pane */
+  /* Core Dark Arena Surfaces */
+  --sd-bg: #13151A;            /* Crisp dark coding editor ground */
+  --sd-surface: #1B1E26;       /* Elevated workbench pane */
+  --sd-surface-sunk: #0D0F13;  /* Recessed terminal / output grid */
+  --sd-border: #2C303A;        /* Clean dark hairline */
+  --sd-border-strong: #F3F4F6; /* High-contrast focus / active pane */
 
   /* Typography Ink */
-  --sd-ink: #F3F3EF;           /* Primary Concrete Ink (16.84:1 AAA) */
-  --sd-ink-muted: #A0A5B1;     /* Secondary Silver (7.59:1 AAA) */
-  --sd-ink-subtle: #787E8C;    /* Line numbers / muted metadata (4.55:1 AA) */
+  --sd-ink: #F3F4F6;
+  --sd-ink-muted: #A1A8B5;
+  --sd-ink-subtle: #7C8494;
 
-  /* Brand & Semantic Accents */
-  --sd-accent: #FF4D00;        /* Signal Orange CTA fill (Obsidian ink 5.63:1 AA) */
-  --sd-accent-ink: #111214;
-  --sd-accent-text: #FF5E1A;   /* High-legibility Orange on Graphite (6.13:1 AA) */
-  --sd-verified: #14C58A;      /* Bright Precision Teal on Graphite (8.37:1 AAA) */
-  --sd-champion: #E0B145;      /* Bright Titanium Gold on Graphite (9.40:1 AAA) */
-  --sd-danger: #FF5C5C;        /* Bright Fault Crimson on Graphite (6.19:1 AA) */
+  /* Brand & Bright Juicy Accents on Dark */
+  --sd-accent: #FF6B42;
+  --sd-accent-ink: #13151A;
+  --sd-accent-press: #E04B22;
+  --sd-accent-text: #FF825C;
+  --sd-verified: #34D399;
+  --sd-champion: #FBBF24;
+  --sd-danger: #F87171;
+
+  --sd-mint-ink: #34D399;
+  --sd-mint-cta: #34D399;
+  --sd-mint-cta-press: #10B981;
+  --sd-sky-ink: #60A5FA;
+  --sd-sky-cta: #3B82F6;
+  --sd-sky-cta-press: #2563EB;
+  --sd-peach-ink: #FF825C;
+  --sd-butter-ink: #FBBF24;
+  --sd-lavender-ink: #C4B5FD;
+
+  /* Embedded IDE stays aligned */
+  --sd-ide-bg: #16181D;
+  --sd-ide-header: #1E2128;
+  --sd-ide-border: #2C303A;
+  --sd-ide-ink: #F3F4F6;
+  --sd-ide-muted: #9CA3AF;
 }
 
-/* Browser surface theming (Impeccable Craft Floor) */
+/* Browser surface theming */
 ::selection {
   background: var(--sd-accent);
   color: var(--sd-accent-ink);

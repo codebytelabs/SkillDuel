@@ -195,24 +195,29 @@ export function ForensicsRunner({
   const urgent = roundRemainingMs <= 3_500;
 
   return (
-    <div className="mx-auto flex w-full max-w-[920px] flex-1 flex-col justify-between gap-4 px-3 py-4 sm:px-6">
+    <div
+      className="mx-auto flex w-full max-w-[920px] flex-1 flex-col justify-between gap-4 px-3 py-4 sm:px-6"
+      style={{ fontFamily: "var(--sd-font-body)" }}
+    >
       {/* Top round metadata + 12s tick bar */}
-      <div className="rounded-[var(--sd-radius-md)] border border-[var(--sd-border)] bg-[var(--sd-surface)] p-4">
+      <div className="rounded-2xl border border-[#FED7AA] bg-[#FFF1EB] p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h1
-              className="text-[1.125rem] font-bold tracking-[-0.02em] text-[var(--sd-ink)]"
+              className="text-[1.1875rem] font-extrabold tracking-[-0.02em] text-[#111214]"
               style={{ fontFamily: "var(--sd-font-display)" }}
             >
               Round {activeStageIndex + 1}: {roundTitle}
             </h1>
-            <p className="mt-1 text-[0.875rem] leading-[1.45] text-[var(--sd-ink-muted)]">
+            <p className="mt-1 text-[0.875rem] leading-[1.45] text-[#525866]">
               {roundPrompt}
             </p>
           </div>
           <span
-            className={`sd-tabular text-[1rem] font-bold ${
-              urgent ? "text-[var(--sd-danger)]" : "text-[var(--sd-ink)]"
+            className={`sd-tabular rounded-full border bg-white px-3 py-1 text-[0.9375rem] font-bold ${
+              urgent
+                ? "border-[#FECACA] text-[#B91C1C]"
+                : "border-[#FED7AA] text-[#9A3412]"
             }`}
           >
             {(roundRemainingMs / 1000).toFixed(1)}s
@@ -221,24 +226,24 @@ export function ForensicsRunner({
 
         <div
           aria-hidden="true"
-          className="mt-3 h-1.5 w-full overflow-hidden rounded-[var(--sd-radius-pill)] bg-[var(--sd-surface-sunk)]"
+          className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white"
         >
           <div
-            className={`h-full origin-left transition-transform duration-100 ${
-              urgent ? "bg-[var(--sd-danger)]" : "bg-[var(--sd-accent)]"
+            className={`h-full origin-left rounded-full transition-transform duration-100 ${
+              urgent ? "bg-[#C62828]" : "bg-[#FF5A2C]"
             }`}
             style={{ transform: `scaleX(${progressPct / 100})` }}
           />
         </div>
       </div>
 
-      {/* Tap-to-pin artifact media stage */}
+      {/* Tap-to-pin artifact media stage (embedded dark #16181D frame) */}
       <div className="flex flex-1 flex-col items-center justify-center">
         <button
           type="button"
           onClick={handleStageClick}
           aria-label="Inspect forensics image and tap to pin suspicious artifact coordinate"
-          className="relative w-full max-w-[760px] overflow-hidden rounded-[var(--sd-radius-md)] border border-[var(--sd-border)] bg-[var(--sd-surface-sunk)] p-0 text-left focus-visible:outline-offset-4"
+          className="relative w-full max-w-[760px] overflow-hidden rounded-[24px] border border-[#262A34] bg-[#16181D] p-0 text-left focus-visible:outline-offset-4"
         >
           <img
             src={mediaUrl}
@@ -251,18 +256,18 @@ export function ForensicsRunner({
           {pin ? (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-[var(--sd-radius-xs)] border-2 border-[var(--sd-accent)] bg-[#FF4D001A]"
+              className="pointer-events-none absolute h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-md border-2 border-[#FF5A2C] bg-[#FF5A2C]/15"
               style={{ left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }}
             >
-              <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[var(--sd-accent)]" />
-              <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[var(--sd-accent)]" />
+              <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[#FF5A2C]" />
+              <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[#FF5A2C]" />
             </span>
           ) : null}
         </button>
 
-        <div className="sd-tabular mt-2 flex flex-wrap items-center justify-between gap-3 text-[0.75rem] text-[var(--sd-ink-muted)] w-full max-w-[760px]">
+        <div className="sd-tabular mt-2.5 flex w-full max-w-[760px] flex-wrap items-center justify-between gap-3 text-[0.75rem] text-[#525866]">
           <span className="inline-flex items-center gap-1.5">
-            <Crosshair className="h-3.5 w-3.5 text-[var(--sd-accent-text)]" aria-hidden="true" />
+            <Crosshair className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
             {pin
               ? `Pinned coordinate (${pin.x.toFixed(2)}, ${pin.y.toFixed(2)})`
               : "Optional: tap image to pin an artifact coordinate"}
@@ -273,12 +278,12 @@ export function ForensicsRunner({
         {lastFeedback ? (
           <div
             role="status"
-            className={`mt-3 flex w-full max-w-[760px] items-center gap-2 rounded-[var(--sd-radius-sm)] border px-3 py-2 text-[0.8125rem] ${
+            className={`mt-3 flex w-full max-w-[760px] items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[0.8125rem] font-medium ${
               lastFeedback.correct === true
-                ? "border-[var(--sd-verified)] bg-[#0B2219] text-[var(--sd-verified)]"
+                ? "border-[#A7F3D0] bg-[#EBF9F2] text-[#065F46]"
                 : lastFeedback.correct === false
-                  ? "border-[var(--sd-danger)] bg-[#2A1215] text-[var(--sd-danger)]"
-                  : "border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-ink-muted)]"
+                  ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
+                  : "border-[#E5E2DC] bg-white text-[#525866]"
             }`}
           >
             {lastFeedback.correct === true ? (
@@ -297,10 +302,10 @@ export function ForensicsRunner({
           type="button"
           disabled={disabled || submitting}
           onClick={() => void submitVerdict("real")}
-          className="flex h-14 items-center justify-center gap-2 rounded-[var(--sd-radius-sm)] border border-[var(--sd-verified)] bg-[var(--sd-surface)] text-[0.9375rem] font-bold tracking-[0.02em] text-[var(--sd-verified)] transition-colors duration-[var(--sd-dur-fast)] hover:bg-[var(--sd-verified)] hover:text-[#06130E] disabled:opacity-50"
+          className="flex h-14 items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#059669] bg-[#10B981] text-[0.9375rem] font-bold tracking-[0.02em] text-[#06130E] transition-[transform,background-color,color] duration-150 hover:bg-[#059669] hover:text-white active:translate-y-[1px] active:border-b-[2px] disabled:opacity-50"
         >
           <span>REAL</span>
-          <span className="sd-tabular rounded-[var(--sd-radius-xs)] border border-current px-1.5 py-0.5 text-[0.6875rem]">
+          <span className="sd-tabular rounded-md border border-current px-1.5 py-0.5 text-[0.6875rem]">
             1
           </span>
         </button>
@@ -309,10 +314,10 @@ export function ForensicsRunner({
           type="button"
           disabled={disabled || submitting}
           onClick={() => void submitVerdict("synthetic")}
-          className="flex h-14 items-center justify-center gap-2 rounded-[var(--sd-radius-sm)] bg-[var(--sd-accent)] text-[0.9375rem] font-bold tracking-[0.02em] text-[var(--sd-accent-ink)] transition-colors duration-[var(--sd-dur-fast)] hover:bg-[#E84600] disabled:opacity-50"
+          className="flex h-14 items-center justify-center gap-2 rounded-xl border-b-[3px] border-[#C23B15] bg-[#FF5A2C] text-[0.9375rem] font-bold tracking-[0.02em] text-[#111214] transition-[transform,background-color] duration-150 hover:bg-[#E84D20] active:translate-y-[1px] active:border-b-[2px] disabled:opacity-50"
         >
           <span>SYNTHETIC AI</span>
-          <span className="sd-tabular rounded-[var(--sd-radius-xs)] border border-current px-1.5 py-0.5 text-[0.6875rem]">
+          <span className="sd-tabular rounded-md border border-current px-1.5 py-0.5 text-[0.6875rem]">
             2
           </span>
         </button>

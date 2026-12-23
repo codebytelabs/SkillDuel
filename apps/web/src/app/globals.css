@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SkillDuel Design Tokens - "Swiss Chrono-Lab Telemetry"
+   SkillDuel Design Tokens - "Soft Arcade Studio"
    Synced from docs/tokens.css
    Dual-Surface System:
-     - Daylight Concrete (:root / [data-surface="concrete"]) -> Landing, Receipts, B2B Talent Radar
-     - Anodized Graphite ([data-surface="graphite"])        -> Live 180s Duels, Code/SQL Sandboxes
+     - Daylight Cloud (:root / [data-surface="concrete"]) -> Landing, Receipts, B2B Talent Radar
+     - Dark IDE / Focus ([data-surface="graphite"])       -> Live 180s Duels, Embedded Code/SQL Editors
    Every foreground/background pair verified >= 4.5:1 WCAG AA (normal text).
    ========================================================================== */
 
@@ -13,39 +13,72 @@
 [data-surface="concrete"] {
   color-scheme: light;
 
-  /* Core Surfaces */
-  --sd-bg: #F3F3EF;
+  /* Core Daylight Cloud Surfaces */
+  --sd-bg: #FAF8F5;
   --sd-surface: #FFFFFF;
-  --sd-surface-sunk: #E7E7E1;
-  --sd-border: #D2D2CA;
-  --sd-border-strong: #111214;
+  --sd-surface-sunk: #F2EFE9;
+  --sd-border: #E5E0D6;
+  --sd-border-strong: #1C1917;
 
   /* Typography Ink */
-  --sd-ink: #111214;
-  --sd-ink-muted: #4B4F58;
-  --sd-ink-subtle: #666B75;
+  --sd-ink: #1C1917;
+  --sd-ink-muted: #57534E;
+  --sd-ink-subtle: #78716C;
 
   /* Brand & Semantic Accents */
-  --sd-accent: #FF4D00;
-  --sd-accent-ink: #111214;
-  --sd-accent-text: #CC3D00;
-  --sd-verified: #0B7A55;
-  --sd-champion: #8F6812;
+  --sd-accent: #FF5A2C;
+  --sd-accent-ink: #1C1917;
+  --sd-accent-press: #D94116;
+  --sd-accent-text: #C2410C;
+  --sd-verified: #047857;
+  --sd-champion: #92400E;
   --sd-danger: #C62828;
 
-  /* Typography Families (wired to next/font/google zero-CLS variables) */
-  --sd-font-display: var(--font-bricolage-grotesque), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --sd-font-body: var(--font-ibm-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --sd-font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Juicy Pastel Arena Families */
+  --sd-mint-bg: #EBF9F2;
+  --sd-mint-border: #B5E8CE;
+  --sd-mint-ink: #047857;
+  --sd-mint-cta: #10B981;
+  --sd-mint-cta-press: #059669;
 
-  /* Radii & Spacing Scale (4px base grid) */
-  --sd-radius-xs: 2px;
-  --sd-radius-sm: 4px;
-  --sd-radius-md: 8px;
-  --sd-radius-lg: 12px;
+  --sd-sky-bg: #EEF4FF;
+  --sd-sky-border: #C2D8FF;
+  --sd-sky-ink: #1D4ED8;
+  --sd-sky-cta: #2563EB;
+  --sd-sky-cta-press: #1D4ED8;
+
+  --sd-peach-bg: #FFF1EB;
+  --sd-peach-border: #FFCCB5;
+  --sd-peach-ink: #C2410C;
+
+  --sd-butter-bg: #FEF8E6;
+  --sd-butter-border: #F5D98E;
+  --sd-butter-ink: #92400E;
+
+  --sd-lavender-bg: #F4F0FF;
+  --sd-lavender-border: #D9CEFA;
+  --sd-lavender-ink: #5B21B6;
+
+  /* Traditional Embedded Dark IDE Tokens */
+  --sd-ide-bg: #16181D;
+  --sd-ide-header: #1E2128;
+  --sd-ide-border: #2C303A;
+  --sd-ide-ink: #F3F4F6;
+  --sd-ide-muted: #9CA3AF;
+
+  /* Typography Families (wired to next/font/google variables) */
+  --sd-font-display: var(--font-display), "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-body: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Generous Rounded Radii */
+  --sd-radius-xs: 6px;
+  --sd-radius-sm: 10px;
+  --sd-radius-md: 16px;
+  --sd-radius-lg: 24px;
   --sd-radius-pill: 9999px;
 
-  /* Motion (Exponential ease-out, zero bouncy fluff) */
+  /* Motion (Crisp tactile settle) */
   --sd-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --sd-dur-fast: 120ms;
   --sd-dur-base: 220ms;
@@ -55,25 +88,43 @@
 [data-surface="graphite"] {
   color-scheme: dark;
 
-  /* Core Surfaces */
-  --sd-bg: #111215;
-  --sd-surface: #181A20;
-  --sd-surface-sunk: #0B0C0E;
-  --sd-border: #2A2D36;
-  --sd-border-strong: #F3F3EF;
+  /* Core Dark Arena Surfaces */
+  --sd-bg: #13151A;
+  --sd-surface: #1B1E26;
+  --sd-surface-sunk: #0D0F13;
+  --sd-border: #2C303A;
+  --sd-border-strong: #F3F4F6;
 
   /* Typography Ink */
-  --sd-ink: #F3F3EF;
-  --sd-ink-muted: #A0A5B1;
-  --sd-ink-subtle: #787E8C;
+  --sd-ink: #F3F4F6;
+  --sd-ink-muted: #A1A8B5;
+  --sd-ink-subtle: #7C8494;
 
-  /* Brand & Semantic Accents */
-  --sd-accent: #FF4D00;
-  --sd-accent-ink: #111214;
-  --sd-accent-text: #FF5E1A;
-  --sd-verified: #14C58A;
-  --sd-champion: #E0B145;
-  --sd-danger: #FF5C5C;
+  /* Brand & Bright Juicy Accents on Dark */
+  --sd-accent: #FF6B42;
+  --sd-accent-ink: #13151A;
+  --sd-accent-press: #E04B22;
+  --sd-accent-text: #FF825C;
+  --sd-verified: #34D399;
+  --sd-champion: #FBBF24;
+  --sd-danger: #F87171;
+
+  --sd-mint-ink: #34D399;
+  --sd-mint-cta: #34D399;
+  --sd-mint-cta-press: #10B981;
+  --sd-sky-ink: #60A5FA;
+  --sd-sky-cta: #3B82F6;
+  --sd-sky-cta-press: #2563EB;
+  --sd-peach-ink: #FF825C;
+  --sd-butter-ink: #FBBF24;
+  --sd-lavender-ink: #C4B5FD;
+
+  /* Embedded IDE */
+  --sd-ide-bg: #16181D;
+  --sd-ide-header: #1E2128;
+  --sd-ide-border: #2C303A;
+  --sd-ide-ink: #F3F4F6;
+  --sd-ide-muted: #9CA3AF;
 }
 
 html,

@@ -2,19 +2,77 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Link2 } from "lucide-react";
+import {
+  ArrowRight,
+  Bug,
+  Check,
+  Database,
+  Link2,
+  ScanEye,
+} from "lucide-react";
 import type { ArenaSlug } from "@skillduel/shared/domain";
-import { BragHeroStage } from "./BragHeroStage";
+import { BragHeroStage, type StageMode } from "./BragHeroStage";
 
-const ARENA_OPTIONS: ReadonlyArray<{ slug: ArenaSlug; label: string }> = [
-  { slug: "bug-hunt", label: "Bug Hunt" },
-  { slug: "sql-speedrun", label: "SQL Speedrun" },
-  { slug: "ai-vs-real", label: "AI vs Real" },
+interface ArenaOption {
+  slug: ArenaSlug;
+  label: string;
+  ctaLabel: string;
+  icon: typeof Database;
+  idleClass: string;
+  activeClass: string;
+  iconClass: string;
+}
+
+// Strict order: SQL Speedrun (left) | Bug Hunt (CENTER, default selected) | AI vs Real (right)
+const ARENA_OPTIONS: ReadonlyArray<ArenaOption> = [
+  {
+    slug: "sql-speedrun",
+    label: "SQL Speedrun",
+    ctaLabel: "Play SQL Speedrun",
+    icon: Database,
+    idleClass:
+      "border-[var(--sd-sky-border)] border-b-[3px] bg-[var(--sd-sky-bg)] text-[var(--sd-sky-ink)] hover:border-[#93C5FD]",
+    activeClass:
+      "border-[#1D4ED8] border-b-[3px] bg-[#2563EB] text-white shadow-[0_6px_14px_-8px_rgba(28,25,23,0.35)]",
+    iconClass: "text-[#1D4ED8]",
+  },
+  {
+    slug: "bug-hunt",
+    label: "Bug Hunt",
+    ctaLabel: "Play Bug Hunt Now",
+    icon: Bug,
+    idleClass:
+      "border-[var(--sd-mint-border)] border-b-[3px] bg-[var(--sd-mint-bg)] text-[var(--sd-mint-ink)] hover:border-[#6EE7B7]",
+    activeClass:
+      "border-[#059669] border-b-[3px] bg-[#10B981] text-[#1C1917] shadow-[0_6px_14px_-8px_rgba(28,25,23,0.30)]",
+    iconClass: "text-[#047857]",
+  },
+  {
+    slug: "ai-vs-real",
+    label: "AI vs Real",
+    ctaLabel: "Play AI vs Real",
+    icon: ScanEye,
+    idleClass:
+      "border-[var(--sd-peach-border)] border-b-[3px] bg-[var(--sd-peach-bg)] text-[var(--sd-peach-ink)] hover:border-[#FDBA74]",
+    activeClass:
+      "border-[#D94116] border-b-[3px] bg-[#FF5A2C] text-[#1C1917] shadow-[0_6px_14px_-8px_rgba(28,25,23,0.30)]",
+    iconClass: "text-[#C2410C]",
+  },
 ];
 
 export function LandingHero() {
-  const [selectedArena, setSelectedArena] = useState<ArenaSlug>("sql-speedrun");
+  const [selectedArena, setSelectedArena] = useState<ArenaSlug>("bug-hunt");
+  const [stageMode, setStageMode] = useState<StageMode>("video");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
+
+  const activeOption =
+    ARENA_OPTIONS.find((item) => item.slug === selectedArena) ?? ARENA_OPTIONS[1];
+
+  function handleSelectArena(slug: ArenaSlug) {
+    setSelectedArena(slug);
+    // Immediately flip right-side stage to Interactive Preview so clicks give instant visual feedback.
+    setStageMode("preview");
+  }
 
   async function handleChallengeCopy() {
     const roomToken = Math.random().toString(36).slice(2, 8);
@@ -34,97 +92,85 @@ export function LandingHero() {
 
   return (
     <section
-      data-surface="graphite"
+      data-surface="concrete"
       aria-labelledby="hero-headline"
-      className="relative overflow-hidden bg-[#0D0E12] text-[#F3F3EF]"
+      className="relative overflow-hidden bg-[var(--sd-bg)] text-[var(--sd-ink)]"
     >
-      {/* Subtle 1px chronograph tick-ruler top accent */}
-      <div
-        aria-hidden="true"
-        className="h-2.5 w-full border-b border-white/[0.08]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(to right, rgba(255,255,255,0.22) 0, rgba(255,255,255,0.22) 1px, transparent 1px, transparent 48px), repeating-linear-gradient(to right, rgba(255,255,255,0.09) 0, rgba(255,255,255,0.09) 1px, transparent 1px, transparent 12px)",
-          backgroundSize: "100% 100%, 100% 55%",
-          backgroundPosition: "left top, left top",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
-
-      {/* Warm Signal Orange ambient stadium glow (strictly subtle, zero purple) */}
+      {/* Gentle Soft Arcade pastel radial washes on warm cloud ground (zero purple) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 58% 62% at 72% 48%, rgba(255, 77, 0, 0.10), transparent 72%)",
+            "radial-gradient(ellipse 46% 52% at 18% 22%, rgba(235, 249, 242, 0.9), transparent 72%), radial-gradient(ellipse 44% 50% at 88% 18%, rgba(255, 241, 235, 0.85), transparent 72%), radial-gradient(ellipse 42% 48% at 72% 88%, rgba(238, 244, 255, 0.75), transparent 70%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+      <div className="relative mx-auto max-w-[1280px] px-4 pb-12 pt-8 sm:px-6 md:pb-16 md:pt-12 lg:px-8 lg:pb-20 lg:pt-14">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left 5 Columns: Direct Headline + Machined Hardware Controls */}
+          {/* Left 5 Columns: Friendly Rounded Headline + Tactile Pastel Arena Controls */}
           <div className="lg:col-span-5">
             <h1
               id="hero-headline"
-              className="text-[clamp(2.75rem,5vw,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-[#F3F3EF]"
+              className="text-[clamp(2.65rem,4.9vw,4.1rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[var(--sd-ink)]"
               style={{ fontFamily: "var(--sd-font-display)" }}
             >
               3-Minute Skill Duels.
               <br />
               Earn Your Elo.
             </h1>
-            <div
-              aria-hidden="true"
-              className="mt-4 h-1 w-20 bg-[#FF4D00]"
-            />
 
-            <p className="mt-5 max-w-[42ch] text-[1.0625rem] leading-[1.52] text-[#A0A5B1]">
-              Live 1v1 battles in Bug Hunt, SQL Speedrun, and AI vs Real. Play in under
-              10 seconds with zero signup wall.
+            <p className="mt-4 max-w-[42ch] text-[1.0625rem] leading-[1.58] text-[var(--sd-ink-muted)]">
+              Live 1v1 battles in SQL Speedrun, Bug Hunt, and AI vs Real. Play in
+              under 10 seconds with zero signup wall.
             </p>
 
-            {/* Machined Hardware Key Arena Selector */}
+            {/* Tactile Pastel Arena Selector: SQL Speedrun | Bug Hunt (default) | AI vs Real */}
             <div
               role="radiogroup"
               aria-label="Choose duel arena"
-              className="mt-7 grid w-full max-w-[420px] grid-cols-3 gap-2"
+              className="mt-7 grid w-full max-w-[440px] grid-cols-3 gap-2.5"
             >
               {ARENA_OPTIONS.map((option) => {
                 const isSelected = selectedArena === option.slug;
+                const Icon = option.icon;
                 return (
                   <button
                     key={option.slug}
                     type="button"
                     role="radio"
                     aria-checked={isSelected}
-                    onClick={() => setSelectedArena(option.slug)}
-                    className={`flex h-10 items-center justify-center gap-2 rounded-[8px] border px-2.5 text-[0.8125rem] font-semibold leading-none transition-[background-color,border-color,color,transform] duration-[var(--sd-dur-fast)] active:scale-[0.98] sm:text-[0.84375rem] ${
-                      isSelected
-                        ? "border-white/25 bg-[#1C1F27] text-[#F3F3EF] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
-                        : "border-white/[0.09] bg-[#121419] text-[#A0A5B1] hover:border-white/20 hover:text-[#F3F3EF]"
+                    onClick={() => handleSelectArena(option.slug)}
+                    className={`flex h-14 flex-col items-center justify-center gap-1 rounded-[16px] border px-2 text-center transition-[background-color,border-color,color,transform,box-shadow] duration-[var(--sd-dur-fast)] active:translate-y-[1px] active:border-b-[2px] sm:flex-row sm:gap-1.5 sm:px-3 ${
+                      isSelected ? option.activeClass : option.idleClass
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                        isSelected ? "bg-[#FF4D00]" : "bg-white/20"
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isSelected ? "text-current" : option.iconClass
                       }`}
+                      aria-hidden="true"
                     />
-                    <span className="whitespace-nowrap">{option.label}</span>
+                    <span className="whitespace-nowrap text-[0.75rem] font-extrabold leading-none sm:text-[0.8125rem]">
+                      {option.label}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Primary Button-in-Button CTA + Secondary Challenge Button */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <p className="mt-2.5 text-[0.75rem] font-medium text-[var(--sd-ink-subtle)]">
+              Click any arena above to preview it live on the right.
+            </p>
+
+            {/* Tactile 3D-Lipped Primary CTA + Friend Challenge */}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href={`/arena/${selectedArena}?mode=daily`}
-                className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-[#FF4D00] pl-6 pr-2 text-[0.9375rem] font-bold tracking-[-0.01em] text-[#111214] transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#FF5E1A] active:scale-[0.98]"
+                className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-[var(--sd-accent-press)] border-b-[4px] bg-[var(--sd-accent)] pl-6 pr-3 text-[0.9375rem] font-extrabold tracking-[-0.01em] text-[var(--sd-accent-ink)] transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#FF7047] active:translate-y-[1px] active:border-b-[2px]"
               >
-                <span>Play Today&apos;s Duel</span>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111214]/35 transition-transform duration-[var(--sd-dur-fast)] ease-[var(--sd-ease-out)] group-hover:translate-x-0.5">
+                <span>{activeOption.ctaLabel}</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1C1917]/12 transition-transform duration-[var(--sd-dur-fast)] ease-[var(--sd-ease-out)] group-hover:translate-x-0.5">
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
@@ -132,16 +178,16 @@ export function LandingHero() {
               <button
                 type="button"
                 onClick={handleChallengeCopy}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 text-[0.875rem] font-semibold text-[#F3F3EF] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:border-white/30 hover:bg-white/[0.09] active:scale-[0.98]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--sd-border)] border-b-[4px] bg-[var(--sd-surface)] px-5 text-[0.875rem] font-bold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[var(--sd-surface-sunk)] active:translate-y-[1px] active:border-b-[2px]"
               >
                 {copyState === "copied" ? (
                   <>
-                    <Check className="h-4 w-4 text-[#14C58A]" aria-hidden="true" />
+                    <Check className="h-4 w-4 text-[var(--sd-verified)]" aria-hidden="true" />
                     <span>Invite Link Copied</span>
                   </>
                 ) : (
                   <>
-                    <Link2 className="h-4 w-4 text-[#A0A5B1]" aria-hidden="true" />
+                    <Link2 className="h-4 w-4 text-[var(--sd-ink-muted)]" aria-hidden="true" />
                     <span>
                       {copyState === "error" ? "Copy Unavailable" : "Challenge a Friend"}
                     </span>
@@ -150,19 +196,27 @@ export function LandingHero() {
               </button>
             </div>
 
-            {/* Honest 1-Line Live Spec Strip */}
-            <div className="sd-tabular mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.75rem] leading-[1.5] text-[#A0A5B1]">
-              <span>PGlite WASM &lt;50ms</span>
-              <span aria-hidden="true" className="text-white/20">/</span>
-              <span>8s Verified Ghost</span>
-              <span aria-hidden="true" className="text-white/20">/</span>
-              <span>Ed25519 Signed</span>
+            {/* Honest Rounded Spec Chips */}
+            <div className="sd-tabular mt-5 flex flex-wrap items-center gap-2 text-[0.75rem] font-semibold text-[var(--sd-ink-muted)]">
+              <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1">
+                PGlite WASM &lt;50ms
+              </span>
+              <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1">
+                8s Verified Ghost
+              </span>
+              <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1">
+                Ed25519 Signed
+              </span>
             </div>
           </div>
 
-          {/* Right 7 Columns: Machined Double-Bezel Broadcast Stage */}
+          {/* Right 7 Columns: Soft Rounded Stage (Video + Embedded Dark IDE Preview) */}
           <div className="lg:col-span-7">
-            <BragHeroStage activeArena={selectedArena} />
+            <BragHeroStage
+              activeArena={selectedArena}
+              stageMode={stageMode}
+              onStageModeChange={setStageMode}
+            />
           </div>
         </div>
       </div>

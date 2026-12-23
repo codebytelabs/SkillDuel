@@ -94,6 +94,16 @@ function formatShortSec(ms: number): string {
   return `${mins}:${String(secs).padStart(2, "0")}`;
 }
 
+const ARENA_HEADER_LABELS: Record<string, string> = {
+  "sql-speedrun": "SQL SPEEDRUN",
+  "bug-hunt": "BUG HUNT",
+  "ai-vs-real": "AI VS REAL FORENSICS",
+};
+
+function formatArenaHeader(slug: string, fallbackTitle?: string): string {
+  return ARENA_HEADER_LABELS[slug] ?? (fallbackTitle || slug).toUpperCase();
+}
+
 function shortMonogram(pseudonym: string): string {
   const match = pseudonym.match(/#([A-Za-z0-9]{2,4})/);
   return match ? match[1].toUpperCase() : pseudonym.slice(0, 4).toUpperCase();
@@ -305,6 +315,10 @@ export function RadarClient({
   }, [reel, playheadMs]);
 
   const handleSelectCandidate = (candidate: RadarCandidateRow) => {
+    if (selectedCandidate?.userId !== candidate.userId) {
+      setReel(null);
+      setReelError(null);
+    }
     setSelectedCandidate(candidate);
     setDrawerOpen(true);
   };
@@ -448,20 +462,17 @@ export function RadarClient({
   return (
     <div
       data-surface="concrete"
-      className="min-h-screen"
-      style={{ background: "var(--sd-bg)", color: "var(--sd-ink)" }}
+      className="min-h-screen bg-[#FAF8F5] text-[#1A1D24]"
+      style={{ fontFamily: "var(--sd-font-body)" }}
     >
       {/* Top Header */}
-      <header
-        className="border-b"
-        style={{ borderColor: "var(--sd-border)", background: "var(--sd-surface)" }}
-      >
+      <header className="border-b border-[#E5E2DC] bg-white">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="flex items-center gap-2.5 text-[18px] font-bold tracking-[-0.025em]"
-              style={{ fontFamily: "var(--sd-font-display)", color: "var(--sd-ink)" }}
+              className="flex items-center gap-2.5 text-[18px] font-bold tracking-[-0.025em] text-[#1A1D24]"
+              style={{ fontFamily: "var(--sd-font-display)" }}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -471,31 +482,28 @@ export function RadarClient({
                 height="24"
                 aria-hidden="true"
               >
-                <path d="M32 16H64L55 27H37L27 37V55L16 64V32L32 16Z" fill="#111214" />
-                <path d="M68 84H36L45 73H63L73 63V45L84 36V68L68 84Z" fill="#111214" />
-                <path d="M77 15L85 23L23 85L15 77L77 15Z" fill="#FF4D00" />
+                <path d="M32 16H64L55 27H37L27 37V55L16 64V32L32 16Z" fill="#1A1D24" />
+                <path d="M68 84H36L45 73H63L73 63V45L84 36V68L68 84Z" fill="#1A1D24" />
+                <path d="M77 15L85 23L23 85L15 77L77 15Z" fill="#FF5A2C" />
               </svg>
               <span>SkillDuel</span>
             </Link>
             <nav aria-label="Primary" className="hidden items-center gap-5 text-sm sm:flex">
               <Link
-                href="/arena/sql-speedrun"
-                style={{ color: "var(--sd-ink-muted)" }}
-                className="hover:underline"
+                href="/arena"
+                className="font-medium text-[#525866] hover:text-[#1A1D24]"
               >
-                Arena
+                Arenas
               </Link>
               <Link
                 href="/b2b/radar"
-                className="font-semibold"
-                style={{ color: "var(--sd-ink)" }}
+                className="font-bold text-[#1A1D24]"
               >
                 Talent Radar
               </Link>
               <Link
                 href="/settings"
-                style={{ color: "var(--sd-ink-muted)" }}
-                className="hover:underline"
+                className="font-medium text-[#525866] hover:text-[#1A1D24]"
               >
                 Settings
               </Link>
@@ -504,26 +512,14 @@ export function RadarClient({
 
           <div className="flex items-center gap-3">
             {org ? (
-              <span
-                className="sd-tabular hidden rounded-full px-3 py-1 text-xs font-medium md:inline-flex"
-                style={{
-                  background: "var(--sd-surface-sunk)",
-                  color: "var(--sd-ink)",
-                  border: "1px solid var(--sd-border)",
-                }}
-              >
+              <span className="sd-tabular hidden rounded-full border border-[#DDD6FE] bg-[#F3F0FF] px-3 py-1 text-xs font-semibold text-[#5B21B6] md:inline-flex">
                 {org.name} · {org.introCredits} credits
               </span>
             ) : null}
             <button
               type="button"
               onClick={openLoiModal}
-              className="rounded px-3 py-2 text-xs font-semibold transition-colors sm:text-sm"
-              style={{
-                background: "var(--sd-ink)",
-                color: "var(--sd-bg)",
-                borderRadius: "var(--sd-radius-sm)",
-              }}
+              className="rounded-xl border-b-[2px] border-[#000000] bg-[#1A1D24] px-3.5 py-2 text-xs font-bold text-white transition-[transform,background-color] duration-150 hover:bg-[#2A2E39] active:translate-y-[1px] sm:text-sm"
             >
               $499/mo Starter LOI - $0 charged today
             </button>
@@ -533,62 +529,44 @@ export function RadarClient({
 
       <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6">
         {/* Heading Row */}
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b pb-6 md:flex-row md:items-end" style={{ borderColor: "var(--sd-border)" }}>
+        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E2DC] pb-6 md:flex-row md:items-end">
           <div>
             <h1
-              className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl"
+              className="text-3xl font-extrabold tracking-[-0.03em] text-[#1A1D24] sm:text-4xl"
               style={{ fontFamily: "var(--sd-font-display)", lineHeight: 1.05 }}
             >
               Talent Radar · Opt-In Champions
             </h1>
-            <p className="mt-2 max-w-[68ch] text-sm" style={{ color: "var(--sd-ink-muted)" }}>
+            <p className="mt-2 max-w-[68ch] text-sm text-[#525866]">
               Skip 5,000 AI resumes. Watch 30-second verified Skill Reels from opt-in Champions. Identities remain pseudonymous until a candidate accepts your upfront compensation band.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium"
-              style={{
-                border: "1px solid var(--sd-border)",
-                background: "var(--sd-surface)",
-                color: "var(--sd-verified)",
-              }}
-            >
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-[#EBF9F2] px-3 py-1 font-bold text-[#065F46]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
               Open to Intros Only
             </span>
             <Link
               href="/settings"
-              className="rounded px-3 py-1.5 font-medium"
-              style={{
-                border: "1px solid var(--sd-border)",
-                background: "var(--sd-surface)",
-                color: "var(--sd-ink)",
-              }}
+              className="rounded-xl border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-white px-3 py-1.5 font-semibold text-[#1A1D24] transition-colors hover:bg-[#FAF8F5]"
             >
               {viewer ? `Signed in: ${viewer.handle}` : "Sign In / Switch Account"}
             </Link>
           </div>
         </div>
 
-        {/* URL-Synced Architectural Filter Bar */}
+        {/* URL-Synced Filter Bar */}
         <section
           aria-label="Filter opted-in candidates"
-          className="mb-6 flex flex-wrap items-end gap-3"
+          className="mb-6 flex flex-wrap items-end gap-3 rounded-[20px] border border-[#E5E2DC] bg-white p-4"
         >
-          <label className="flex flex-col gap-1 text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+          <label className="flex flex-col gap-1 text-xs font-semibold text-[#525866]">
             Arena
             <select
               value={arena}
               onChange={(e) => handleFilterChange({ arena: e.target.value })}
-              className="h-9 min-w-[160px] px-2.5 text-sm"
-              style={{
-                background: "var(--sd-surface)",
-                border: "1px solid var(--sd-border)",
-                borderRadius: "var(--sd-radius-sm)",
-                color: "var(--sd-ink)",
-              }}
+              className="h-9 min-w-[160px] rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm font-medium text-[#1A1D24]"
             >
               <option value="">All Arenas</option>
               <option value="sql-speedrun">SQL Speedrun</option>
@@ -597,18 +575,12 @@ export function RadarClient({
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+          <label className="flex flex-col gap-1 text-xs font-semibold text-[#525866]">
             Min Elo
             <select
               value={minElo}
               onChange={(e) => handleFilterChange({ minElo: e.target.value })}
-              className="sd-tabular h-9 min-w-[130px] px-2.5 text-sm"
-              style={{
-                background: "var(--sd-surface)",
-                border: "1px solid var(--sd-border)",
-                borderRadius: "var(--sd-radius-sm)",
-                color: "var(--sd-ink)",
-              }}
+              className="sd-tabular h-9 min-w-[130px] rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm font-medium text-[#1A1D24]"
             >
               <option value="">Any Elo</option>
               <option value="1500">Elo &gt;= 1500</option>
@@ -617,18 +589,12 @@ export function RadarClient({
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+          <label className="flex flex-col gap-1 text-xs font-semibold text-[#525866]">
             Clean Matches
             <select
               value={minClean}
               onChange={(e) => handleFilterChange({ minClean: e.target.value })}
-              className="sd-tabular h-9 min-w-[150px] px-2.5 text-sm"
-              style={{
-                background: "var(--sd-surface)",
-                border: "1px solid var(--sd-border)",
-                borderRadius: "var(--sd-radius-sm)",
-                color: "var(--sd-ink)",
-              }}
+              className="sd-tabular h-9 min-w-[150px] rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm font-medium text-[#1A1D24]"
             >
               <option value="">Any Verified</option>
               <option value="5">Matches &gt;= 5</option>
@@ -637,15 +603,7 @@ export function RadarClient({
             </select>
           </label>
 
-          <label
-            className="flex h-9 cursor-pointer items-center gap-2 px-3 text-xs font-medium"
-            style={{
-              background: "var(--sd-surface)",
-              border: "1px solid var(--sd-border)",
-              borderRadius: "var(--sd-radius-sm)",
-              color: "var(--sd-ink)",
-            }}
-          >
+          <label className="flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-3 text-xs font-semibold text-[#1A1D24]">
             <input
               type="checkbox"
               checked={proctoredOnly}
@@ -658,17 +616,13 @@ export function RadarClient({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="h-9 px-3 text-xs font-medium underline"
-              style={{ color: "var(--sd-ink-muted)" }}
+              className="h-9 rounded-xl px-3 text-xs font-semibold text-[#525866] underline hover:text-[#1A1D24]"
             >
               Reset Filters
             </button>
           ) : null}
 
-          <span
-            className="sd-tabular ml-auto self-center text-xs"
-            style={{ color: "var(--sd-ink-muted)" }}
-          >
+          <span className="sd-tabular ml-auto self-center rounded-full border border-[#E5E2DC] bg-[#FAF8F5] px-3 py-1 text-xs font-medium text-[#525866]">
             {loadingList
               ? "Refreshing..."
               : `${candidates.length} opted-in ${candidates.length === 1 ? "candidate" : "candidates"}`}
@@ -678,48 +632,31 @@ export function RadarClient({
         {listError ? (
           <div
             role="alert"
-            className="mb-6 rounded border px-4 py-3 text-sm"
-            style={{
-              borderColor: "var(--sd-danger)",
-              background: "var(--sd-surface)",
-              color: "var(--sd-danger)",
-            }}
+            className="mb-6 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#B91C1C]"
           >
             {listError}
           </div>
         ) : null}
 
-        {/* Split Workbench: Architectural Data Table + Right 390px Inspection Drawer */}
+        {/* Split Workbench: Rounded Data Table + Right 390px Inspection Drawer */}
         <div
           className={`grid grid-cols-1 items-start gap-5 ${
             drawerOpen && selectedCandidate ? "xl:grid-cols-[minmax(0,1fr)_390px]" : ""
           }`}
         >
-          <div
-            className="min-w-0 overflow-x-auto"
-            style={{
-              background: "var(--sd-surface)",
-              border: "1px solid var(--sd-border)",
-              borderRadius: "var(--sd-radius-md)",
-            }}
-          >
+          <div className="min-w-0 overflow-x-auto rounded-[20px] border border-[#E5E2DC] bg-white">
             {candidates.length === 0 ? (
               <div className="px-6 py-16 text-center">
-                <p className="text-base font-semibold" style={{ color: "var(--sd-ink)" }}>
+                <p className="text-base font-bold text-[#1A1D24]">
                   No opted-in candidates match the active filters.
                 </p>
-                <p className="mt-1 text-sm" style={{ color: "var(--sd-ink-muted)" }}>
+                <p className="mt-1 text-sm text-[#525866]">
                   Candidates with open_to_intros disabled never appear on Talent Radar.
                 </p>
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-4 px-4 py-2 text-sm font-semibold"
-                  style={{
-                    background: "var(--sd-accent)",
-                    color: "var(--sd-accent-ink)",
-                    borderRadius: "var(--sd-radius-sm)",
-                  }}
+                  className="mt-4 rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] px-4 py-2 text-sm font-bold text-[#111214]"
                 >
                   Clear Active Filters
                 </button>
@@ -727,14 +664,7 @@ export function RadarClient({
             ) : (
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr
-                    className="border-b text-xs font-semibold"
-                    style={{
-                      borderColor: "var(--sd-border)",
-                      color: "var(--sd-ink-muted)",
-                      background: "var(--sd-surface-sunk)",
-                    }}
-                  >
+                  <tr className="border-b border-[#E5E2DC] bg-[#FAF8F5] text-xs font-bold text-[#525866]">
                     <th scope="col" className="px-3 py-3">Candidate</th>
                     <th scope="col" className="px-3 py-3">Arena</th>
                     <th scope="col" className="px-3 py-3">Elo Rating</th>
@@ -750,24 +680,18 @@ export function RadarClient({
                     return (
                       <tr
                         key={candidate.userId}
-                        className="border-b transition-colors last:border-b-0"
+                        className="border-b border-[#ECE9E2] transition-colors last:border-b-0"
                         style={{
-                          borderColor: "var(--sd-border)",
                           borderLeft: isSelected
-                            ? "3px solid var(--sd-accent)"
+                            ? "3px solid #FF5A2C"
                             : "3px solid transparent",
-                          background: isSelected ? "var(--sd-bg)" : "var(--sd-surface)",
+                          background: isSelected ? "#FFF8F5" : "#FFFFFF",
                         }}
                       >
                         <td className="px-3 py-3.5">
                           <div className="flex items-center gap-2.5">
                             <span
-                              className="sd-tabular inline-flex h-9 w-9 shrink-0 items-center justify-center rounded text-xs font-bold"
-                              style={{
-                                border: "1px solid var(--sd-border)",
-                                background: "var(--sd-surface-sunk)",
-                                color: "var(--sd-ink)",
-                              }}
+                              className="sd-tabular inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DDD6FE] bg-[#F3F0FF] text-xs font-bold text-[#5B21B6]"
                               aria-hidden="true"
                             >
                               {shortMonogram(candidate.pseudonym)}
@@ -777,90 +701,59 @@ export function RadarClient({
                                 <button
                                   type="button"
                                   onClick={() => handleSelectCandidate(candidate)}
-                                  className="text-left text-sm font-semibold hover:underline"
-                                  style={{ color: "var(--sd-ink)" }}
+                                  className="text-left text-sm font-bold text-[#1A1D24] hover:underline"
                                 >
                                   {candidate.pseudonym}
                                 </button>
                                 {candidate.proctoredVerified ? (
-                                  <span
-                                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
-                                    style={{
-                                      color: "var(--sd-verified)",
-                                      border: "1px solid var(--sd-verified)",
-                                    }}
-                                  >
-                                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                                  <span className="inline-flex items-center gap-1 rounded-full border border-[#A7F3D0] bg-[#EBF9F2] px-2 py-0.5 text-[11px] font-bold text-[#065F46]">
+                                    <CheckCircle2 className="h-3 w-3 text-[#059669]" aria-hidden="true" />
                                     Proctored Verified
                                   </span>
                                 ) : null}
                               </div>
                               <p
-                                className={`mt-0.5 truncate text-xs ${drawerOpen ? "max-w-[175px]" : "max-w-[280px]"}`}
-                                style={{ color: "var(--sd-ink-muted)" }}
+                                className={`mt-0.5 truncate text-xs text-[#525866] ${drawerOpen ? "max-w-[170px]" : "max-w-[280px]"}`}
                               >
                                 {candidate.preferredRoles}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className="px-3 py-3.5 text-sm" style={{ color: "var(--sd-ink)" }}>
-                          <div className="font-medium leading-tight">{candidate.arenaTitle}</div>
-                          <div
-                            className="sd-tabular mt-0.5 text-[11px]"
-                            style={{ color: "var(--sd-ink-muted)" }}
-                          >
+                        <td className="px-3 py-3.5 text-sm text-[#1A1D24]">
+                          <div className="font-semibold leading-tight">{candidate.arenaTitle}</div>
+                          <div className="sd-tabular mt-0.5 text-[11px] text-[#525866]">
                             {candidate.arenaSlug}
                           </div>
                         </td>
                         <td className="px-3 py-3.5">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className="sd-tabular rounded px-2 py-0.5 text-sm font-bold"
-                              style={{
-                                background: "var(--sd-surface-sunk)",
-                                color: "var(--sd-ink)",
-                                border: "1px solid var(--sd-border)",
-                              }}
-                            >
+                            <span className="sd-tabular rounded-lg border border-[#E5E2DC] bg-[#FAF8F5] px-2 py-0.5 text-sm font-bold text-[#1A1D24]">
                               {candidate.displayElo}
                             </span>
                             <span
-                              className="text-xs font-medium"
-                              style={{
-                                color:
-                                  candidate.division === "Master" ||
-                                  candidate.division === "Champion"
-                                    ? "var(--sd-champion)"
-                                    : "var(--sd-ink-muted)",
-                              }}
+                              className={`text-xs font-semibold ${
+                                candidate.division === "Master" ||
+                                candidate.division === "Champion"
+                                  ? "text-[#8F6812]"
+                                  : "text-[#525866]"
+                              }`}
                             >
                               {candidate.division}
                             </span>
                           </div>
                         </td>
-                        <td
-                          className="sd-tabular px-3 py-3.5 text-sm font-medium"
-                          style={{ color: "var(--sd-ink)" }}
-                        >
+                        <td className="sd-tabular px-3 py-3.5 text-sm font-semibold text-[#1A1D24]">
                           {candidate.verifiedMatches}
                         </td>
-                        <td
-                          className="sd-tabular px-3 py-3.5 text-xs font-medium whitespace-nowrap"
-                          style={{ color: "var(--sd-ink-muted)" }}
-                        >
+                        <td className="sd-tabular whitespace-nowrap px-3 py-3.5 text-xs font-semibold text-[#525866]">
                           {candidate.minCompBand}
                         </td>
                         <td className="px-3 py-3.5 text-right">
                           <button
                             type="button"
                             onClick={() => handleSelectCandidate(candidate)}
-                            className="inline-flex items-center justify-center whitespace-nowrap px-2.5 py-2 text-xs font-semibold"
-                            style={{
-                              background: "var(--sd-accent)",
-                              color: "var(--sd-accent-ink)",
-                              borderRadius: "var(--sd-radius-sm)",
-                            }}
+                            className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] px-2.5 py-2 text-xs font-bold text-[#111214] transition-[transform,background-color] duration-150 hover:bg-[#E84D20] active:translate-y-[1px]"
                           >
                             {drawerOpen ? "Scout Intro" : "Request Scout Intro"}
                           </button>
@@ -877,44 +770,24 @@ export function RadarClient({
           {drawerOpen && selectedCandidate ? (
             <aside
               aria-label={`Skill Reel and Scout Intro for ${selectedCandidate.pseudonym}`}
-              className="w-full shrink-0"
-              style={{
-                background: "var(--sd-surface)",
-                border: "1px solid var(--sd-border)",
-                borderRadius: "var(--sd-radius-md)",
-              }}
+              className="w-full shrink-0 rounded-[20px] border border-[#E5E2DC] bg-white"
             >
-              <div
-                className="flex items-start justify-between gap-3 border-b px-5 py-4"
-                style={{ borderColor: "var(--sd-border)" }}
-              >
+              <div className="flex items-start justify-between gap-3 border-b border-[#ECE9E2] px-5 py-4">
                 <div>
                   <h2
-                    className="text-lg font-bold tracking-[-0.02em]"
+                    className="text-lg font-extrabold tracking-[-0.02em] text-[#1A1D24]"
                     style={{ fontFamily: "var(--sd-font-display)" }}
                   >
                     Skill Reel · {shortMonogram(selectedCandidate.pseudonym)}
                   </h2>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2">
                     {reel?.receipt.verified ? (
-                      <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                        style={{
-                          color: "var(--sd-verified)",
-                          border: "1px solid var(--sd-verified)",
-                        }}
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#A7F3D0] bg-[#EBF9F2] px-2.5 py-0.5 text-xs font-bold text-[#065F46]">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
                         Receipt Verified · {reel.receipt.signatureAlg}
                       </span>
                     ) : (
-                      <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
-                        style={{
-                          color: "var(--sd-ink-muted)",
-                          border: "1px solid var(--sd-border)",
-                        }}
-                      >
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E2DC] bg-[#FAF8F5] px-2.5 py-0.5 text-xs font-semibold text-[#525866]">
                         {reel ? "Seed Ghost Run (Unsigned)" : "Loading status..."}
                       </span>
                     )}
@@ -924,73 +797,61 @@ export function RadarClient({
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close inspection drawer"
-                  className="rounded p-1.5"
-                  style={{ color: "var(--sd-ink-muted)" }}
+                  className="rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-1.5 text-[#525866] hover:text-[#1A1D24]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
-              {/* 30-second Accelerated Skill Reel Player */}
-              <div className="border-b px-5 py-4" style={{ borderColor: "var(--sd-border)" }}>
+              {/* 30-second Accelerated Skill Reel Player (embedded dark #16181D theater) */}
+              <div className="border-b border-[#ECE9E2] px-5 py-4">
                 {reelLoading ? (
-                  <div
-                    className="flex h-44 items-center justify-center rounded text-xs"
-                    style={{
-                      background: "var(--sd-surface-sunk)",
-                      color: "var(--sd-ink-muted)",
-                    }}
-                  >
+                  <div className="flex h-44 items-center justify-center rounded-xl bg-[#FAF8F5] text-xs font-medium text-[#525866]">
                     Loading replay from local archive...
                   </div>
                 ) : reelError ? (
-                  <div
-                    className="rounded border px-3 py-4 text-xs"
-                    style={{
-                      borderColor: "var(--sd-danger)",
-                      color: "var(--sd-danger)",
-                    }}
-                  >
+                  <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3 py-4 text-xs font-medium text-[#B91C1C]">
                     {reelError}
                   </div>
                 ) : reel ? (
                   <>
-                    <div
-                      data-surface="graphite"
-                      className="rounded p-4"
-                      style={{
-                        background: "var(--sd-bg)",
-                        color: "var(--sd-ink)",
-                        borderRadius: "var(--sd-radius-sm)",
-                      }}
-                    >
-                      <div className="flex items-center justify-between text-[11px]" style={{ color: "var(--sd-ink-muted)" }}>
+                    <div className="rounded-xl border border-[#262A34] bg-[#16181D] p-4 text-[#F3F4F6]">
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#A0A6B2]">
                         <span className="sd-tabular font-semibold">
-                          {reel.arenaTitle.toUpperCase()} · {reel.elo ?? selectedCandidate.displayElo} ELO
+                          {formatArenaHeader(
+                            reel?.arenaSlug ?? selectedCandidate.arenaSlug,
+                            reel?.arenaTitle ?? selectedCandidate.arenaTitle
+                          )}{" "}
+                          · {reel.elo ?? selectedCandidate.displayElo} ELO
                         </span>
-                        <span className="sd-tabular" style={{ color: "var(--sd-verified)" }}>
+                        <span className="sd-tabular shrink-0 font-semibold text-[#34D399]">
                           INTEGRITY {reel.integrityScore.toFixed(2)}
                         </span>
                       </div>
 
-                      <div className="mt-4">
-                        <div className="sd-tabular text-xs" style={{ color: "var(--sd-ink-muted)" }}>
+                      {reel.arenaSlug && reel.arenaSlug !== selectedCandidate.arenaSlug ? (
+                        <p className="mt-1.5 text-[11px] text-[#A0A6B2]">
+                          Archived reel: {reel.arenaTitle}
+                        </p>
+                      ) : null}
+
+                      <div className="mt-3.5">
+                        <div className="sd-tabular text-xs text-[#A0A6B2]">
                           {reel.reel.format === "rrweb"
                             ? `rrweb DOM Telemetry (${reel.reel.rawEventCount} events)`
                             : "Verified Ghost Split Timeline"}
                         </div>
-                        <p className="mt-1 text-sm font-semibold" style={{ color: "var(--sd-ink)" }}>
+                        <p className="mt-1 text-sm font-semibold text-[#F3F4F6]">
                           {activeEvent ? activeEvent.label : "Ready to play"}
                         </p>
                       </div>
 
                       {/* Stage progress bar */}
-                      <div className="mt-4 h-2 w-full overflow-hidden rounded-full" style={{ background: "var(--sd-surface)" }}>
+                      <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#262A34]">
                         <div
-                          className="h-full w-full origin-left transition-transform duration-100 ease-linear"
+                          className="h-full w-full origin-left rounded-full bg-[#10B981] transition-transform duration-100 ease-linear"
                           style={{
                             transform: `scaleX(${Math.min(1, playheadMs / reel.targetDurationMs)})`,
-                            background: "var(--sd-verified)",
                           }}
                         />
                       </div>
@@ -1001,11 +862,7 @@ export function RadarClient({
                           {reel.stageSplitsMs.map((splitMs, idx) => (
                             <span
                               key={idx}
-                              className="sd-tabular rounded px-2 py-0.5 text-[11px]"
-                              style={{
-                                background: "var(--sd-surface)",
-                                color: "var(--sd-ink-muted)",
-                              }}
+                              className="sd-tabular rounded-lg border border-[#2C313E] bg-[#1C1F26] px-2 py-0.5 text-[11px] text-[#D1D5DB]"
                             >
                               S{idx + 1} {formatShortSec(splitMs)}
                             </span>
@@ -1023,11 +880,7 @@ export function RadarClient({
                           setIsPlaying((p) => !p);
                         }}
                         aria-label={isPlaying ? "Pause Skill Reel" : "Play Skill Reel"}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded"
-                        style={{
-                          background: "var(--sd-ink)",
-                          color: "var(--sd-bg)",
-                        }}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-b-[2px] border-[#000000] bg-[#1A1D24] text-white"
                       >
                         {isPlaying ? (
                           <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1051,12 +904,9 @@ export function RadarClient({
                             setIsPlaying(false);
                             setPlayheadMs(Number(e.target.value));
                           }}
-                          className="w-full accent-[#FF4D00]"
+                          className="w-full accent-[#FF5A2C]"
                         />
-                        <div
-                          className="sd-tabular flex justify-between text-[11px]"
-                          style={{ color: "var(--sd-ink-muted)" }}
-                        >
+                        <div className="sd-tabular flex justify-between text-[11px] text-[#525866]">
                           <span>{formatClock(playheadMs)}</span>
                           <span>{reel.reel.speedMultiplier}x speed</span>
                           <span>00:30.0</span>
@@ -1069,8 +919,7 @@ export function RadarClient({
                       <button
                         type="button"
                         onClick={() => setReceiptOpen((open) => !open)}
-                        className="inline-flex items-center gap-1 text-xs font-medium"
-                        style={{ color: "var(--sd-ink-muted)" }}
+                        className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-xs font-semibold text-[#525866] hover:bg-[#FAF8F5] hover:text-[#1A1D24]"
                       >
                         {receiptOpen ? (
                           <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1080,21 +929,14 @@ export function RadarClient({
                         Inspect Match Proof Receipt
                       </button>
                       {receiptOpen ? (
-                        <pre
-                          className="sd-tabular mt-2 max-h-40 overflow-auto rounded p-2.5 text-[11px]"
-                          style={{
-                            background: "var(--sd-surface-sunk)",
-                            color: "var(--sd-ink)",
-                            border: "1px solid var(--sd-border)",
-                          }}
-                        >
+                        <pre className="sd-tabular mt-2 max-h-40 overflow-auto rounded-xl border border-[#262A34] bg-[#16181D] p-3 text-[11px] text-[#E5E7EB]">
                           {JSON.stringify(reel.receipt, null, 2)}
                         </pre>
                       ) : null}
                     </div>
                   </>
                 ) : (
-                  <p className="text-xs" style={{ color: "var(--sd-ink-muted)" }}>
+                  <p className="text-xs text-[#525866]">
                     No archived Skill Reel available for this candidate yet.
                   </p>
                 )}
@@ -1102,43 +944,27 @@ export function RadarClient({
 
               {/* Upfront Comp Band Scout Intro Composer */}
               <div className="px-5 py-4">
-                <div
-                  className="mb-3 rounded px-3 py-2 text-xs"
-                  style={{
-                    background: "var(--sd-surface-sunk)",
-                    color: "var(--sd-ink)",
-                  }}
-                >
-                  <span className="font-semibold">Upfront minimum comp band:</span>{" "}
-                  <span className="sd-tabular">{selectedCandidate.minCompBand}</span>
+                <div className="mb-3 rounded-xl border border-[#FED7AA] bg-[#FFF1EB] px-3 py-2 text-xs text-[#9A3412]">
+                  <span className="font-bold">Upfront minimum comp band:</span>{" "}
+                  <span className="sd-tabular font-semibold">{selectedCandidate.minCompBand}</span>
                 </div>
 
                 {!org ? (
-                  <div className="space-y-2.5 text-xs" style={{ color: "var(--sd-ink-muted)" }}>
+                  <div className="space-y-2.5 text-xs text-[#525866]">
                     <p>Sign in with a verified B2B Scout org account to send a double-opt-in Scout Intro.</p>
                     <div className="flex flex-wrap gap-2">
                       {isLocalDev ? (
                         <button
                           type="button"
                           onClick={handleDemoRecruiterSignIn}
-                          className="px-3 py-2 text-xs font-semibold"
-                          style={{
-                            background: "var(--sd-accent)",
-                            color: "var(--sd-accent-ink)",
-                            borderRadius: "var(--sd-radius-sm)",
-                          }}
+                          className="rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] px-3 py-2 text-xs font-bold text-[#111214]"
                         >
                           Quick Sign In: Acme Recruiter (Local Dev)
                         </button>
                       ) : null}
                       <Link
                         href="/settings"
-                        className="inline-flex items-center px-3 py-2 text-xs font-medium"
-                        style={{
-                          border: "1px solid var(--sd-border)",
-                          color: "var(--sd-ink)",
-                          borderRadius: "var(--sd-radius-sm)",
-                        }}
+                        className="inline-flex items-center rounded-xl border border-[#DDD8CF] border-b-[2px] border-b-[#CFC9BE] bg-white px-3 py-2 text-xs font-semibold text-[#1A1D24]"
                       >
                         Go to Settings
                       </Link>
@@ -1147,93 +973,67 @@ export function RadarClient({
                 ) : (
                   <form onSubmit={handleSendIntro} className="space-y-3">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold" style={{ color: "var(--sd-ink)" }}>
+                      <span className="font-bold text-[#1A1D24]">
                         Scout Intro Composer
                       </span>
-                      <span className="sd-tabular" style={{ color: "var(--sd-ink-muted)" }}>
+                      <span className="sd-tabular font-medium text-[#525866]">
                         {org.introCredits} credits left
                       </span>
                     </div>
 
-                    <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                    <label className="block text-xs font-semibold text-[#525866]">
                       Role Title
                       <input
                         type="text"
                         required
                         value={roleTitle}
                         onChange={(e) => setRoleTitle(e.target.value)}
-                        className="mt-1 h-9 w-full px-2.5 text-sm"
-                        style={{
-                          background: "var(--sd-bg)",
-                          border: "1px solid var(--sd-border)",
-                          borderRadius: "var(--sd-radius-sm)",
-                          color: "var(--sd-ink)",
-                        }}
+                        className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm font-medium text-[#1A1D24]"
                       />
                     </label>
 
                     <div className="grid grid-cols-2 gap-2">
-                      <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                      <label className="block text-xs font-semibold text-[#525866]">
                         Comp Band
                         <input
                           type="text"
                           required
                           value={compBand}
                           onChange={(e) => setCompBand(e.target.value)}
-                          className="sd-tabular mt-1 h-9 w-full px-2.5 text-sm"
-                          style={{
-                            background: "var(--sd-bg)",
-                            border: "1px solid var(--sd-border)",
-                            borderRadius: "var(--sd-radius-sm)",
-                            color: "var(--sd-ink)",
-                          }}
+                          className="sd-tabular mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm font-medium text-[#1A1D24]"
                         />
                       </label>
-                      <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                      <label className="block text-xs font-semibold text-[#525866]">
                         Location
                         <input
                           type="text"
                           required
                           value={location}
                           onChange={(e) => setLocation(e.target.value)}
-                          className="mt-1 h-9 w-full px-2.5 text-sm"
-                          style={{
-                            background: "var(--sd-bg)",
-                            border: "1px solid var(--sd-border)",
-                            borderRadius: "var(--sd-radius-sm)",
-                            color: "var(--sd-ink)",
-                          }}
+                          className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm font-medium text-[#1A1D24]"
                         />
                       </label>
                     </div>
 
-                    <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+                    <label className="block text-xs font-semibold text-[#525866]">
                       Message
                       <textarea
                         rows={3}
                         required
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        className="mt-1 w-full p-2.5 text-sm"
-                        style={{
-                          background: "var(--sd-bg)",
-                          border: "1px solid var(--sd-border)",
-                          borderRadius: "var(--sd-radius-sm)",
-                          color: "var(--sd-ink)",
-                        }}
+                        className="mt-1 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] p-2.5 text-sm text-[#1A1D24]"
                       />
                     </label>
 
                     {introFeedback ? (
                       <p
                         role={introFeedback.kind === "error" ? "alert" : "status"}
-                        className="text-xs font-medium"
-                        style={{
-                          color:
-                            introFeedback.kind === "error"
-                              ? "var(--sd-danger)"
-                              : "var(--sd-verified)",
-                        }}
+                        className={`text-xs font-semibold ${
+                          introFeedback.kind === "error"
+                            ? "text-[#B91C1C]"
+                            : "text-[#065F46]"
+                        }`}
                       >
                         {introFeedback.text}
                       </p>
@@ -1242,12 +1042,7 @@ export function RadarClient({
                     <button
                       type="submit"
                       disabled={introSubmitting || org.introCredits <= 0}
-                      className="h-10 w-full text-sm font-semibold disabled:opacity-50"
-                      style={{
-                        background: "var(--sd-accent)",
-                        color: "var(--sd-accent-ink)",
-                        borderRadius: "var(--sd-radius-sm)",
-                      }}
+                      className="h-10 w-full rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] text-sm font-bold text-[#111214] transition-[transform,background-color] duration-150 hover:bg-[#E84D20] active:translate-y-[1px] disabled:opacity-50"
                     >
                       {introSubmitting ? "Dispatching..." : "Send Double-Opt-In Scout Intro"}
                     </button>
@@ -1263,23 +1058,18 @@ export function RadarClient({
       <dialog
         ref={loiDialogRef}
         aria-labelledby="loi-dialog-title"
-        className="m-auto w-full max-w-md rounded-lg p-0 backdrop:bg-black/40"
-        style={{
-          background: "var(--sd-surface)",
-          color: "var(--sd-ink)",
-          border: "1px solid var(--sd-border)",
-        }}
+        className="m-auto w-full max-w-md rounded-[20px] border border-[#E5E2DC] bg-white p-0 text-[#1A1D24] backdrop:bg-[#1A1D24]/50"
       >
-        <div className="flex items-start justify-between border-b px-5 py-4" style={{ borderColor: "var(--sd-border)" }}>
+        <div className="flex items-start justify-between border-b border-[#ECE9E2] px-5 py-4">
           <div>
             <h2
               id="loi-dialog-title"
-              className="text-lg font-bold tracking-[-0.02em]"
+              className="text-lg font-extrabold tracking-[-0.02em]"
               style={{ fontFamily: "var(--sd-font-display)" }}
             >
               Reserve B2B Scout Plan ($0 today)
             </h2>
-            <p className="mt-1 text-xs" style={{ color: "var(--sd-ink-muted)" }}>
+            <p className="mt-1 text-xs text-[#525866]">
               Local SetupIntent mock only. No card is charged today pending Delaware C-Corp and EP clearance.
             </p>
           </div>
@@ -1287,8 +1077,7 @@ export function RadarClient({
             type="button"
             aria-label="Close LOI dialog"
             onClick={() => loiDialogRef.current?.close()}
-            className="rounded p-1"
-            style={{ color: "var(--sd-ink-muted)" }}
+            className="rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-1 text-[#525866] hover:text-[#1A1D24]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -1297,31 +1086,20 @@ export function RadarClient({
         <div className="px-5 py-4">
           {loiResult ? (
             <div className="space-y-3 text-sm">
-              <p className="font-semibold" style={{ color: "var(--sd-verified)" }}>
+              <p className="font-bold text-[#065F46]">
                 LOI recorded. $0.00 charged today.
               </p>
-              <p className="text-xs" style={{ color: "var(--sd-ink-muted)" }}>
+              <p className="text-xs text-[#525866]">
                 {loiResult.disclosure}
               </p>
-              <div
-                className="sd-tabular rounded p-3 text-xs"
-                style={{
-                  background: "var(--sd-surface-sunk)",
-                  border: "1px solid var(--sd-border)",
-                }}
-              >
+              <div className="sd-tabular rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-3 text-xs">
                 <div>SetupIntent: {loiResult.setupIntentId}</div>
                 <div className="mt-1">Audit path: {loiResult.storagePath}</div>
               </div>
               <button
                 type="button"
                 onClick={() => loiDialogRef.current?.close()}
-                className="h-9 w-full text-sm font-semibold"
-                style={{
-                  background: "var(--sd-ink)",
-                  color: "var(--sd-bg)",
-                  borderRadius: "var(--sd-radius-sm)",
-                }}
+                className="h-9 w-full rounded-xl border-b-[2px] border-[#000000] bg-[#1A1D24] text-sm font-bold text-white"
               >
                 Done
               </button>
@@ -1332,15 +1110,11 @@ export function RadarClient({
                 <button
                   type="button"
                   onClick={() => setLoiPlanTier("b2b_starter")}
-                  className="rounded px-3 py-2 text-left text-xs font-semibold"
-                  style={{
-                    border:
-                      loiPlanTier === "b2b_starter"
-                        ? "2px solid var(--sd-accent-text)"
-                        : "1px solid var(--sd-border)",
-                    background: "var(--sd-bg)",
-                    color: "var(--sd-ink)",
-                  }}
+                  className={`rounded-xl px-3 py-2.5 text-left text-xs font-bold ${
+                    loiPlanTier === "b2b_starter"
+                      ? "border-2 border-[#FF5A2C] bg-[#FFF1EB] text-[#9A3412]"
+                      : "border border-[#DDD8CF] bg-[#FAF8F5] text-[#1A1D24]"
+                  }`}
                 >
                   <div>Starter LOI</div>
                   <div className="sd-tabular mt-0.5 text-sm">$499/mo</div>
@@ -1348,74 +1122,52 @@ export function RadarClient({
                 <button
                   type="button"
                   onClick={() => setLoiPlanTier("b2b_growth")}
-                  className="rounded px-3 py-2 text-left text-xs font-semibold"
-                  style={{
-                    border:
-                      loiPlanTier === "b2b_growth"
-                        ? "2px solid var(--sd-accent-text)"
-                        : "1px solid var(--sd-border)",
-                    background: "var(--sd-bg)",
-                    color: "var(--sd-ink)",
-                  }}
+                  className={`rounded-xl px-3 py-2.5 text-left text-xs font-bold ${
+                    loiPlanTier === "b2b_growth"
+                      ? "border-2 border-[#FF5A2C] bg-[#FFF1EB] text-[#9A3412]"
+                      : "border border-[#DDD8CF] bg-[#FAF8F5] text-[#1A1D24]"
+                  }`}
                 >
                   <div>Growth LOI</div>
                   <div className="sd-tabular mt-0.5 text-sm">$1,299/mo</div>
                 </button>
               </div>
 
-              <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+              <label className="block text-xs font-semibold text-[#525866]">
                 Company Name
                 <input
                   type="text"
                   required
                   value={loiCompany}
                   onChange={(e) => setLoiCompany(e.target.value)}
-                  className="mt-1 h-9 w-full px-2.5 text-sm"
-                  style={{
-                    background: "var(--sd-bg)",
-                    border: "1px solid var(--sd-border)",
-                    borderRadius: "var(--sd-radius-sm)",
-                    color: "var(--sd-ink)",
-                  }}
+                  className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm text-[#1A1D24]"
                 />
               </label>
 
-              <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+              <label className="block text-xs font-semibold text-[#525866]">
                 Work Email
                 <input
                   type="email"
                   required
                   value={loiEmail}
                   onChange={(e) => setLoiEmail(e.target.value)}
-                  className="mt-1 h-9 w-full px-2.5 text-sm"
-                  style={{
-                    background: "var(--sd-bg)",
-                    border: "1px solid var(--sd-border)",
-                    borderRadius: "var(--sd-radius-sm)",
-                    color: "var(--sd-ink)",
-                  }}
+                  className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm text-[#1A1D24]"
                 />
               </label>
 
-              <label className="block text-xs font-medium" style={{ color: "var(--sd-ink-muted)" }}>
+              <label className="block text-xs font-semibold text-[#525866]">
                 Target Roles
                 <input
                   type="text"
                   required
                   value={loiRoles}
                   onChange={(e) => setLoiRoles(e.target.value)}
-                  className="mt-1 h-9 w-full px-2.5 text-sm"
-                  style={{
-                    background: "var(--sd-bg)",
-                    border: "1px solid var(--sd-border)",
-                    borderRadius: "var(--sd-radius-sm)",
-                    color: "var(--sd-ink)",
-                  }}
+                  className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm text-[#1A1D24]"
                 />
               </label>
 
               {loiError ? (
-                <p role="alert" className="text-xs font-medium" style={{ color: "var(--sd-danger)" }}>
+                <p role="alert" className="text-xs font-semibold text-[#B91C1C]">
                   {loiError}
                 </p>
               ) : null}
@@ -1423,12 +1175,7 @@ export function RadarClient({
               <button
                 type="submit"
                 disabled={loiSubmitting}
-                className="h-10 w-full text-sm font-semibold disabled:opacity-50"
-                style={{
-                  background: "var(--sd-accent)",
-                  color: "var(--sd-accent-ink)",
-                  borderRadius: "var(--sd-radius-sm)",
-                }}
+                className="h-10 w-full rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] text-sm font-bold text-[#111214] disabled:opacity-50"
               >
                 {loiSubmitting ? "Recording LOI..." : "Record $0.00 LOI Intent"}
               </button>

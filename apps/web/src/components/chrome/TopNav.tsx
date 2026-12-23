@@ -37,24 +37,32 @@ export function TopNav({ variant = "light" }: TopNavProps) {
       data-surface={isDark ? "graphite" : "concrete"}
       className={
         isDark
-          ? "sticky top-0 z-40 border-b border-white/[0.08] bg-[#0D0E12]/90 backdrop-blur-md"
-          : "sticky top-0 z-40 border-b border-[var(--sd-border)] bg-[var(--sd-bg)]"
+          ? "sticky top-0 z-40 border-b border-[var(--sd-border)] bg-[#13151A]/95 backdrop-blur-md"
+          : "sticky top-0 z-40 border-b border-[var(--sd-border)] bg-[var(--sd-bg)]/95 backdrop-blur-md"
       }
     >
-      <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="inline-flex shrink-0 items-center gap-2.5 text-[var(--sd-ink)] no-underline"
         >
-          <img
-            src={isDark ? "/brand/logo-mark-dark.svg" : "/brand/logo-mark.svg"}
-            alt=""
-            width={24}
-            height={24}
-            className="h-6 w-6 shrink-0"
-          />
           <span
-            className="text-[1.125rem] font-bold leading-none tracking-[-0.025em]"
+            className={
+              isDark
+                ? "inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[var(--sd-border)] bg-[var(--sd-surface)]"
+                : "inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[var(--sd-border)] bg-[var(--sd-surface)] shadow-[0_2px_0_0_var(--sd-border)]"
+            }
+          >
+            <img
+              src={isDark ? "/brand/logo-mark-dark.svg" : "/brand/logo-mark.svg"}
+              alt=""
+              width={20}
+              height={20}
+              className="h-5 w-5 shrink-0"
+            />
+          </span>
+          <span
+            className="text-[1.2rem] font-extrabold leading-none tracking-[-0.025em]"
             style={{ fontFamily: "var(--sd-font-display)" }}
           >
             SkillDuel
@@ -62,8 +70,8 @@ export function TopNav({ variant = "light" }: TopNavProps) {
           <span
             className={
               isDark
-                ? "sd-tabular hidden rounded-[var(--sd-radius-xs)] border border-white/15 bg-white/[0.06] px-1.5 py-0.5 text-[0.6875rem] leading-none text-[#A0A5B1] sm:inline-block"
-                : "sd-tabular hidden rounded-[var(--sd-radius-xs)] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-1.5 py-0.5 text-[0.6875rem] leading-none text-[var(--sd-ink-muted)] sm:inline-block"
+                ? "sd-tabular hidden rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2 py-0.5 text-[0.6875rem] font-medium leading-none text-[var(--sd-ink-muted)] sm:inline-block"
+                : "sd-tabular hidden rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2 py-0.5 text-[0.6875rem] font-medium leading-none text-[var(--sd-ink-muted)] sm:inline-block"
             }
           >
             .xyz
@@ -72,7 +80,7 @@ export function TopNav({ variant = "light" }: TopNavProps) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-1.5 md:flex"
         >
           {NAV_LINKS.map((link) => {
             const isActive =
@@ -82,10 +90,14 @@ export function TopNav({ variant = "light" }: TopNavProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-[0.875rem] font-medium leading-none transition-colors duration-[var(--sd-dur-fast)] ${
+                className={`rounded-full px-3.5 py-2 text-[0.875rem] font-semibold leading-none transition-[background-color,color] duration-[var(--sd-dur-fast)] ${
                   isActive
-                    ? "text-[var(--sd-ink)] underline decoration-[var(--sd-accent)] decoration-2 underline-offset-8"
-                    : "text-[var(--sd-ink-muted)] hover:text-[var(--sd-ink)]"
+                    ? isDark
+                      ? "bg-[var(--sd-surface)] text-[var(--sd-ink)]"
+                      : "bg-[var(--sd-surface-sunk)] text-[var(--sd-ink)]"
+                    : isDark
+                      ? "text-[var(--sd-ink-muted)] hover:bg-white/[0.06] hover:text-[var(--sd-ink)]"
+                      : "text-[var(--sd-ink-muted)] hover:bg-[var(--sd-surface-sunk)] hover:text-[var(--sd-ink)]"
                 }`}
               >
                 {link.label}
@@ -99,8 +111,8 @@ export function TopNav({ variant = "light" }: TopNavProps) {
             href="/settings"
             className={
               isDark
-                ? "inline-flex h-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-4 text-[0.8125rem] font-semibold text-[#F3F3EF] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:border-white/30 hover:bg-white/[0.12] active:scale-[0.98]"
-                : "inline-flex h-9 items-center justify-center rounded-[var(--sd-radius-sm)] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3.5 text-[0.875rem] font-medium text-[var(--sd-ink)] transition-colors duration-[var(--sd-dur-fast)] hover:border-[var(--sd-border-strong)]"
+                ? "inline-flex h-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] px-4 text-[0.8125rem] font-semibold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#232732] active:translate-y-[1px] active:border-b-[2px]"
+                : "inline-flex h-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] px-4 text-[0.8125rem] font-bold text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:border-[#D3CCC0] hover:bg-[var(--sd-surface-sunk)] active:translate-y-[1px] active:border-b-[2px]"
             }
           >
             Sign in
@@ -114,8 +126,8 @@ export function TopNav({ variant = "light" }: TopNavProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             className={
               isDark
-                ? "inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[#F3F3EF] transition-colors duration-[var(--sd-dur-fast)] hover:border-white/30 md:hidden"
-                : "inline-flex h-9 w-9 items-center justify-center rounded-[var(--sd-radius-sm)] border border-[var(--sd-border)] bg-[var(--sd-surface)] text-[var(--sd-ink)] transition-colors duration-[var(--sd-dur-fast)] hover:border-[var(--sd-border-strong)] md:hidden"
+                ? "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] active:translate-y-[1px] active:border-b-[2px] md:hidden"
+                : "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sd-border)] border-b-[3px] bg-[var(--sd-surface)] text-[var(--sd-ink)] transition-[background-color,border-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[var(--sd-surface-sunk)] active:translate-y-[1px] active:border-b-[2px] md:hidden"
             }
           >
             {menuOpen ? (
@@ -133,7 +145,7 @@ export function TopNav({ variant = "light" }: TopNavProps) {
           aria-label="Mobile navigation"
           className={
             isDark
-              ? "border-t border-white/[0.08] bg-[#111215] px-4 py-3 md:hidden"
+              ? "border-t border-[var(--sd-border)] bg-[var(--sd-surface)] px-4 py-3 md:hidden"
               : "border-t border-[var(--sd-border)] bg-[var(--sd-surface)] px-4 py-3 md:hidden"
           }
         >
@@ -147,13 +159,13 @@ export function TopNav({ variant = "light" }: TopNavProps) {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`block rounded-[var(--sd-radius-sm)] px-3 py-2.5 text-[0.9375rem] font-medium transition-colors duration-[var(--sd-dur-fast)] ${
+                    className={`block rounded-[12px] px-3.5 py-2.5 text-[0.9375rem] font-semibold transition-colors duration-[var(--sd-dur-fast)] ${
                       isActive
                         ? isDark
-                          ? "bg-white/[0.08] text-[#F3F3EF]"
+                          ? "bg-white/[0.1] text-[var(--sd-ink)]"
                           : "bg-[var(--sd-surface-sunk)] text-[var(--sd-ink)]"
                         : isDark
-                          ? "text-[#A0A5B1] hover:bg-white/[0.06] hover:text-[#F3F3EF]"
+                          ? "text-[var(--sd-ink-muted)] hover:bg-white/[0.06] hover:text-[var(--sd-ink)]"
                           : "text-[var(--sd-ink-muted)] hover:bg-[var(--sd-surface-sunk)] hover:text-[var(--sd-ink)]"
                     }`}
                   >
