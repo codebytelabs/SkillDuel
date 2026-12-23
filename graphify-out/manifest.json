@@ -274,5 +274,803 @@
     "seen": 1798028376.316326,
     "ast_hash": "b71ae34e57f294e08b98d0ca480cec5b",
     "semantic_hash": "b71ae34e57f294e08b98d0ca480cec5b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/realtime/package.json": {
+    "mtime": 1798029141.1394613,
+    "seen": 1798030186.319329,
+    "ast_hash": "16d8d5067c726cfd824484f8f45289ac",
+    "semantic_hash": "16d8d5067c726cfd824484f8f45289ac"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/realtime/src/__tests__/realtime.test.ts": {
+    "mtime": 1798029266.6104517,
+    "seen": 1798030186.3193312,
+    "ast_hash": "eaee08503c3536da6cdb6ac6360c8518",
+    "semantic_hash": "eaee08503c3536da6cdb6ac6360c8518"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/realtime/src/index.ts": {
+    "mtime": 1798029266.6788,
+    "seen": 1798030186.3193321,
+    "ast_hash": "a79f80afa27fdb68b1e61a73614a305c",
+    "semantic_hash": "a79f80afa27fdb68b1e61a73614a305c"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/realtime/src/matchmaker.ts": {
+    "mtime": 1798029156.4892766,
+    "seen": 1798030186.319333,
+    "ast_hash": "6b7e05fa39473bfe9a04131f4ffddc8f",
+    "semantic_hash": "6b7e05fa39473bfe9a04131f4ffddc8f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/realtime/src/rooms/DuelRoom.ts": {
+    "mtime": 1798029141.0522704,
+    "seen": 1798030186.3193338,
+    "ast_hash": "c93290b1716def23f7247672b0216c41",
+    "semantic_hash": "c93290b1716def23f7247672b0216c41"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/realtime/tsconfig.json": {
+    "mtime": 1798028896.303531,
+    "seen": 1798030186.319335,
+    "ast_hash": "2473a77d13af1c20374c6a886cd97e78",
+    "semantic_hash": "2473a77d13af1c20374c6a886cd97e78"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/realtime/vitest.config.ts": {
+    "mtime": 1798029168.2192128,
+    "seen": 1798030186.319336,
+    "ast_hash": "7bf7f7765928daca6c581b844be30343",
+    "semantic_hash": "7bf7f7765928daca6c581b844be30343"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/next-env.d.ts": {
+    "mtime": 1798029863.9973183,
+    "seen": 1798030186.319337,
+    "ast_hash": "ba64ff7d54714a8f64db89b1003207d8",
+    "semantic_hash": "ba64ff7d54714a8f64db89b1003207d8"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/next.config.ts": {
+    "mtime": 1798030137.0120347,
+    "seen": 1798030186.319338,
+    "ast_hash": "b237d1fc1a767fb59df523662e5ab573",
+    "semantic_hash": "b237d1fc1a767fb59df523662e5ab573"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/package.json": {
+    "mtime": 1798028917.313958,
+    "seen": 1798030186.319339,
+    "ast_hash": "b692aafa3714f38ea8a76f97d2ef892d",
+    "semantic_hash": "b692aafa3714f38ea8a76f97d2ef892d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/postcss.config.mjs": {
+    "mtime": 1798028917.4120173,
+    "seen": 1798030186.31934,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/auth/[...all]/route.ts": {
+    "mtime": 1798029738.0131485,
+    "seen": 1798030186.319341,
+    "ast_hash": "2a731d8e70db9260fa7110e4e61fe507",
+    "semantic_hash": "2a731d8e70db9260fa7110e4e61fe507"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/auth/demo/route.ts": {
+    "mtime": 1798029569.581609,
+    "seen": 1798030186.3193421,
+    "ast_hash": "151f31c0db6228bf9711d4a034515652",
+    "semantic_hash": "151f31c0db6228bf9711d4a034515652"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/__tests__/b2b.test.ts": {
+    "mtime": 1798029727.2593784,
+    "seen": 1798030186.319343,
+    "ast_hash": "601ed716fcb0c3a1407042a366eb3407",
+    "semantic_hash": "601ed716fcb0c3a1407042a366eb3407"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/_lib.ts": {
+    "mtime": 1798029569.6146512,
+    "seen": 1798030186.319344,
+    "ast_hash": "b005e40e15e86295febb1ae321f6f0f5",
+    "semantic_hash": "b005e40e15e86295febb1ae321f6f0f5"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/intros/[id]/respond/route.ts": {
+    "mtime": 1798029716.727881,
+    "seen": 1798030186.319345,
+    "ast_hash": "8d983bd211789584190a9404b8211ffc",
+    "semantic_hash": "8d983bd211789584190a9404b8211ffc"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/intros/route.ts": {
+    "mtime": 1798029723.7931976,
+    "seen": 1798030186.319347,
+    "ast_hash": "9dc860edfa791dc5fe2bed5bf2e333e5",
+    "semantic_hash": "9dc860edfa791dc5fe2bed5bf2e333e5"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/loi/route.ts": {
+    "mtime": 1798029601.4578078,
+    "seen": 1798030186.3193479,
+    "ast_hash": "c4c1d8f2b94c155ebd51e0015f6647f6",
+    "semantic_hash": "c4c1d8f2b94c155ebd51e0015f6647f6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/profile/route.ts": {
+    "mtime": 1798029601.4916303,
+    "seen": 1798030186.319349,
+    "ast_hash": "1c52a5e8d82ad4ca8d1e678336491fac",
+    "semantic_hash": "1c52a5e8d82ad4ca8d1e678336491fac"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/radar/route.ts": {
+    "mtime": 1798029601.3189962,
+    "seen": 1798030186.31935,
+    "ast_hash": "b8e0dac03ecb15e2587aae480dc91701",
+    "semantic_hash": "b8e0dac03ecb15e2587aae480dc91701"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/b2b/reel/[matchId]/route.ts": {
+    "mtime": 1798029601.5251865,
+    "seen": 1798030186.319351,
+    "ast_hash": "74129801f7813a38581bf7c667a96e93",
+    "semantic_hash": "74129801f7813a38581bf7c667a96e93"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/forensics/__tests__/forensics.test.ts": {
+    "mtime": 1798029192.2091317,
+    "seen": 1798030186.3193521,
+    "ast_hash": "27631c052ed64a131b9c4e50d065a1df",
+    "semantic_hash": "27631c052ed64a131b9c4e50d065a1df"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/forensics/lib.ts": {
+    "mtime": 1798029147.670915,
+    "seen": 1798030186.319353,
+    "ast_hash": "71e1501475874ffe617359c6f37f7c01",
+    "semantic_hash": "71e1501475874ffe617359c6f37f7c01"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/forensics/session/route.ts": {
+    "mtime": 1798029147.7552018,
+    "seen": 1798030186.319354,
+    "ast_hash": "0a16bd9c8478b1221cb8cb9557ad484e",
+    "semantic_hash": "0a16bd9c8478b1221cb8cb9557ad484e"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/forensics/verify/route.ts": {
+    "mtime": 1798029147.811905,
+    "seen": 1798030186.3193548,
+    "ast_hash": "03cce147d6915607941a1f35c9818068",
+    "semantic_hash": "03cce147d6915607941a1f35c9818068"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/health/route.ts": {
+    "mtime": 1798029808.960236,
+    "seen": 1798030186.319356,
+    "ast_hash": "88960dd143cb042fde966f17157c8e7c",
+    "semantic_hash": "88960dd143cb042fde966f17157c8e7c"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/matches/[matchId]/route.ts": {
+    "mtime": 1798029418.6772904,
+    "seen": 1798030186.319357,
+    "ast_hash": "54d81fd91017895f15899685d34b8855",
+    "semantic_hash": "54d81fd91017895f15899685d34b8855"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/matches/__tests__/matches.test.ts": {
+    "mtime": 1798029449.2709634,
+    "seen": 1798030186.3193579,
+    "ast_hash": "798c0f9a0bc016258af23f62892b997f",
+    "semantic_hash": "798c0f9a0bc016258af23f62892b997f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/matches/settle/route.ts": {
+    "mtime": 1798029827.9834864,
+    "seen": 1798030186.3193579,
+    "ast_hash": "a3ccd70d4521af51c0889eeb9c2d8827",
+    "semantic_hash": "a3ccd70d4521af51c0889eeb9c2d8827"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/og/__tests__/og.test.ts": {
+    "mtime": 1798029730.1404307,
+    "seen": 1798030186.319359,
+    "ast_hash": "5ea9f52f614709c85c9034fdc358706b",
+    "semantic_hash": "5ea9f52f614709c85c9034fdc358706b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/og/rank-card/data.ts": {
+    "mtime": 1798029604.1365976,
+    "seen": 1798030186.31936,
+    "ast_hash": "c1264b5e14ee7ac44369992aebbeefc9",
+    "semantic_hash": "c1264b5e14ee7ac44369992aebbeefc9"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/og/rank-card/render.tsx": {
+    "mtime": 1798029729.9580517,
+    "seen": 1798030186.319361,
+    "ast_hash": "76a564ac670391417fa10ece6cdcd7bd",
+    "semantic_hash": "76a564ac670391417fa10ece6cdcd7bd"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/og/rank-card/route.ts": {
+    "mtime": 1798030108.0814636,
+    "seen": 1798030186.3193622,
+    "ast_hash": "e53a433b7c6b6a32bdb1599ef0fdb158",
+    "semantic_hash": "e53a433b7c6b6a32bdb1599ef0fdb158"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/api/sandbox/sql/route.ts": {
+    "mtime": 1798030068.264669,
+    "seen": 1798030186.319363,
+    "ast_hash": "9c40a7f54372ae97aeeca620c7981c59",
+    "semantic_hash": "9c40a7f54372ae97aeeca620c7981c59"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/arena/[slug]/page.tsx": {
+    "mtime": 1798029823.4597433,
+    "seen": 1798030186.319364,
+    "ast_hash": "40cbbf343a0a3786e5bcf6f1ca64206f",
+    "semantic_hash": "40cbbf343a0a3786e5bcf6f1ca64206f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/arena/page.tsx": {
+    "mtime": 1798029253.4163063,
+    "seen": 1798030186.319365,
+    "ast_hash": "5f75e389aa90c1e752c8e907f116e741",
+    "semantic_hash": "5f75e389aa90c1e752c8e907f116e741"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/b2b/radar/RadarClient.tsx": {
+    "mtime": 1798029777.2368107,
+    "seen": 1798030186.319366,
+    "ast_hash": "1cf012d2bdf78fce6c7fe45b62121475",
+    "semantic_hash": "1cf012d2bdf78fce6c7fe45b62121475"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/b2b/radar/page.tsx": {
+    "mtime": 1798029688.8715966,
+    "seen": 1798030186.319367,
+    "ast_hash": "848a293d3f7d57fa002d744045167f37",
+    "semantic_hash": "848a293d3f7d57fa002d744045167f37"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/globals.css": {
+    "mtime": 1798028917.46825,
+    "seen": 1798030186.319368,
+    "ast_hash": "9386ab5f167824da8a451cd3fb3c73d6",
+    "semantic_hash": "9386ab5f167824da8a451cd3fb3c73d6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/layout.tsx": {
+    "mtime": 1798028917.4399421,
+    "seen": 1798030186.319368,
+    "ast_hash": "a80feb26092efcde0b9fcf98809bb7a9",
+    "semantic_hash": "a80feb26092efcde0b9fcf98809bb7a9"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/page.tsx": {
+    "mtime": 1798029253.4771528,
+    "seen": 1798030186.31937,
+    "ast_hash": "5745ad98222b45191b3b39d45b2dc2e8",
+    "semantic_hash": "5745ad98222b45191b3b39d45b2dc2e8"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/settings/SettingsClient.tsx": {
+    "mtime": 1798029771.4726033,
+    "seen": 1798030186.31937,
+    "ast_hash": "3a2bdd4942e85d5098956ee24979ca1d",
+    "semantic_hash": "3a2bdd4942e85d5098956ee24979ca1d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/settings/page.tsx": {
+    "mtime": 1798029688.9371872,
+    "seen": 1798030186.319371,
+    "ast_hash": "96734563b726b19a2251f3fe9148bb13",
+    "semantic_hash": "96734563b726b19a2251f3fe9148bb13"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/v/[matchId]/page.tsx": {
+    "mtime": 1798029626.3720837,
+    "seen": 1798030186.319372,
+    "ast_hash": "2b2b351f89f355cd3fc05e92accb2506",
+    "semantic_hash": "2b2b351f89f355cd3fc05e92accb2506"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/app/v/[matchId]/verify-actions.tsx": {
+    "mtime": 1798029750.9178183,
+    "seen": 1798030186.3193731,
+    "ast_hash": "4e0d6cc75577731d076b100b91120bd1",
+    "semantic_hash": "4e0d6cc75577731d076b100b91120bd1"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/ArenaWorkbench.tsx": {
+    "mtime": 1798029253.651634,
+    "seen": 1798030186.3193731,
+    "ast_hash": "7ebba0868d9024f056106a7b1bcdcdca",
+    "semantic_hash": "7ebba0868d9024f056106a7b1bcdcdca"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/ForensicsRunner.tsx": {
+    "mtime": 1798029253.7098887,
+    "seen": 1798030186.319374,
+    "ast_hash": "4f626c6dc452a192c84fe1194cbd87b3",
+    "semantic_hash": "4f626c6dc452a192c84fe1194cbd87b3"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/SettlementPanel.tsx": {
+    "mtime": 1798029253.7646155,
+    "seen": 1798030186.319375,
+    "ast_hash": "e9f628abf5ec158bca70795961579c27",
+    "semantic_hash": "e9f628abf5ec158bca70795961579c27"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/SplitSectorHud.tsx": {
+    "mtime": 1798029253.8218665,
+    "seen": 1798030186.3193758,
+    "ast_hash": "bf1024fc80a6cf834a913596af795bc2",
+    "semantic_hash": "bf1024fc80a6cf834a913596af795bc2"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/__tests__/arena-data.test.ts": {
+    "mtime": 1798029269.3480852,
+    "seen": 1798030186.319377,
+    "ast_hash": "d26c190cfbea1d316296322fbeeac231",
+    "semantic_hash": "d26c190cfbea1d316296322fbeeac231"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/arena-data.ts": {
+    "mtime": 1798029222.9041262,
+    "seen": 1798030186.319377,
+    "ast_hash": "dcf3906f27f26e2c4fa9ee25d2a7e645",
+    "semantic_hash": "dcf3906f27f26e2c4fa9ee25d2a7e645"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/js-worker-runner.ts": {
+    "mtime": 1798029159.2976444,
+    "seen": 1798030186.319378,
+    "ast_hash": "4f10cdf79aa8cc4f0c6173868b4025b3",
+    "semantic_hash": "4f10cdf79aa8cc4f0c6173868b4025b3"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/types.ts": {
+    "mtime": 1798029131.7021382,
+    "seen": 1798030186.3193789,
+    "ast_hash": "21291f5ab3c71cb949f4e493f8727d6e",
+    "semantic_hash": "21291f5ab3c71cb949f4e493f8727d6e"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/arena/useArenaRrweb.ts": {
+    "mtime": 1798029131.7884593,
+    "seen": 1798030186.3193789,
+    "ast_hash": "f5827ce7c8bdaa7491ec20f841d4fbd6",
+    "semantic_hash": "f5827ce7c8bdaa7491ec20f841d4fbd6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/chrome/LandingHero.tsx": {
+    "mtime": 1798029253.5361679,
+    "seen": 1798030186.31938,
+    "ast_hash": "2ab348310e51370e28cbfa7afea7fd12",
+    "semantic_hash": "2ab348310e51370e28cbfa7afea7fd12"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/chrome/LiveArenaPreview.tsx": {
+    "mtime": 1798029298.858249,
+    "seen": 1798030186.319381,
+    "ast_hash": "f6542888a8b18ae0aec39bc656a934a3",
+    "semantic_hash": "f6542888a8b18ae0aec39bc656a934a3"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/chrome/TopNav.tsx": {
+    "mtime": 1798029096.791418,
+    "seen": 1798030186.319382,
+    "ast_hash": "db22debec5eac780de8dd179b40e0375",
+    "semantic_hash": "db22debec5eac780de8dd179b40e0375"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/src/components/forensics/ForensicsArena.tsx": {
+    "mtime": 1798029329.464319,
+    "seen": 1798030186.3193831,
+    "ast_hash": "ddef1a61bc0d62bec1e7f4fade04e2ef",
+    "semantic_hash": "ddef1a61bc0d62bec1e7f4fade04e2ef"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/tsconfig.json": {
+    "mtime": 1798028917.3514967,
+    "seen": 1798030186.3193831,
+    "ast_hash": "bb885b0d42d0beeb5889269270182a58",
+    "semantic_hash": "bb885b0d42d0beeb5889269270182a58"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docker-compose.yml": {
+    "mtime": 1798028803.0899878,
+    "seen": 1798030186.319384,
+    "ast_hash": "f0da2ba3b80ae4435dddd2dec061a03e",
+    "semantic_hash": "f0da2ba3b80ae4435dddd2dec061a03e"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/package.json": {
+    "mtime": 1798028802.9158473,
+    "seen": 1798030186.319386,
+    "ast_hash": "59ef2f00c458697edf4874ea14877cfc",
+    "semantic_hash": "59ef2f00c458697edf4874ea14877cfc"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/anticheat/package.json": {
+    "mtime": 1798028896.4474683,
+    "seen": 1798030186.319387,
+    "ast_hash": "967e714db64d2ea27b38d58c12d25f91",
+    "semantic_hash": "967e714db64d2ea27b38d58c12d25f91"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/anticheat/src/__tests__/anticheat.test.ts": {
+    "mtime": 1798029369.117277,
+    "seen": 1798030186.319388,
+    "ast_hash": "ca2af75f03e8ba5adedc6cf2ac558481",
+    "semantic_hash": "ca2af75f03e8ba5adedc6cf2ac558481"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/anticheat/src/archive.ts": {
+    "mtime": 1798029356.8230236,
+    "seen": 1798030186.319388,
+    "ast_hash": "0ab6fae181d307b1af8326da433dba2a",
+    "semantic_hash": "0ab6fae181d307b1af8326da433dba2a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/anticheat/src/index.ts": {
+    "mtime": 1798029356.8527389,
+    "seen": 1798030186.3193889,
+    "ast_hash": "310336bd7227427277df6218aa6e905c",
+    "semantic_hash": "310336bd7227427277df6218aa6e905c"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/anticheat/src/rrweb-scope.ts": {
+    "mtime": 1798029356.740751,
+    "seen": 1798030186.31939,
+    "ast_hash": "76a3f4e62e0d253c25151dae4ecacbf2",
+    "semantic_hash": "76a3f4e62e0d253c25151dae4ecacbf2"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/anticheat/src/scorer.ts": {
+    "mtime": 1798029356.7898958,
+    "seen": 1798030186.319391,
+    "ast_hash": "67071bd062b75e2f883635e511ef6eef",
+    "semantic_hash": "67071bd062b75e2f883635e511ef6eef"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/anticheat/tsconfig.json": {
+    "mtime": 1798028896.4749153,
+    "seen": 1798030186.319391,
+    "ast_hash": "0809bc8e3dfbf60e871e885b79e86eb6",
+    "semantic_hash": "0809bc8e3dfbf60e871e885b79e86eb6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/auth/package.json": {
+    "mtime": 1798028905.0109844,
+    "seen": 1798030186.319392,
+    "ast_hash": "33b3eeb0a0d51447cb0f41d75bfbe2c0",
+    "semantic_hash": "33b3eeb0a0d51447cb0f41d75bfbe2c0"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/auth/src/__tests__/auth.test.ts": {
+    "mtime": 1798029709.9048412,
+    "seen": 1798030186.319393,
+    "ast_hash": "4d19b5ca98e4da7a7d09892ac9a4c229",
+    "semantic_hash": "4d19b5ca98e4da7a7d09892ac9a4c229"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/auth/src/accounts.ts": {
+    "mtime": 1798029546.4074867,
+    "seen": 1798030186.319393,
+    "ast_hash": "8ff6dd677382ea3237db2f8a7178ea6a",
+    "semantic_hash": "8ff6dd677382ea3237db2f8a7178ea6a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/auth/src/auth.ts": {
+    "mtime": 1798029546.4485586,
+    "seen": 1798030186.319394,
+    "ast_hash": "98a817a1b11a4a2dd6dafdc08af3a23f",
+    "semantic_hash": "98a817a1b11a4a2dd6dafdc08af3a23f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/auth/src/index.ts": {
+    "mtime": 1798029737.9404268,
+    "seen": 1798030186.319395,
+    "ast_hash": "26934fc8515e04a955d5265a7822b6fa",
+    "semantic_hash": "26934fc8515e04a955d5265a7822b6fa"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/auth/src/password.ts": {
+    "mtime": 1798029546.3450234,
+    "seen": 1798030186.319396,
+    "ast_hash": "3937680d404b8c1e94a42e1bfa61224f",
+    "semantic_hash": "3937680d404b8c1e94a42e1bfa61224f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/auth/tsconfig.json": {
+    "mtime": 1798028905.0450778,
+    "seen": 1798030186.319396,
+    "ast_hash": "0809bc8e3dfbf60e871e885b79e86eb6",
+    "semantic_hash": "0809bc8e3dfbf60e871e885b79e86eb6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/drizzle.config.ts": {
+    "mtime": 1798028841.3027897,
+    "seen": 1798030186.3193972,
+    "ast_hash": "cc23e1da4a11d5d05320e63531ad94ec",
+    "semantic_hash": "cc23e1da4a11d5d05320e63531ad94ec"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/package.json": {
+    "mtime": 1798028841.2273552,
+    "seen": 1798030186.319398,
+    "ast_hash": "b404654f985770636f7105ce38a077be",
+    "semantic_hash": "b404654f985770636f7105ce38a077be"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/src/__tests__/db.test.ts": {
+    "mtime": 1798028885.6911333,
+    "seen": 1798030186.3193989,
+    "ast_hash": "c5210e8a1a30ee796e19dbdc1f566725",
+    "semantic_hash": "c5210e8a1a30ee796e19dbdc1f566725"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/src/client.ts": {
+    "mtime": 1798028841.3630855,
+    "seen": 1798030186.3193989,
+    "ast_hash": "3c952b47db751109d7d4439d4c00ccc7",
+    "semantic_hash": "3c952b47db751109d7d4439d4c00ccc7"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/src/index.ts": {
+    "mtime": 1798028841.3916643,
+    "seen": 1798030186.3193998,
+    "ast_hash": "fa2a28c7077c97981b9c7657cd4df07f",
+    "semantic_hash": "fa2a28c7077c97981b9c7657cd4df07f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/src/schema.ts": {
+    "mtime": 1798028841.334335,
+    "seen": 1798030186.319401,
+    "ast_hash": "10eeb9e8a6b242fdabf24af508f1b979",
+    "semantic_hash": "10eeb9e8a6b242fdabf24af508f1b979"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/src/seed.ts": {
+    "mtime": 1798028885.6306813,
+    "seen": 1798030186.319402,
+    "ast_hash": "eee78b744f731fbae899eff4028e3e26",
+    "semantic_hash": "eee78b744f731fbae899eff4028e3e26"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/db/tsconfig.json": {
+    "mtime": 1798028841.270388,
+    "seen": 1798030186.319402,
+    "ast_hash": "a7d9f74da08c29be5145cce7b17fc6c1",
+    "semantic_hash": "a7d9f74da08c29be5145cce7b17fc6c1"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/rating/package.json": {
+    "mtime": 1798028904.8579967,
+    "seen": 1798030186.319403,
+    "ast_hash": "34d34348e9990c7b54c4597a56349021",
+    "semantic_hash": "34d34348e9990c7b54c4597a56349021"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/rating/src/__tests__/rating.test.ts": {
+    "mtime": 1798029405.8652732,
+    "seen": 1798030186.3194041,
+    "ast_hash": "d51851ba7dda4bdec71662cf12cb5f64",
+    "semantic_hash": "d51851ba7dda4bdec71662cf12cb5f64"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/rating/src/elo.ts": {
+    "mtime": 1798029384.4936996,
+    "seen": 1798030186.319405,
+    "ast_hash": "dea6d2bc8ae3e976e841ce3b5a8cc00a",
+    "semantic_hash": "dea6d2bc8ae3e976e841ce3b5a8cc00a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/rating/src/index.ts": {
+    "mtime": 1798029384.5780735,
+    "seen": 1798030186.319405,
+    "ast_hash": "384bc308098dd9356e3472e971c5585c",
+    "semantic_hash": "384bc308098dd9356e3472e971c5585c"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/rating/src/settle.ts": {
+    "mtime": 1798029384.541593,
+    "seen": 1798030186.319406,
+    "ast_hash": "18cabd9fa54bafa380f6c6ff17fb528b",
+    "semantic_hash": "18cabd9fa54bafa380f6c6ff17fb528b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/rating/tsconfig.json": {
+    "mtime": 1798028904.9037564,
+    "seen": 1798030186.319407,
+    "ast_hash": "0809bc8e3dfbf60e871e885b79e86eb6",
+    "semantic_hash": "0809bc8e3dfbf60e871e885b79e86eb6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/receipts/package.json": {
+    "mtime": 1798028904.940753,
+    "seen": 1798030186.319407,
+    "ast_hash": "99b46baee058090f6d4a5782b0b75e9b",
+    "semantic_hash": "99b46baee058090f6d4a5782b0b75e9b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/receipts/src/__tests__/receipts.test.ts": {
+    "mtime": 1798029653.4424422,
+    "seen": 1798030186.3194082,
+    "ast_hash": "6089a258811faa9b4fc492635d871e69",
+    "semantic_hash": "6089a258811faa9b4fc492635d871e69"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/receipts/src/index.ts": {
+    "mtime": 1798029540.7365167,
+    "seen": 1798030186.319409,
+    "ast_hash": "81df1d339557d1a5771e65f2cc7c4526",
+    "semantic_hash": "81df1d339557d1a5771e65f2cc7c4526"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/receipts/src/keys.ts": {
+    "mtime": 1798029540.6273265,
+    "seen": 1798030186.3194098,
+    "ast_hash": "61e9ca5116171e08a6cb3e5c8e770d4d",
+    "semantic_hash": "61e9ca5116171e08a6cb3e5c8e770d4d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/receipts/src/signer.ts": {
+    "mtime": 1798029662.6902862,
+    "seen": 1798030186.3194098,
+    "ast_hash": "2f38a2e03c523575164106295b74b352",
+    "semantic_hash": "2f38a2e03c523575164106295b74b352"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/receipts/src/verify.ts": {
+    "mtime": 1798029540.7051516,
+    "seen": 1798030186.319411,
+    "ast_hash": "166befa26b8fb7a34569f60a39efd61f",
+    "semantic_hash": "166befa26b8fb7a34569f60a39efd61f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/receipts/tsconfig.json": {
+    "mtime": 1798028904.9776409,
+    "seen": 1798030186.319412,
+    "ast_hash": "0809bc8e3dfbf60e871e885b79e86eb6",
+    "semantic_hash": "0809bc8e3dfbf60e871e885b79e86eb6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/package.json": {
+    "mtime": 1798028896.3347785,
+    "seen": 1798030186.319413,
+    "ast_hash": "b142be272d6768902981836e55405620",
+    "semantic_hash": "b142be272d6768902981836e55405620"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/src/__tests__/sandbox.test.ts": {
+    "mtime": 1798029151.9002879,
+    "seen": 1798030186.319413,
+    "ast_hash": "f0ca999abcddd719f5cbee931352cf79",
+    "semantic_hash": "f0ca999abcddd719f5cbee931352cf79"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/src/bug-hunt-runner.ts": {
+    "mtime": 1798029186.2497292,
+    "seen": 1798030186.319414,
+    "ast_hash": "08d6ff97a0ad3d05e6a913f51884ac5b",
+    "semantic_hash": "08d6ff97a0ad3d05e6a913f51884ac5b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/src/index.ts": {
+    "mtime": 1798029097.7185936,
+    "seen": 1798030186.319415,
+    "ast_hash": "3971f3023cfe195558cbaae27735a7cb",
+    "semantic_hash": "3971f3023cfe195558cbaae27735a7cb"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/src/pyodide-hook.ts": {
+    "mtime": 1798029097.685422,
+    "seen": 1798030186.319416,
+    "ast_hash": "8dbd1ed50f8dc77da443304dde5d6ccc",
+    "semantic_hash": "8dbd1ed50f8dc77da443304dde5d6ccc"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/src/sql-runner.ts": {
+    "mtime": 1798030095.718925,
+    "seen": 1798030186.319416,
+    "ast_hash": "ea421765235dad61e562d434fdbb1dc0",
+    "semantic_hash": "ea421765235dad61e562d434fdbb1dc0"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/src/worker-protocol.ts": {
+    "mtime": 1798029170.1562638,
+    "seen": 1798030186.319417,
+    "ast_hash": "267283e97ee766ea164ffd51064d6bb9",
+    "semantic_hash": "267283e97ee766ea164ffd51064d6bb9"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/sandbox-wasm/tsconfig.json": {
+    "mtime": 1798028896.3639588,
+    "seen": 1798030186.3194182,
+    "ast_hash": "0809bc8e3dfbf60e871e885b79e86eb6",
+    "semantic_hash": "0809bc8e3dfbf60e871e885b79e86eb6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/package.json": {
+    "mtime": 1798028819.6148622,
+    "seen": 1798030186.319419,
+    "ast_hash": "5cdbd154a0da7a1972a2737a41eaaa4e",
+    "semantic_hash": "5cdbd154a0da7a1972a2737a41eaaa4e"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/src/__tests__/shared.test.ts": {
+    "mtime": 1798028827.609349,
+    "seen": 1798030186.319419,
+    "ast_hash": "1f1b7f85a9bf96ce532977391900e4dc",
+    "semantic_hash": "1f1b7f85a9bf96ce532977391900e4dc"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/src/domain.ts": {
+    "mtime": 1798028819.685677,
+    "seen": 1798030186.3194199,
+    "ast_hash": "e69c23b9b1cf2295bd21b33726f92877",
+    "semantic_hash": "e69c23b9b1cf2295bd21b33726f92877"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/src/env.ts": {
+    "mtime": 1798028819.7735708,
+    "seen": 1798030186.3194208,
+    "ast_hash": "ff0683853facd83ffa3d5bee6e3a46f1",
+    "semantic_hash": "ff0683853facd83ffa3d5bee6e3a46f1"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/src/hash.ts": {
+    "mtime": 1798028819.716074,
+    "seen": 1798030186.319422,
+    "ast_hash": "99015ffaab96688e7ad566d975ca7a82",
+    "semantic_hash": "99015ffaab96688e7ad566d975ca7a82"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/src/index.ts": {
+    "mtime": 1798028819.8014705,
+    "seen": 1798030186.319422,
+    "ast_hash": "c9176af644194a15b020142f8205d568",
+    "semantic_hash": "c9176af644194a15b020142f8205d568"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/src/storage.ts": {
+    "mtime": 1798028819.744507,
+    "seen": 1798030186.319423,
+    "ast_hash": "c1dd17d66a81ee7886e42198ea2a8559",
+    "semantic_hash": "c1dd17d66a81ee7886e42198ea2a8559"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/shared/tsconfig.json": {
+    "mtime": 1798028819.6512923,
+    "seen": 1798030186.319424,
+    "ast_hash": "a7d9f74da08c29be5145cce7b17fc6c1",
+    "semantic_hash": "a7d9f74da08c29be5145cce7b17fc6c1"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/verifier/package.json": {
+    "mtime": 1798028896.3915493,
+    "seen": 1798030186.319425,
+    "ast_hash": "116cfacd069caed5456de84af6b4c263",
+    "semantic_hash": "116cfacd069caed5456de84af6b4c263"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/verifier/src/__tests__/verifier.test.ts": {
+    "mtime": 1798029202.2777987,
+    "seen": 1798030186.319425,
+    "ast_hash": "a724bebb0d88d66d878129886d4eb20a",
+    "semantic_hash": "a724bebb0d88d66d878129886d4eb20a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/verifier/src/canonicalize.ts": {
+    "mtime": 1798029116.849582,
+    "seen": 1798030186.319426,
+    "ast_hash": "352da49a3c04dbc9cbecab645130d153",
+    "semantic_hash": "352da49a3c04dbc9cbecab645130d153"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/verifier/src/index.ts": {
+    "mtime": 1798029116.930764,
+    "seen": 1798030186.319427,
+    "ast_hash": "69cb2ddce6b2c33cbb0ef2cd3d11ad07",
+    "semantic_hash": "69cb2ddce6b2c33cbb0ef2cd3d11ad07"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/verifier/src/verify.ts": {
+    "mtime": 1798029116.896201,
+    "seen": 1798030186.3194282,
+    "ast_hash": "5634894dc5e1068ae749eb279da98529",
+    "semantic_hash": "5634894dc5e1068ae749eb279da98529"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/packages/verifier/tsconfig.json": {
+    "mtime": 1798028896.4191055,
+    "seen": 1798030186.3194282,
+    "ast_hash": "0809bc8e3dfbf60e871e885b79e86eb6",
+    "semantic_hash": "0809bc8e3dfbf60e871e885b79e86eb6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/pnpm-workspace.yaml": {
+    "mtime": 1798028802.9486988,
+    "seen": 1798030186.3194292,
+    "ast_hash": "de6b9e7bb156f8dc12f68dc3d1a0b649",
+    "semantic_hash": "de6b9e7bb156f8dc12f68dc3d1a0b649"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/scripts/dev-bootstrap.mjs": {
+    "mtime": 1798028956.8109345,
+    "seen": 1798030186.3194299,
+    "ast_hash": "c49298580fa38bd02d1e16df8e5075a5",
+    "semantic_hash": "c49298580fa38bd02d1e16df8e5075a5"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/scripts/verify-local-mvp.mjs": {
+    "mtime": 1798029999.5275884,
+    "seen": 1798030186.319433,
+    "ast_hash": "082e81b2261948b0edca48e4c3ffe282",
+    "semantic_hash": "082e81b2261948b0edca48e4c3ffe282"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/tests/e2e/skillduel.spec.ts": {
+    "mtime": 1798029958.810155,
+    "seen": 1798030186.3194351,
+    "ast_hash": "0546f14f4a3d1ac14317a06c6bb64082",
+    "semantic_hash": "0546f14f4a3d1ac14317a06c6bb64082"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/turbo.json": {
+    "mtime": 1798028802.9821773,
+    "seen": 1798030186.319436,
+    "ast_hash": "312c17288f8e97bbf1c7421eda3f1a8a",
+    "semantic_hash": "312c17288f8e97bbf1c7421eda3f1a8a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/PMO_STATUS.md": {
+    "mtime": 1798029820.3668694,
+    "seen": 1798030186.3194408,
+    "ast_hash": "3e7bc5da2a29d76e50324ac7256e5d4e",
+    "semantic_hash": "3e7bc5da2a29d76e50324ac7256e5d4e"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/assets/forensics/case-01.svg": {
+    "mtime": 1798029130.5342245,
+    "seen": 1798030186.3194802,
+    "ast_hash": "fe40773ad9848963be6301a5dc2e4d8a",
+    "semantic_hash": "fe40773ad9848963be6301a5dc2e4d8a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/assets/forensics/case-02.svg": {
+    "mtime": 1798029130.59116,
+    "seen": 1798030186.3194811,
+    "ast_hash": "dee15dc51232c8ee6b60567141916858",
+    "semantic_hash": "dee15dc51232c8ee6b60567141916858"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/assets/forensics/case-03.svg": {
+    "mtime": 1798029130.6300473,
+    "seen": 1798030186.319482,
+    "ast_hash": "14d9cde895b4927a5b6b4a6c88c47499",
+    "semantic_hash": "14d9cde895b4927a5b6b4a6c88c47499"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/assets/forensics/case-04.svg": {
+    "mtime": 1798029130.6727138,
+    "seen": 1798030186.3194828,
+    "ast_hash": "29467860f12be64ad449a6baf109b9f3",
+    "semantic_hash": "29467860f12be64ad449a6baf109b9f3"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/assets/forensics/case-05.svg": {
+    "mtime": 1798029130.7304063,
+    "seen": 1798030186.319484,
+    "ast_hash": "28ae2654ec356205d866021f6f524d3c",
+    "semantic_hash": "28ae2654ec356205d866021f6f524d3c"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/assets/forensics/photo-cafe-ai.jpg": {
+    "mtime": 1798029027.7861094,
+    "seen": 1798030186.319485,
+    "ast_hash": "a834dca91661fb70b7918293e7be7fa7",
+    "semantic_hash": "a834dca91661fb70b7918293e7be7fa7"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/assets/forensics/photo-tokyo-real.jpg": {
+    "mtime": 1798029027.7099466,
+    "seen": 1798030186.319485,
+    "ast_hash": "89d662d184da14368823c87eadbdf6ba",
+    "semantic_hash": "89d662d184da14368823c87eadbdf6ba"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/brand/logo-mark-dark.svg": {
+    "mtime": 1798028927.2133882,
+    "seen": 1798030186.319486,
+    "ast_hash": "536a2ccf85b067945584e0eb58a11b5a",
+    "semantic_hash": "536a2ccf85b067945584e0eb58a11b5a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/apps/web/public/brand/logo-mark.svg": {
+    "mtime": 1798028927.21142,
+    "seen": 1798030186.319487,
+    "ast_hash": "9398d68f1a9f73a67d72fe50826bfa27",
+    "semantic_hash": "9398d68f1a9f73a67d72fe50826bfa27"
   }
 }

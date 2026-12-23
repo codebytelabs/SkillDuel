@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SkillDuel Design Tokens - "Swiss Chrono-Lab Telemetry"
+   Synced from docs/tokens.css
+   Dual-Surface System:
+     - Daylight Concrete (:root / [data-surface="concrete"]) -> Landing, Receipts, B2B Talent Radar
+     - Anodized Graphite ([data-surface="graphite"])        -> Live 180s Duels, Code/SQL Sandboxes
+   Every foreground/background pair verified >= 4.5:1 WCAG AA (normal text).
+   ========================================================================== */
+
+:root,
+[data-surface="concrete"] {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --sd-bg: #F3F3EF;
+  --sd-surface: #FFFFFF;
+  --sd-surface-sunk: #E7E7E1;
+  --sd-border: #D2D2CA;
+  --sd-border-strong: #111214;
+
+  /* Typography Ink */
+  --sd-ink: #111214;
+  --sd-ink-muted: #4B4F58;
+  --sd-ink-subtle: #666B75;
+
+  /* Brand & Semantic Accents */
+  --sd-accent: #FF4D00;
+  --sd-accent-ink: #111214;
+  --sd-accent-text: #CC3D00;
+  --sd-verified: #0B7A55;
+  --sd-champion: #8F6812;
+  --sd-danger: #C62828;
+
+  /* Typography Families (wired to next/font/google zero-CLS variables) */
+  --sd-font-display: var(--font-bricolage-grotesque), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-body: var(--font-ibm-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing Scale (4px base grid) */
+  --sd-radius-xs: 2px;
+  --sd-radius-sm: 4px;
+  --sd-radius-md: 8px;
+  --sd-radius-lg: 12px;
+  --sd-radius-pill: 9999px;
+
+  /* Motion (Exponential ease-out, zero bouncy fluff) */
+  --sd-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sd-dur-fast: 120ms;
+  --sd-dur-base: 220ms;
+  --sd-dur-settle: 420ms;
+}
+
+[data-surface="graphite"] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --sd-bg: #111215;
+  --sd-surface: #181A20;
+  --sd-surface-sunk: #0B0C0E;
+  --sd-border: #2A2D36;
+  --sd-border-strong: #F3F3EF;
+
+  /* Typography Ink */
+  --sd-ink: #F3F3EF;
+  --sd-ink-muted: #A0A5B1;
+  --sd-ink-subtle: #787E8C;
+
+  /* Brand & Semantic Accents */
+  --sd-accent: #FF4D00;
+  --sd-accent-ink: #111214;
+  --sd-accent-text: #FF5E1A;
+  --sd-verified: #14C58A;
+  --sd-champion: #E0B145;
+  --sd-danger: #FF5C5C;
+}
+
+html,
+body {
+  background: var(--sd-bg);
+  color: var(--sd-ink);
+  font-family: var(--sd-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Browser surface theming */
+::selection {
+  background: var(--sd-accent);
+  color: var(--sd-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sd-accent-text);
+  outline-offset: 2px;
+}
+
+.sd-tabular {
+  font-family: var(--sd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

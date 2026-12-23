@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Case 05: Hardware Dial Macro Plate evidence frame">
+  <rect width="960" height="600" fill="#0E1014"/>
+  <rect x="24" y="24" width="912" height="552" fill="#13161C" stroke="#2B303B" stroke-width="1"/>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="#2B303B" stroke-width="1"/>
+  <text x="44" y="49" fill="#A0A5B1" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.4">EVIDENCE PLATE // 05-E</text>
+  <text x="916" y="49" text-anchor="end" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.2">MACRO PLATE  60-DIV ROTARY ENCODER</text>
+
+  <!-- Anodized brushed aluminum mounting plate -->
+  <rect x="132" y="88" width="696" height="436" rx="8" fill="#1B1F27" stroke="#39404F" stroke-width="1.5"/>
+  <!-- Corner hex bolts -->
+  <g fill="#2A303C" stroke="#535C6E" stroke-width="1.2">
+    <circle cx="164" cy="120" r="10"/><circle cx="796" cy="120" r="10"/>
+    <circle cx="164" cy="492" r="10"/><circle cx="796" cy="492" r="10"/>
+  </g>
+  <g fill="#111319">
+    <polygon points="164,114 169,117 169,123 164,126 159,123 159,117"/>
+    <polygon points="796,114 801,117 801,123 796,126 791,123 791,117"/>
+    <polygon points="164,486 169,489 169,495 164,498 159,495 159,489"/>
+    <polygon points="796,486 801,489 801,495 796,498 791,495 791,489"/>
+  </g>
+
+  <!-- Outer dial recessed collar -->
+  <circle cx="480" cy="306" r="184" fill="#101216" stroke="#353B49" stroke-width="2"/>
+  <circle cx="480" cy="306" r="170" fill="#171A21" stroke="#2D3340" stroke-width="1"/>
+
+  <!-- Precision uniform 60-division radial tick ruler (every 6 deg) -->
+  <g stroke="#B8BDC7" stroke-linecap="butt">
+    <!-- Major 10-unit ticks (every 60 deg) -->
+    <line x1="480" y1="142" x2="480" y2="162" stroke-width="2.4" transform="rotate(0 480 306)"/>
+    <line x1="480" y1="142" x2="480" y2="162" stroke-width="2.4" transform="rotate(60 480 306)"/>
+    <line x1="480" y1="142" x2="480" y2="162" stroke-width="2.4" transform="rotate(120 480 306)"/>
+    <line x1="480" y1="142" x2="480" y2="162" stroke-width="2.4" transform="rotate(180 480 306)"/>
+    <line x1="480" y1="142" x2="480" y2="162" stroke-width="2.4" transform="rotate(240 480 306)"/>
+    <line x1="480" y1="142" x2="480" y2="162" stroke-width="2.4" transform="rotate(300 480 306)"/>
+    <!-- Mid ticks (every 30 deg offset) -->
+    <line x1="480" y1="146" x2="480" y2="162" stroke-width="1.6" transform="rotate(30 480 306)"/>
+    <line x1="480" y1="146" x2="480" y2="162" stroke-width="1.6" transform="rotate(90 480 306)"/>
+    <line x1="480" y1="146" x2="480" y2="162" stroke-width="1.6" transform="rotate(150 480 306)"/>
+    <line x1="480" y1="146" x2="480" y2="162" stroke-width="1.6" transform="rotate(210 480 306)"/>
+    <line x1="480" y1="146" x2="480" y2="162" stroke-width="1.6" transform="rotate(270 480 306)"/>
+    <line x1="480" y1="146" x2="480" y2="162" stroke-width="1.6" transform="rotate(330 480 306)"/>
+    <!-- Minor uniform ticks -->
+    <g stroke="#7A8190" stroke-width="1">
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(6 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(12 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(18 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(24 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(36 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(42 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(48 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(54 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(66 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(72 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(78 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(84 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(96 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(102 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(108 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(114 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(126 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(132 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(138 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(144 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(156 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(162 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(168 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(174 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(186 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(192 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(198 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(204 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(216 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(222 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(228 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(234 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(246 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(252 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(258 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(264 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(276 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(282 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(288 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(294 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(306 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(312 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(318 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(324 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(336 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(342 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(348 480 306)"/>
+      <line x1="480" y1="150" x2="480" y2="162" transform="rotate(354 480 306)"/>
+    </g>
+  </g>
+
+  <!-- Crisp engraved numerals -->
+  <g fill="#D7DAE0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" text-anchor="middle">
+    <text x="480" y="132">00</text>
+    <text x="633" y="220">10</text>
+    <text x="633" y="400">20</text>
+    <text x="480" y="489">30</text>
+    <text x="327" y="400">40</text>
+    <text x="327" y="220">50</text>
+  </g>
+
+  <!-- Knurled inner dial cap -->
+  <circle cx="480" cy="306" r="108" fill="#232730" stroke="#4D5566" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="480" cy="306" r="96" fill="#181B22" stroke="#363D4B" stroke-width="1.5"/>
+  <circle cx="480" cy="306" r="68" fill="#14171D" stroke="#282D38" stroke-width="1"/>
+
+  <!-- Natural slight anodized wear & micro-dust specks near left dial collar (x=365, y=306) -->
+  <g fill="#8B919F">
+    <circle cx="364" cy="296" r="1.2" fill-opacity="0.7"/>
+    <circle cx="358" cy="312" r="0.9" fill-opacity="0.55"/>
+    <circle cx="371" cy="304" r="1.1" fill-opacity="0.65"/>
+    <circle cx="366" cy="319" r="0.8" fill-opacity="0.5"/>
+    <circle cx="374" cy="289" r="0.7" fill-opacity="0.45"/>
+    <circle cx="352" cy="301" r="1.0" fill-opacity="0.4"/>
+  </g>
+
+  <!-- Indicator notch pointing to 04 -->
+  <line x1="480" y1="226" x2="480" y2="256" stroke="#FF4D00" stroke-width="3" stroke-linecap="round" transform="rotate(24 480 306)"/>
+
+  <!-- Stamped plate typography -->
+  <text x="480" y="302" text-anchor="middle" fill="#A0A5B1" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.6">ENCODER</text>
+  <text x="480" y="320" text-anchor="middle" fill="#6F7685" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">PITCH 6.0 DEG</text>
+
+  <!-- Corner brackets -->
+  <g stroke="#FF4D00" stroke-width="1.5" fill="none">
+    <path d="M 38 96 L 38 82 L 52 82"/>
+    <path d="M 922 96 L 922 82 L 908 82"/>
+    <path d="M 38 528 L 38 542 L 52 542"/>
+    <path d="M 922 528 L 922 542 L 908 542"/>
+  </g>
+
+  <line x1="24" y1="548" x2="936" y2="548" stroke="#2B303B" stroke-width="1"/>
+  <text x="44" y="566" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">FIXTURE: CASE-05  |  CHECK: RADIAL TICK PITCH &amp; COLLAR WEAR  |  DIV: 60</text>
+  <text x="916" y="566" text-anchor="end" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">RES: 960x600</text>
+</svg>

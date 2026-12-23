@@ -1,0 +1,23 @@
+{
+  "name": "skillduel",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:local:setup": "node scripts/dev-bootstrap.mjs",
+    "db:push": "pnpm --filter @skillduel/db push",
+    "db:seed": "pnpm --filter @skillduel/db seed",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}

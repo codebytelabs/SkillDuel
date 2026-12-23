@@ -1,0 +1,49 @@
+{
+  "name": "@skillduel/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:forensics": "vitest run src/app/api/forensics",
+    "test:og": "vitest run src/app/api/og",
+    "test:b2b": "vitest run src/app/api/b2b"
+  },
+  "dependencies": {
+    "@skillduel/anticheat": "workspace:*",
+    "@skillduel/auth": "workspace:*",
+    "@skillduel/db": "workspace:*",
+    "@skillduel/rating": "workspace:*",
+    "@skillduel/receipts": "workspace:*",
+    "@skillduel/sandbox-wasm": "workspace:*",
+    "@skillduel/shared": "workspace:*",
+    "@skillduel/verifier": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2",
+    "colyseus.js": "^0.16.17",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "rrweb": "^2.0.0-alpha.4",
+    "rrweb-player": "^1.0.0-alpha.4",
+    "satori": "^0.12.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/postcss": "^4.1.6",
+    "@types/node": "^22.15.3",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "tailwindcss": "^4.1.6",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

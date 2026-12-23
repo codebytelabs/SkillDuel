@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Case 02: Concrete Stair Shadow Study evidence frame">
+  <rect width="960" height="600" fill="#101216"/>
+  <rect x="24" y="24" width="912" height="552" fill="#15181E" stroke="#2B303B" stroke-width="1"/>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="#2B303B" stroke-width="1"/>
+  <text x="44" y="49" fill="#A0A5B1" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.4">EVIDENCE PLATE // 02-B</text>
+  <text x="916" y="49" text-anchor="end" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.2">ARCHITECTURAL SHADOW STUDY  AZIMUTH 218 DEG</text>
+
+  <!-- Daylight architectural viewport frame (high-contrast monochrome concrete) -->
+  <rect x="64" y="88" width="832" height="440" fill="#D9D9D3" stroke="#2F343E" stroke-width="1"/>
+
+  <!-- Back wall panel joints -->
+  <rect x="64" y="88" width="832" height="220" fill="#CACAC3"/>
+  <g stroke="#B4B4AC" stroke-width="1">
+    <line x1="202" y1="88" x2="202" y2="308"/>
+    <line x1="340" y1="88" x2="340" y2="308"/>
+    <line x1="478" y1="88" x2="478" y2="308"/>
+    <line x1="616" y1="88" x2="616" y2="308"/>
+    <line x1="754" y1="88" x2="754" y2="308"/>
+    <line x1="64" y1="198" x2="896" y2="198"/>
+  </g>
+  <!-- Form-tie pin holes in cast concrete wall -->
+  <g fill="#8F9089">
+    <circle cx="133" cy="142" r="2.2"/><circle cx="271" cy="142" r="2.2"/>
+    <circle cx="409" cy="142" r="2.2"/><circle cx="547" cy="142" r="2.2"/>
+    <circle cx="685" cy="142" r="2.2"/><circle cx="823" cy="142" r="2.2"/>
+    <circle cx="133" cy="252" r="2.2"/><circle cx="271" cy="252" r="2.2"/>
+    <circle cx="409" cy="252" r="2.2"/><circle cx="547" cy="252" r="2.2"/>
+    <circle cx="685" cy="252" r="2.2"/><circle cx="823" cy="252" r="2.2"/>
+  </g>
+
+  <!-- Consistent cast concrete stair flights (dx=56, dy=32 per step) -->
+  <!-- Sun vector: from upper-left to lower-right, uniform dx=48, dy=32 shadow throw -->
+  <!-- Step 1 (Top landing) -->
+  <polygon points="150,240 430,240 430,272 150,272" fill="#8C8D86"/>
+  <polygon points="150,240 430,240 462,216 182,216" fill="#ECECE6"/>
+  <polygon points="430,240 462,216 462,248 430,272" fill="#71726C"/>
+  <!-- Cast shadow from handrail post onto top landing -->
+  <polygon points="228,232 232,232 280,216 276,216" fill="#5D5F5A" fill-opacity="0.55"/>
+
+  <!-- Step 2 -->
+  <polygon points="198,272 478,272 478,304 198,304" fill="#888982"/>
+  <polygon points="198,272 478,272 430,272 150,272" fill="#E3E3DC"/>
+  <polygon points="478,272 526,248 526,280 478,304" fill="#6E6F69"/>
+  <!-- Consistent step overhang shadow -->
+  <polygon points="198,272 478,272 478,278 198,278" fill="#555650" fill-opacity="0.45"/>
+
+  <!-- Step 3 (Artifact focus zone around x=432, y=348) -->
+  <polygon points="246,304 526,304 526,336 246,336" fill="#85867F"/>
+  <polygon points="246,304 526,304 478,304 198,304" fill="#E4E4DD"/>
+  <polygon points="526,304 574,280 574,312 526,336" fill="#6B6C66"/>
+  <polygon points="246,304 526,304 526,310 246,310" fill="#555650" fill-opacity="0.45"/>
+
+  <!-- Step 4 -->
+  <polygon points="294,336 574,336 574,368 294,368" fill="#83847D"/>
+  <polygon points="294,336 574,336 526,336 246,336" fill="#E5E5DE"/>
+  <polygon points="574,336 622,312 622,344 574,368" fill="#696A64"/>
+  <polygon points="294,336 574,336 574,342 294,342" fill="#555650" fill-opacity="0.45"/>
+
+  <!-- Step 5 -->
+  <polygon points="342,368 622,368 622,400 342,400" fill="#80817A"/>
+  <polygon points="342,368 622,368 574,368 294,368" fill="#E6E6DF"/>
+  <polygon points="622,368 670,344 670,376 622,400" fill="#676862"/>
+  <polygon points="342,368 622,368 622,374 342,374" fill="#555650" fill-opacity="0.45"/>
+
+  <!-- Step 6 -->
+  <polygon points="390,400 670,400 670,432 390,432" fill="#7D7E77"/>
+  <polygon points="390,400 670,400 622,400 342,400" fill="#E7E7E0"/>
+  <polygon points="670,400 718,376 718,408 670,432" fill="#656660"/>
+  <polygon points="390,400 670,400 670,406 390,406" fill="#555650" fill-opacity="0.45"/>
+
+  <!-- Lower apron floor + exact single-vector cast stair shadow -->
+  <rect x="64" y="432" width="832" height="96" fill="#C2C2BA"/>
+  <polygon points="670,432 718,408 852,456 792,482" fill="#545650" fill-opacity="0.34"/>
+  <!-- Floor expansion joints -->
+  <g stroke="#A6A69E" stroke-width="1">
+    <line x1="202" y1="432" x2="202" y2="528"/>
+    <line x1="390" y1="432" x2="390" y2="528"/>
+    <line x1="670" y1="432" x2="670" y2="528"/>
+  </g>
+
+  <!-- Crisp shadow projection from vertical handrail posts (exact slope 3/2) -->
+  <g fill="#4F504B" fill-opacity="0.42">
+    <polygon points="222,238 228,238 282,274 276,274"/>
+    <polygon points="366,334 372,334 426,370 420,370"/>
+    <polygon points="510,430 516,430 570,466 564,466"/>
+  </g>
+
+  <!-- Steel tubular handrail -->
+  <g stroke="#24272D" stroke-width="5" stroke-linecap="round" fill="none">
+    <line x1="225" y1="238" x2="225" y2="162"/>
+    <line x1="369" y1="334" x2="369" y2="258"/>
+    <line x1="513" y1="430" x2="513" y2="354"/>
+    <line x1="196" y1="143" x2="544" y2="375"/>
+  </g>
+  <g stroke="#3F444E" stroke-width="2" stroke-linecap="round" fill="none">
+    <line x1="196" y1="142" x2="544" y2="374"/>
+  </g>
+  <!-- Handrail base flanges -->
+  <g fill="#2C3037">
+    <rect x="217" y="236" width="16" height="4"/>
+    <rect x="361" y="332" width="16" height="4"/>
+    <rect x="505" y="428" width="16" height="4"/>
+  </g>
+
+  <!-- Fine calibration angle marker (neutral UI graphic) -->
+  <g stroke="#111214" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="140" y1="108" x2="320" y2="228"/>
+  </g>
+  <text x="148" y="106" fill="#3B3E46" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">SUN VEC 33.7 DEG</text>
+
+  <!-- Corner brackets -->
+  <g stroke="#FF4D00" stroke-width="1.5" fill="none">
+    <path d="M 38 96 L 38 82 L 52 82"/>
+    <path d="M 922 96 L 922 82 L 908 82"/>
+    <path d="M 38 528 L 38 542 L 52 542"/>
+    <path d="M 922 528 L 922 542 L 908 542"/>
+  </g>
+
+  <line x1="24" y1="548" x2="936" y2="548" stroke="#2B303B" stroke-width="1"/>
+  <text x="44" y="566" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">FIXTURE: CASE-02  |  CHECK: SHADOW CONVERGENCE &amp; RISER GEOMETRY  |  RES: 960x600</text>
+  <text x="916" y="566" text-anchor="end" fill="#787E8C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">RISER: 32.0PX UNIFORM</text>
+</svg>
