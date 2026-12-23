@@ -16,3 +16,6 @@ brag-output/composition/.hyperframes/
 
 # Generated PGlite WASM assets copied during web prebuild
 apps/web/src/app/api/sandbox/sql/pglite/
+
+# Local video render working directory (production media lives in apps/web/public/media/)
+brag-output/

@@ -22,13 +22,13 @@ Live 1v1 competitive skill battles in browser WASM (`skillduel.xyz`) with an 8-s
 
 ---
 
-## 25-Second Launch Video Showcase
+## 25-Second Product Demo Video
 
-[![SkillDuel 25s Launch Video](brag-output/brag.jpg)](brag-output/brag.mp4)
+[![SkillDuel 25s Product Demo](apps/web/public/media/skillduel-demo-poster.jpg)](apps/web/public/media/skillduel-demo.mp4)
 
-> *GitHub READMEs do not play relative local `<video>` tags inline, so clicking the poster above opens the MP4 directly in GitHub's video viewer.*
+> *Click the poster above to play the 25-second product tour in GitHub's video viewer, or watch it live on [skillduel.xyz](https://skillduel.xyz).*
 >
-> **Direct Video Files:** [`brag-output/brag.mp4`](brag-output/brag.mp4) | [`apps/web/public/media/skillduel-brag.mp4`](apps/web/public/media/skillduel-brag.mp4) | Poster: [`brag-output/brag.jpg`](brag-output/brag.jpg)
+> **Demo Media:** [`skillduel-demo.mp4`](apps/web/public/media/skillduel-demo.mp4) | Poster: [`skillduel-demo-poster.jpg`](apps/web/public/media/skillduel-demo-poster.jpg)
 
 ---
 
@@ -78,7 +78,7 @@ Top-performing players can opt in from `/settings` to appear pseudonymously in *
 | **Rating Engine** | `packages/rating` | `openskill` (Weng-Lin Bayesian) | `(mu, sigma)` rating updates mapped to Display Elo and Bronze-to-Champion divisions |
 | **Anti-Cheat** | `packages/anticheat` | `rrweb`, DOM/timing analyzers | Computes Integrity Score (`0.0` to `1.0`) from telemetry, blurs, and paste bursts |
 | **Receipts** | `packages/receipts` | `Ed25519` (RFC 8032) + preview flag | Immutable Match Proof Receipt signing and public-key verification |
-| **Auth** | `packages/auth` | Better Auth 1.2 | Self-hosted sessions, roles, and local demo auth endpoints |
+| **Auth** | `packages/auth` & `apps/web/src/lib/supabase` | Supabase Auth (`@supabase/ssr`) + Better Auth | Production email/password & Magic Link sessions with `public.users` sync and local test fallback |
 | **Shared Types** | `packages/shared` | TypeScript, Zod | Canonical domain contracts and schemas shared across apps/packages |
 | **Rank Cards** | `apps/web/src/app/api/og` | Vercel Satori, `@resvg/resvg-js`, `qrcode` | Dynamic `1200x630` PNG Rank Cards rendered server-side |
 | **Local Infra** | `docker-compose.yml` | Postgres 16 + Redis 7 + `.local-r2/` | Zero external cloud dependency for full local development and testing |
@@ -110,7 +110,7 @@ Build the web app before running the full local release gate (`pnpm --filter @sk
 
 | Command | Scope | What It Verifies |
 | :--- | :--- | :--- |
-| `node scripts/verify-local-mvp.mjs` | Full local MVP gate | Postgres/Redis health, `unslop-anything` web audit, zero em-dashes, governance checks, SSR leak checks, PGlite SQL execution, tamper/paste-burst settlement, Ed25519 receipt page, `1200x630` Satori PNG (<200ms warm), and `/scout` opt-in privacy |
+| `node scripts/verify-local-mvp.mjs` | Full local MVP gate | Postgres/Redis health, static accessibility and UI craft checks, governance checks, SSR leak checks, PGlite SQL execution, tamper/paste-burst settlement, Ed25519 receipt page, `1200x630` Satori PNG (<200ms warm), and `/scout` opt-in privacy |
 | `node scripts/uat-validation.mjs` | End-to-end UAT (`UAT-01` to `UAT-06`) | Live full-stack user flows across web (`:3000`), realtime (`:2567`), Postgres, Redis, and `.local-r2/` with full cleanup |
 | `pnpm --filter @skillduel/web test:og` | Rank Card renderer tests | Satori PNG rendering, dimensions, headers, and receipt metadata |
 | `pnpm --filter @skillduel/web test:b2b` | SkillDuel Scout API tests | Opt-in privacy enforcement, double-opt-in Scout Intros, and zero-charge LOI flow |
@@ -118,7 +118,7 @@ Build the web app before running the full local release gate (`pnpm --filter @sk
 | `pnpm typecheck` | Monorepo | Strict TypeScript checks across all apps and packages |
 | `pnpm test` | Monorepo | Vitest unit and integration test suites via Turborepo |
 | `node scripts/verify-repo.mjs paper` | Governance | Master Paper structure, Mermaid diagrams, OSS refs, and zero em-dashes |
-| `node scripts/verify-repo.mjs scaffold` | Governance | Required docs, ADRs, and `.scratch/v1-mvp/` issue integrity |
+| `node scripts/verify-repo.mjs scaffold` | Governance | Required docs, ADRs, and repository structure integrity |
 
 ---
 
@@ -132,7 +132,6 @@ Build the web app before running the full local release gate (`pnpm --filter @sk
 | [`DESIGN.md`](DESIGN.md) | UI/UX design system, viewport layouts, component specs, and WCAG 2.1 AA floor |
 | [`GLOSSARY.md`](GLOSSARY.md) | Canonical domain terminology (Arena, Duel, Stage, Verified Ghost, Scout Intro, etc.) |
 | [`docs/adr/`](docs/adr/) | Architecture Decision Records ([0001 WASM Sandboxing](docs/adr/0001-browser-wasm-first-sandboxing.md), [0002 Colyseus & OpenSkill](docs/adr/0002-colyseus-realtime-and-openskill.md), [0003 Anti-Cheat & Receipts](docs/adr/0003-anti-cheat-telemetry-and-signed-receipts.md)) |
-| [`docs/BURST_SPRINT_PLAN.md`](docs/BURST_SPRINT_PLAN.md) | Local-first V1 MVP burst execution plan and acceptance criteria |
 | [`SECURITY.md`](SECURITY.md) | Responsible disclosure policy (`security@skillduel.xyz`) and security invariants |
 | [`NOTICE`](NOTICE) | Proprietary trademark notices and third-party open-source attributions |
 
@@ -142,7 +141,7 @@ Build the web app before running the full local release gate (`pnpm --filter @sk
 
 **Copyright (c) 2026 Vishnu M / Codebyte Labs (`codebytelabs.com`). All Rights Reserved.**
 
-This repository and all source code, schemas, design assets, brand marks, media (including `brag-output/brag.mp4` and `brag-output/brag.jpg`), and documentation are **strictly proprietary and confidential**. Without express prior written permission from Vishnu M / Codebyte Labs, you may **not** copy, clone, reproduce, modify, create derivative works from, redistribute, sublicense, reverse engineer, publicly display, train AI/ML models on, or use any part of this repository commercially or non-commercially.
+This repository and all source code, schemas, design assets, brand marks, media (including `apps/web/public/media/skillduel-demo.mp4` and `apps/web/public/media/skillduel-demo-poster.jpg`), and documentation are **strictly proprietary and confidential**. Without express prior written permission from Vishnu M / Codebyte Labs, you may **not** copy, clone, reproduce, modify, create derivative works from, redistribute, sublicense, reverse engineer, publicly display, train AI/ML models on, or use any part of this repository commercially or non-commercially.
 
 Third-party open-source dependencies listed in workspace `package.json` manifests and [`NOTICE`](NOTICE) remain governed by their respective permissive open-source licenses (MIT, Apache-2.0, MPL-2.0).
 

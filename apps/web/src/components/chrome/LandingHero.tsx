@@ -11,7 +11,7 @@ import {
   ScanEye,
 } from "lucide-react";
 import type { ArenaSlug } from "@skillduel/shared/domain";
-import { BragHeroStage, type StageMode } from "./BragHeroStage";
+import { HeroDemoStage, type StageMode } from "./HeroDemoStage";
 
 interface ArenaOption {
   slug: ArenaSlug;
@@ -212,7 +212,7 @@ export function LandingHero() {
 
           {/* Right 7 Columns: Soft Rounded Stage (Video + Embedded Dark IDE Preview) */}
           <div className="lg:col-span-7">
-            <BragHeroStage
+            <HeroDemoStage
               activeArena={selectedArena}
               stageMode={stageMode}
               onStageModeChange={setStageMode}

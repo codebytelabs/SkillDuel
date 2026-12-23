@@ -7,7 +7,7 @@ import { LiveArenaPreview } from "./LiveArenaPreview";
 
 export type StageMode = "video" | "preview";
 
-interface BragHeroStageProps {
+interface HeroDemoStageProps {
   activeArena: ArenaSlug;
   stageMode: StageMode;
   onStageModeChange: (mode: StageMode) => void;
@@ -37,11 +37,11 @@ const ARENA_META: Record<
   },
 };
 
-export function BragHeroStage({
+export function HeroDemoStage({
   activeArena,
   stageMode,
   onStageModeChange,
-}: BragHeroStageProps) {
+}: HeroDemoStageProps) {
   const [videoFailed, setVideoFailed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
@@ -232,8 +232,8 @@ export function BragHeroStage({
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[var(--sd-ide-border)] bg-[var(--sd-ide-bg)]">
             <video
               ref={videoRef}
-              src="/media/skillduel-brag.mp4"
-              poster="/media/skillduel-brag-poster.jpg"
+              src="/media/skillduel-demo.mp4"
+              poster="/media/skillduel-demo-poster.jpg"
               playsInline
               muted={!isAudible}
               autoPlay
