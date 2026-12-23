@@ -202,5 +202,77 @@
     "seen": 1798027531.6487622,
     "ast_hash": "6732d2370ef4e84299b30746b70956ca",
     "semantic_hash": "6732d2370ef4e84299b30746b70956ca"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/GATES.md": {
+    "mtime": 1798028375.8735619,
+    "seen": 1798028376.316302,
+    "ast_hash": "c9479dc8966fc112acafbacf07154ef1",
+    "semantic_hash": "c9479dc8966fc112acafbacf07154ef1"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/01-monorepo-local-db-and-tokens.md": {
+    "mtime": 1798028314.4289446,
+    "seen": 1798028376.316303,
+    "ast_hash": "a6aa8f30fcafab0954a5ec9f30dcd23f",
+    "semantic_hash": "a6aa8f30fcafab0954a5ec9f30dcd23f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/02-colyseus-matchmaker-and-ghost-engine.md": {
+    "mtime": 1798028314.4650927,
+    "seen": 1798028376.316304,
+    "ast_hash": "19cf2d587f2992e650ed5a3b39ffe63b",
+    "semantic_hash": "19cf2d587f2992e650ed5a3b39ffe63b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/03-wasm-sandbox-pglite-and-bughunt.md": {
+    "mtime": 1798028314.4988697,
+    "seen": 1798028376.316305,
+    "ast_hash": "7297464eaa343c86f070c367a0ca45b5",
+    "semantic_hash": "7297464eaa343c86f070c367a0ca45b5"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/04-landing-hero-and-arena-shell-ui.md": {
+    "mtime": 1798028375.9501536,
+    "seen": 1798028376.3163059,
+    "ast_hash": "41f5abe9891f1f6a16129066a8c32b8f",
+    "semantic_hash": "41f5abe9891f1f6a16129066a8c32b8f"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/05-ai-vs-real-visual-arena.md": {
+    "mtime": 1798028314.5673347,
+    "seen": 1798028376.3163068,
+    "ast_hash": "c76750c8736e7b149669ea7bad5fd43d",
+    "semantic_hash": "c76750c8736e7b149669ea7bad5fd43d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/06-anticheat-rrweb-and-openskill-rating.md": {
+    "mtime": 1798028347.6325252,
+    "seen": 1798028376.316308,
+    "ast_hash": "f93dfe35b39a8e4ff947d20dbee26626",
+    "semantic_hash": "f93dfe35b39a8e4ff947d20dbee26626"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/07-ed25519-receipts-and-satori-rank-card.md": {
+    "mtime": 1798028347.674232,
+    "seen": 1798028376.316309,
+    "ast_hash": "e4c24c63b98aa5774d4d86dae847d886",
+    "semantic_hash": "e4c24c63b98aa5774d4d86dae847d886"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/08-better-auth-b2b-radar-and-skill-reels.md": {
+    "mtime": 1798028347.712609,
+    "seen": 1798028376.31631,
+    "ast_hash": "a440400604db554cd166a1d5e711d517",
+    "semantic_hash": "a440400604db554cd166a1d5e711d517"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/issues/09-local-e2e-qa-unslop-and-perf-gate.md": {
+    "mtime": 1798028347.7461088,
+    "seen": 1798028376.3163111,
+    "ast_hash": "6aadc179c9dd8c3af0f5e3644290044b",
+    "semantic_hash": "6aadc179c9dd8c3af0f5e3644290044b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp-burst/spec.md": {
+    "mtime": 1798028288.7251441,
+    "seen": 1798028376.316312,
+    "ast_hash": "d2209246b581f9123b509ff7ca3661e8",
+    "semantic_hash": "d2209246b581f9123b509ff7ca3661e8"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/BURST_SPRINT_PLAN.md": {
+    "mtime": 1798028288.686527,
+    "seen": 1798028376.316326,
+    "ast_hash": "b71ae34e57f294e08b98d0ca480cec5b",
+    "semantic_hash": "b71ae34e57f294e08b98d0ca480cec5b"
   }
 }
