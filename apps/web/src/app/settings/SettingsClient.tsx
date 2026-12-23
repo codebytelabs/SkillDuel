@@ -60,6 +60,40 @@ interface ScoutIntroItem {
   createdAt: string;
 }
 
+function formatRoleLabel(role: string): string {
+  switch (role) {
+    case "recruiter":
+      return "Hiring Team";
+    case "admin":
+      return "Admin";
+    case "user":
+    case "player":
+      return "Player";
+    default:
+      return role
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+  }
+}
+
+function formatPlanLabel(planTier: string): string {
+  switch (planTier) {
+    case "b2b_starter":
+      return "Scout Starter";
+    case "b2b_growth":
+      return "Scout Growth";
+    case "pro":
+      return "Pro";
+    case "free":
+      return "Free";
+    default:
+      return planTier
+        .replace(/^b2b_/i, "scout_")
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+  }
+}
+
 export function SettingsClient() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<SessionUserClient | null>(null);
@@ -156,7 +190,7 @@ export function SettingsClient() {
     if (res.ok) {
       await loadAccountData();
     } else {
-      setAuthMessage({ kind: "error", text: "Could not switch local demo account." });
+      setAuthMessage({ kind: "error", text: "Could not switch test account." });
     }
   };
 
@@ -348,10 +382,10 @@ export function SettingsClient() {
             <div className="mt-3 flex flex-wrap items-center gap-2.5 text-sm">
               <span className="sd-tabular font-semibold text-[#1A1D24]">{user.email}</span>
               <span className="rounded-full border border-[#DDD6FE] bg-[#F3F0FF] px-3 py-0.5 text-xs font-bold text-[#5B21B6]">
-                Role: {user.role}
+                Role: {formatRoleLabel(user.role)}
               </span>
               <span className="rounded-full border border-[#BFDBFE] bg-[#EEF4FF] px-3 py-0.5 text-xs font-bold text-[#1E40AF]">
-                Plan: {user.planTier}
+                Plan: {formatPlanLabel(user.planTier)}
               </span>
             </div>
           ) : (
@@ -432,7 +466,7 @@ export function SettingsClient() {
                 type="submit"
                 className="h-10 rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] text-sm font-bold text-[#111214] transition-[transform,background-color] duration-150 hover:bg-[#E84D20] active:translate-y-[1px]"
               >
-                {authMode === "sign-in" ? "Sign In with Better Auth" : "Create Account"}
+                {authMode === "sign-in" ? "Sign In" : "Create Account"}
               </button>
             </form>
           )}
@@ -440,7 +474,7 @@ export function SettingsClient() {
           {demoEnabled && demoAccounts.length > 0 ? (
             <div className="mt-6 border-t border-[#ECE9E2] pt-4">
               <p className="text-xs font-bold text-[#525866]">
-                Local Dev Quick-Switch
+                Local Test Accounts
                 {passwordHint ? (
                   <span className="sd-tabular ml-2 font-normal text-[#606776]">
                     (password: {passwordHint})
@@ -515,7 +549,7 @@ export function SettingsClient() {
                     <span>Open to Verified Scout Intros</span>
                   </div>
                   <p className="mt-1 text-xs text-[#525866]">
-                    Defaults to off. When enabled, verified B2B Scout orgs can inspect your pseudonym and 30-second Skill Reels. Your email and name stay hidden until you accept an intro.
+                    Defaults to off. When enabled, verified hiring teams can inspect your pseudonym and 30-second Skill Reels. Your email and name stay hidden until you accept an intro.
                   </p>
                 </div>
                 <button

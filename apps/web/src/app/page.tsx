@@ -314,7 +314,7 @@ export default function HomePage() {
         {/* Section 4: Soft Lavender Mist SkillDuel Scout Band */}
         <section
           data-surface="concrete"
-          aria-labelledby="b2b-bridge-heading"
+          aria-labelledby="scout-bridge-heading"
           className="bg-[var(--sd-bg)] text-[var(--sd-ink)]"
         >
           <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
@@ -322,7 +322,7 @@ export default function HomePage() {
               <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                 <div className="max-w-[60ch]">
                   <h2
-                    id="b2b-bridge-heading"
+                    id="scout-bridge-heading"
                     className="text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--sd-ink)]"
                     style={{ fontFamily: "var(--sd-font-display)" }}
                   >
@@ -360,7 +360,7 @@ export default function HomePage() {
                     Pseudonymous Scout Preview
                   </span>
                   <span className="sd-tabular rounded-full border border-[var(--sd-lavender-border)] bg-white px-2.5 py-0.5 font-bold text-[var(--sd-ink-muted)]">
-                    Demo Profile Fixture
+                    Sample Opt-In Profile
                   </span>
                 </div>
 

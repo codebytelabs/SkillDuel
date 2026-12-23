@@ -210,7 +210,7 @@ export function DivisionShowcase() {
                     Calibration Slip
                   </span>
                   <span className="sd-tabular rounded-full bg-[var(--sd-butter-bg)] px-2.5 py-0.5 text-[0.6875rem] font-bold text-[var(--sd-butter-ink)]">
-                    Demo Fixture
+                    Sample Rank Card
                   </span>
                 </div>
 

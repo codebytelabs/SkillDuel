@@ -1,0 +1,75 @@
+SKILLDUEL PROPRIETARY & THIRD-PARTY ATTRIBUTION NOTICE
+======================================================
+
+Copyright (c) 2026 Vishnu M / Codebyte Labs (codebytelabs.com).
+All Rights Reserved.
+
+PROPRIETARY MARKS & INTELLECTUAL PROPERTY
+-----------------------------------------
+"SkillDuel", "skillduel.xyz", "SkillDuel Scout", the Caliper-Clash logo mark,
+"Codebyte Labs", all original source code, UI designs, media renders
+(including brag-output/brag.mp4 and brag-output/brag.jpg), puzzle datasets,
+specifications, and documentation in this repository are proprietary property
+of Vishnu M / Codebyte Labs and are protected by copyright, trademark, and
+trade secret laws. See LICENSE for strict terms prohibiting copying, cloning,
+redistribution, modification, derivative works, or commercial use.
+
+THIRD-PARTY OPEN-SOURCE BUILDING BLOCKS
+---------------------------------------
+The following open-source libraries, frameworks, and tools are used in this
+workspace (see package.json manifests and pnpm-lock.yaml for exact versions).
+Each remains governed by its own respective license:
+
+Core Runtime & Platform Dependencies
+- Colyseus (colyseus/colyseus) - MIT License
+  Real-time multiplayer WebSocket room server and client SDK (colyseus.js).
+- PGlite (electric-sql/pglite) - Apache-2.0 License
+  In-browser PostgreSQL compiled to WebAssembly for SQL Speedrun duels.
+- OpenSkill.js (philihp/openskill.js) - MIT License
+  Bayesian Weng-Lin rating engine for skill estimation and Elo mapping.
+- rrweb & rrweb-player (rrweb-io/rrweb) - MIT License
+  Scoped DOM telemetry capture and Skill Reel replay playback.
+- Better Auth (better-auth/better-auth) - MIT License
+  Self-hosted TypeScript authentication and organization management.
+- Vercel Satori (vercel/satori) - MPL-2.0 License
+  Programmatic JSX-to-SVG rendering for shareable Rank Cards.
+- Next.js (vercel/next.js) - MIT License
+  React full-stack application framework for apps/web.
+
+Supporting Workspace & Tooling Dependencies
+- React & React DOM - MIT License
+- Drizzle ORM & Drizzle Kit - Apache-2.0 License
+- Postgres.js (postgres) - Unlicense
+- ioredis - MIT License
+- Zod - MIT License
+- @resvg/resvg-js - MPL-2.0 License
+- qrcode - MIT License
+- lucide-react - ISC License
+- Tailwind CSS - MIT License
+- TypeScript - Apache-2.0 License
+- Turborepo - MIT License
+- Vitest - MIT License
+- Playwright - Apache-2.0 License
+- Express & cors & dotenv - MIT License
+
+Planned / Optional Architecture Components (Referenced in Docs)
+- DuckDB-Wasm (duckdb/duckdb-wasm) - MIT License
+- Pyodide (pyodide/pyodide) - MPL-2.0 License
+- E2B (e2b-dev/E2B) - Apache-2.0 License
+- Promptfoo (promptfoo/promptfoo) - MIT License
+- Nakama (heroiclabs/nakama) - Apache-2.0 License
+
+MEDIA, AUDIO & TYPOGRAPHY
+-------------------------
+- Sound Effects: Kenney SFX (https://kenney.nl) - Creative Commons Zero
+  1.0 Universal (CC0-1.0). Optional mechanical click, switch, and chime cues.
+- Typography: Outfit, Plus Jakarta Sans, and JetBrains Mono - SIL Open Font
+  License 1.1 (OFL-1.1).
+
+POST-QUANTUM PREVIEW DISCLOSURE
+-------------------------------
+Production Match Proof Receipts are authoritatively signed with standard
+Ed25519 (RFC 8032 / WebCrypto-compatible). Where Codebyte Labs' optional
+@zekko/pq-sdk hybrid ML-DSA-65 signature preview is enabled, the following
+disclosure applies: Developer Preview only; independent third-party
+cryptographic audit pending; not FIPS-validated.

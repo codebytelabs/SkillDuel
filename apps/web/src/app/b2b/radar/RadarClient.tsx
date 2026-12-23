@@ -153,19 +153,20 @@ export function RadarClient({
     text: string;
   } | null>(null);
 
-  // LOI modal state
-  const loiDialogRef = useRef<HTMLDialogElement | null>(null);
-  const [loiPlanTier, setLoiPlanTier] = useState<"b2b_starter" | "b2b_growth">("b2b_starter");
-  const [loiCompany, setLoiCompany] = useState(initialOrg?.name ?? "");
-  const [loiEmail, setLoiEmail] = useState("");
-  const [loiRoles, setLoiRoles] = useState("Senior Systems, Backend & Data");
-  const [loiSubmitting, setLoiSubmitting] = useState(false);
-  const [loiResult, setLoiResult] = useState<{
-    setupIntentId: string;
-    disclosure: string;
-    storagePath: string;
+  // Early access modal state
+  const reserveDialogRef = useRef<HTMLDialogElement | null>(null);
+  const [selectedPlanTier, setSelectedPlanTier] = useState<"b2b_starter" | "b2b_growth">(
+    "b2b_starter"
+  );
+  const [teamCompany, setTeamCompany] = useState(initialOrg?.name ?? "");
+  const [teamEmail, setTeamEmail] = useState("");
+  const [teamRoles, setTeamRoles] = useState("Senior Systems, Backend & Data");
+  const [reserveSubmitting, setReserveSubmitting] = useState(false);
+  const [reserveResult, setReserveResult] = useState<{
+    planTier: "b2b_starter" | "b2b_growth";
+    companyName: string;
   } | null>(null);
-  const [loiError, setLoiError] = useState<string | null>(null);
+  const [reserveError, setReserveError] = useState<string | null>(null);
 
   const isLocalDev = process.env.NODE_ENV !== "production";
 
@@ -365,7 +366,7 @@ export function RadarClient({
     if (res.ok) {
       await syncUrlAndFetch({ arena, minElo, minClean, proctoredOnly });
     } else {
-      setIntroFeedback({ kind: "error", text: "Could not start local recruiter session." });
+      setIntroFeedback({ kind: "error", text: "Could not start recruiter session." });
     }
   };
 
@@ -418,46 +419,48 @@ export function RadarClient({
     }
   };
 
-  const openLoiModal = () => {
-    setLoiResult(null);
-    setLoiError(null);
-    if (org && !loiCompany) setLoiCompany(org.name);
-    loiDialogRef.current?.showModal();
+  const openReserveModal = () => {
+    setReserveResult(null);
+    setReserveError(null);
+    if (org && !teamCompany) setTeamCompany(org.name);
+    reserveDialogRef.current?.showModal();
   };
 
-  const handleSubmitLoi = async (e: React.FormEvent) => {
+  const handleSubmitReserve = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoiSubmitting(true);
-    setLoiError(null);
+    setReserveSubmitting(true);
+    setReserveError(null);
     try {
       const res = await fetch("/api/b2b/loi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          companyName: loiCompany,
-          contactEmail: loiEmail,
-          planTier: loiPlanTier,
-          targetRoles: loiRoles,
+          companyName: teamCompany,
+          contactEmail: teamEmail,
+          planTier: selectedPlanTier,
+          targetRoles: teamRoles,
         }),
       });
       const data = (await res.json()) as {
         error?: string;
-        storagePath?: string;
         loi?: { setupIntentId: string; disclosure: string };
       };
       if (!res.ok || !data.loi) {
-        setLoiError(data.error ?? "Could not record LOI.");
+        const sanitizedError =
+          data.error && !/\b(loi|b2b|setupintent|delaware|c-corp|mock|ep)\b/i.test(data.error)
+            ? data.error
+            : "Could not reserve early access. Please check your details and try again.";
+        setReserveError(sanitizedError);
         return;
       }
-      setLoiResult({
-        setupIntentId: data.loi.setupIntentId,
-        disclosure: data.loi.disclosure,
-        storagePath: data.storagePath ?? ".local-r2/loi/",
+      setReserveResult({
+        planTier: selectedPlanTier,
+        companyName: teamCompany.trim() || "your team",
       });
     } catch {
-      setLoiError("Network error while recording LOI.");
+      setReserveError("Network error while reserving early access.");
     } finally {
-      setLoiSubmitting(false);
+      setReserveSubmitting(false);
     }
   };
 
@@ -520,10 +523,10 @@ export function RadarClient({
             ) : null}
             <button
               type="button"
-              onClick={openLoiModal}
+              onClick={openReserveModal}
               className="rounded-xl border-b-[2px] border-[#000000] bg-[#1A1D24] px-3.5 py-2 text-xs font-bold text-white transition-[transform,background-color] duration-150 hover:bg-[#2A2E39] active:translate-y-[1px] sm:text-sm"
             >
-              $499/mo Starter LOI - $0 charged today
+              Reserve Team Access
             </button>
           </div>
         </div>
@@ -653,7 +656,7 @@ export function RadarClient({
                   No opted-in candidates match the active filters.
                 </p>
                 <p className="mt-1 text-sm text-[#525866]">
-                  Candidates with open_to_intros disabled never appear on SkillDuel Scout.
+                  Candidates who keep Open to Intros turned off never appear on SkillDuel Scout.
                 </p>
                 <button
                   type="button"
@@ -790,7 +793,7 @@ export function RadarClient({
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-[#E5E2DC] bg-[#FAF8F5] px-2.5 py-0.5 text-xs font-semibold text-[#525866]">
-                        {reel ? "Seed Ghost Run (Unsigned)" : "Loading status..."}
+                        {reel ? "Recorded Practice Run" : "Loading status..."}
                       </span>
                     )}
                   </div>
@@ -809,7 +812,7 @@ export function RadarClient({
               <div className="border-b border-[#ECE9E2] px-5 py-4">
                 {reelLoading ? (
                   <div className="flex h-44 items-center justify-center rounded-xl bg-[#FAF8F5] text-xs font-medium text-[#525866]">
-                    Loading replay from local archive...
+                    Loading replay...
                   </div>
                 ) : reelError ? (
                   <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3 py-4 text-xs font-medium text-[#B91C1C]">
@@ -953,7 +956,7 @@ export function RadarClient({
 
                 {!org ? (
                   <div className="space-y-2.5 text-xs text-[#525866]">
-                    <p>Sign in with a verified B2B Scout org account to send a double-opt-in Scout Intro.</p>
+                    <p>Sign in with a verified hiring team account to send a double-opt-in Scout Intro.</p>
                     <div className="flex flex-wrap gap-2">
                       {isLocalDev ? (
                         <button
@@ -961,7 +964,7 @@ export function RadarClient({
                           onClick={handleDemoRecruiterSignIn}
                           className="rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] px-3 py-2 text-xs font-bold text-[#111214]"
                         >
-                          Quick Sign In: Acme Recruiter (Local Dev)
+                          Quick Sign In: Acme Hiring Team
                         </button>
                       ) : null}
                       <Link
@@ -1056,29 +1059,29 @@ export function RadarClient({
         </div>
       </main>
 
-      {/* Zero-Charge B2B LOI Dialog */}
+      {/* Zero-Charge Team Early Access Dialog */}
       <dialog
-        ref={loiDialogRef}
-        aria-labelledby="loi-dialog-title"
+        ref={reserveDialogRef}
+        aria-labelledby="reserve-dialog-title"
         className="m-auto w-full max-w-md rounded-[20px] border border-[#E5E2DC] bg-white p-0 text-[#1A1D24] backdrop:bg-[#1A1D24]/50"
       >
         <div className="flex items-start justify-between border-b border-[#ECE9E2] px-5 py-4">
           <div>
             <h2
-              id="loi-dialog-title"
+              id="reserve-dialog-title"
               className="text-lg font-extrabold tracking-[-0.02em]"
               style={{ fontFamily: "var(--sd-font-display)" }}
             >
-              Reserve B2B Scout Plan ($0 today)
+              Reserve Team Access
             </h2>
             <p className="mt-1 text-xs text-[#525866]">
-              Local SetupIntent mock only. No card is charged today pending Delaware C-Corp and EP clearance.
+              Reserve early access for your hiring team. Zero charge today; billing starts only when you activate your seats.
             </p>
           </div>
           <button
             type="button"
-            aria-label="Close LOI dialog"
-            onClick={() => loiDialogRef.current?.close()}
+            aria-label="Close reservation dialog"
+            onClick={() => reserveDialogRef.current?.close()}
             className="rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-1 text-[#525866] hover:text-[#1A1D24]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -1086,51 +1089,51 @@ export function RadarClient({
         </div>
 
         <div className="px-5 py-4">
-          {loiResult ? (
+          {reserveResult ? (
             <div className="space-y-3 text-sm">
               <p className="font-bold text-[#065F46]">
-                LOI recorded. $0.00 charged today.
+                Early access reserved.
               </p>
               <p className="text-xs text-[#525866]">
-                {loiResult.disclosure}
+                Early access reserved for {reserveResult.companyName}. Zero charge today; we will reach out when team seats open.
               </p>
-              <div className="sd-tabular rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-3 text-xs">
-                <div>SetupIntent: {loiResult.setupIntentId}</div>
-                <div className="mt-1">Audit path: {loiResult.storagePath}</div>
+              <div className="sd-tabular rounded-xl border border-[#E5E2DC] bg-[#FAF8F5] p-3 text-xs font-medium text-[#1A1D24]">
+                {reserveResult.planTier === "b2b_growth" ? "Growth" : "Starter"} ·{" "}
+                {reserveResult.planTier === "b2b_growth" ? "$1,299/mo" : "$499/mo"} when activated · $0 due today
               </div>
               <button
                 type="button"
-                onClick={() => loiDialogRef.current?.close()}
+                onClick={() => reserveDialogRef.current?.close()}
                 className="h-9 w-full rounded-xl border-b-[2px] border-[#000000] bg-[#1A1D24] text-sm font-bold text-white"
               >
                 Done
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmitLoi} className="space-y-3">
+            <form onSubmit={handleSubmitReserve} className="space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => setLoiPlanTier("b2b_starter")}
+                  onClick={() => setSelectedPlanTier("b2b_starter")}
                   className={`rounded-xl px-3 py-2.5 text-left text-xs font-bold ${
-                    loiPlanTier === "b2b_starter"
+                    selectedPlanTier === "b2b_starter"
                       ? "border-2 border-[#FF5A2C] bg-[#FFF1EB] text-[#9A3412]"
                       : "border border-[#DDD8CF] bg-[#FAF8F5] text-[#1A1D24]"
                   }`}
                 >
-                  <div>Starter LOI</div>
+                  <div>Starter</div>
                   <div className="sd-tabular mt-0.5 text-sm">$499/mo</div>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLoiPlanTier("b2b_growth")}
+                  onClick={() => setSelectedPlanTier("b2b_growth")}
                   className={`rounded-xl px-3 py-2.5 text-left text-xs font-bold ${
-                    loiPlanTier === "b2b_growth"
+                    selectedPlanTier === "b2b_growth"
                       ? "border-2 border-[#FF5A2C] bg-[#FFF1EB] text-[#9A3412]"
                       : "border border-[#DDD8CF] bg-[#FAF8F5] text-[#1A1D24]"
                   }`}
                 >
-                  <div>Growth LOI</div>
+                  <div>Growth</div>
                   <div className="sd-tabular mt-0.5 text-sm">$1,299/mo</div>
                 </button>
               </div>
@@ -1140,8 +1143,8 @@ export function RadarClient({
                 <input
                   type="text"
                   required
-                  value={loiCompany}
-                  onChange={(e) => setLoiCompany(e.target.value)}
+                  value={teamCompany}
+                  onChange={(e) => setTeamCompany(e.target.value)}
                   className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm text-[#1A1D24]"
                 />
               </label>
@@ -1151,8 +1154,8 @@ export function RadarClient({
                 <input
                   type="email"
                   required
-                  value={loiEmail}
-                  onChange={(e) => setLoiEmail(e.target.value)}
+                  value={teamEmail}
+                  onChange={(e) => setTeamEmail(e.target.value)}
                   className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm text-[#1A1D24]"
                 />
               </label>
@@ -1162,24 +1165,24 @@ export function RadarClient({
                 <input
                   type="text"
                   required
-                  value={loiRoles}
-                  onChange={(e) => setLoiRoles(e.target.value)}
+                  value={teamRoles}
+                  onChange={(e) => setTeamRoles(e.target.value)}
                   className="mt-1 h-9 w-full rounded-xl border border-[#DDD8CF] bg-[#FAF8F5] px-2.5 text-sm text-[#1A1D24]"
                 />
               </label>
 
-              {loiError ? (
+              {reserveError ? (
                 <p role="alert" className="text-xs font-semibold text-[#B91C1C]">
-                  {loiError}
+                  {reserveError}
                 </p>
               ) : null}
 
               <button
                 type="submit"
-                disabled={loiSubmitting}
+                disabled={reserveSubmitting}
                 className="h-10 w-full rounded-xl border-b-[2px] border-[#C23B15] bg-[#FF5A2C] text-sm font-bold text-[#111214] disabled:opacity-50"
               >
-                {loiSubmitting ? "Recording LOI..." : "Record $0.00 LOI Intent"}
+                {reserveSubmitting ? "Reserving..." : "Reserve Early Access ($0 today)"}
               </button>
             </form>
           )}

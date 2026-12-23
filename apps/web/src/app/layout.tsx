@@ -1,24 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+const outfit = localFont({
+  src: [
+    { path: "./fonts/Outfit-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Outfit-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Outfit-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-display",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const plusJakartaSans = localFont({
+  src: [
+    { path: "./fonts/PlusJakartaSans-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/PlusJakartaSans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/PlusJakartaSans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/PlusJakartaSans-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-body",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const jetbrainsMono = localFont({
+  src: [
+    { path: "./fonts/JetBrainsMono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/JetBrainsMono-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/JetBrainsMono-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-mono",
   display: "swap",
 });
@@ -26,7 +36,8 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "SkillDuel | 3-Minute Skill Duels. Verified Elo.",
   description:
-    "3-minute live 1v1 skill duels that players run for Elo status and employers trust as replay-verified proof of human competence.",
+    "Live 3-minute 1v1 competitive skill arenas in Bug Hunt, SQL Speedrun, and AI vs Real Forensics with replay-verified OpenSkill Elo and Ed25519 Match Proof Receipts.",
+  metadataBase: new URL("https://skillduel.xyz"),
 };
 
 export const viewport: Viewport = {
@@ -45,7 +56,9 @@ export default function RootLayout({
       data-surface="concrete"
       className={`${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body className="min-h-dvh bg-[var(--sd-bg)] text-[var(--sd-ink)] font-[family-name:var(--sd-font-body)] antialiased">
+        {children}
+      </body>
     </html>
   );
 }

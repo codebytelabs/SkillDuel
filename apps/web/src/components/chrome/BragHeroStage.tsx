@@ -325,7 +325,7 @@ export function BragHeroStage({
           <div className="flex min-h-[348px] flex-col sm:min-h-[372px]">
             {videoFailed && stageMode === "video" ? (
               <div className="mb-2 rounded-[12px] border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3.5 py-2 text-[0.75rem] font-medium text-[var(--sd-ink-muted)]">
-                Demo video unavailable locally. Showing Interactive Preview instead.
+                Video preview unavailable. Showing Interactive Preview instead.
               </div>
             ) : null}
             <div className="flex-1">

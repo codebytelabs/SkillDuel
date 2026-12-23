@@ -1,1 +1,1 @@
-Resumes are broken. Prove it in 180 seconds. Live 1v1 SQL Speedrun, Bug Hunt, and AI Forensics duels in browser WASM with 8s Verified Ghost fallback, rrweb integrity scoring, and Ed25519-signed Elo cards at skillduel.xyz.
+Resumes are broken. Prove it in 180 seconds. Live 1v1 Bug Hunt, SQL Speedrun, and AI vs Real duels in browser WASM with 8s Verified Ghost fallback, rrweb integrity scoring, and Ed25519-signed Calibration Slips at skillduel.xyz.

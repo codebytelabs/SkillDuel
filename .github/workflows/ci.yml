@@ -1,0 +1,179 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Tests & Repo Audits
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: skillduel
+          POSTGRES_PASSWORD: skillduel_local_password
+          POSTGRES_DB: skillduel_dev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U skillduel -d skillduel_dev"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgresql://skillduel:skillduel_local_password@127.0.0.1:5432/skillduel_dev
+      REDIS_URL: redis://127.0.0.1:6379
+      STORAGE_DRIVER: local
+      LOCAL_R2_DIR: .local-r2
+      NEXT_PUBLIC_REALTIME_URL: ws://127.0.0.1:2567
+      BETTER_AUTH_SECRET: ci-ephemeral-secret-not-for-production-2026
+      BETTER_AUTH_URL: http://127.0.0.1:3000
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Push database schema and seed local fixtures
+        run: |
+          pnpm --filter @skillduel/db push
+          pnpm --filter @skillduel/db seed
+
+      - name: Workspace typecheck
+        run: pnpm typecheck
+
+      - name: Workspace unit tests
+        run: pnpm test
+
+      - name: Unslop-anything & banned pattern check
+        run: |
+          if [ -f "$HOME/.agents/skills/unslop-anything/scripts/detect.js" ]; then
+            node "$HOME/.agents/skills/unslop-anything/scripts/detect.js" apps/web/src --platform web
+          else
+            echo "Host-local unslop-anything detector not installed; running built-in CI guard."
+          fi
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = process.cwd();
+            function walk(dir, out = []) {
+              if (!fs.existsSync(dir)) return out;
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full, out);
+                else if (/\.(ts|tsx|css|md|yml|yaml)$/.test(entry.name)) out.push(full);
+              }
+              return out;
+            }
+            const targets = [
+              ...walk(path.join(root, "apps/web/src")).filter(f => !f.includes("__tests__") && !/\.test\.(ts|tsx)$/.test(f)),
+              ...["README.md", "SECURITY.md", "LICENSE", "NOTICE", "PRODUCT.md", "BRAND.md", "DESIGN.md", "GLOSSARY.md"]
+                .map(f => path.join(root, f))
+                .filter(f => fs.existsSync(f)),
+              ...walk(path.join(root, ".github")),
+            ];
+            const bannedStat = ["14", "281"].join(",");
+            const legacyDomain = ["skillduel", "gg"].join(".");
+            const hits = [];
+            for (const file of targets) {
+              const rel = path.relative(root, file);
+              const text = fs.readFileSync(file, "utf8");
+              if (rel.startsWith("apps/web/src") && text.includes(bannedStat)) {
+                hits.push(`${rel}: banned fake stat ${bannedStat}`);
+              }
+              if (text.toLowerCase().includes(legacyDomain)) {
+                hits.push(`${rel}: legacy domain ${legacyDomain}`);
+              }
+              if (rel.startsWith("apps/web/src") && /from-(purple|indigo|violet)-\d+/.test(text)) {
+                hits.push(`${rel}: prohibited purple/indigo gradient utility`);
+              }
+            }
+            if (hits.length > 0) {
+              console.error("Banned pattern check failed:\n" + hits.join("\n"));
+              process.exit(1);
+            }
+            console.log(`Banned pattern check passed (${targets.length} files scanned).`);
+          '
+
+      - name: Zero em-dash check (U+2014)
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = process.cwd();
+            function walk(dir, out = []) {
+              if (!fs.existsSync(dir)) return out;
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full, out);
+                else if (/\.(ts|tsx|css|md|yml|yaml)$/.test(entry.name)) out.push(full);
+              }
+              return out;
+            }
+            const files = [
+              ...walk(path.join(root, "apps/web/src")).filter(f => !f.includes("__tests__") && !/\.test\.(ts|tsx)$/.test(f)),
+              ...["README.md", "SECURITY.md", "LICENSE", "NOTICE", "PRODUCT.md", "BRAND.md", "DESIGN.md", "GLOSSARY.md", "docs/SKILLDUEL_MASTER_PAPER.md"]
+                .map(f => path.join(root, f))
+                .filter(f => fs.existsSync(f)),
+              ...walk(path.join(root, ".github")),
+            ];
+            const hits = [];
+            for (const file of files) {
+              const lines = fs.readFileSync(file, "utf8").split("\n");
+              lines.forEach((line, idx) => {
+                if (line.includes("\u2014")) {
+                  hits.push(`${path.relative(root, file)}:${idx + 1}`);
+                }
+              });
+            }
+            if (hits.length > 0) {
+              console.error("Found prohibited em-dash (U+2014):\n" + hits.join("\n"));
+              process.exit(1);
+            }
+            console.log(`Zero em-dash check passed (${files.length} files clean).`);
+          '
+
+      - name: Repo governance verifiers
+        run: |
+          node scripts/verify-repo.mjs paper
+          node scripts/verify-repo.mjs scaffold

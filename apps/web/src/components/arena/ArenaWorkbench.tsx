@@ -616,7 +616,7 @@ export function ArenaWorkbench({
         durationMs: Math.max(1, Math.round(performance.now() - started)),
         source: "preview",
         message:
-          "Local SQL execution endpoint not connected yet. Query buffer saved; click Submit Stage when backend API is running.",
+          "SQL preview service unavailable. Query buffer saved; click Submit Stage to verify.",
       });
       setRunning(false);
     }
@@ -777,7 +777,7 @@ export function ArenaWorkbench({
         >
           <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="sd-tabular">
-            Reconnecting... {Math.ceil(reconnectGraceMs / 1000)}s grace window. Local buffer saved in sessionStorage.
+            Reconnecting... {Math.ceil(reconnectGraceMs / 1000)}s grace window. Local buffer saved.
           </span>
         </div>
       ) : null}

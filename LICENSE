@@ -1,0 +1,83 @@
+PROPRIETARY SOFTWARE LICENSE - ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Vishnu M / Codebyte Labs (codebytelabs.com).
+All Rights Reserved.
+
+1. Ownership and Scope
+This repository and all of its contents, including without limitation source
+code, object code, build scripts, database schemas, puzzle payloads, algorithms,
+architecture specifications, technical papers, API definitions, UI layouts,
+design tokens, brand names, logos, trademarks, audio/video/image media assets,
+and documentation (collectively, the "Proprietary Materials"), are the sole,
+exclusive, and confidential property of Vishnu M / Codebyte Labs ("Owner").
+
+2. No License Granted
+Except as expressly agreed in a separate written agreement signed by an
+authorized representative of the Owner, NO license, right, title, or interest
+is granted to you under any copyright, patent, trademark, trade secret, or other
+intellectual property right in the Proprietary Materials, whether by implication,
+estoppel, or otherwise.
+
+3. Prohibited Actions
+Without the express prior written permission of the Owner, you are strictly
+prohibited from doing any of the following, in whole or in part:
+
+  (a) Copying, cloning, duplicating, reproducing, mirroring, or archiving the
+      Proprietary Materials for any purpose other than authorized evaluation
+      or contribution expressly approved by the Owner.
+  (b) Modifying, adapting, translating, patching, or creating derivative works
+      based upon the Proprietary Materials.
+  (c) Distributing, redistributing, publishing, transmitting, posting, sharing,
+      leasing, renting, lending, selling, reselling, sublicensing, or otherwise
+      making the Proprietary Materials available to any third party.
+  (d) Reverse engineering, decompiling, disassembling, scraping, or attempting
+      to derive source code, underlying algorithms, cryptographic keys, puzzle
+      solutions, or proprietary rating/anti-cheat models.
+  (e) Displaying, performing, hosting, operating as a service, or deploying the
+      Proprietary Materials publicly or privately.
+  (f) Using the Proprietary Materials for any commercial or non-commercial
+      purpose, including competitive benchmarking, product development, or
+      training, fine-tuning, distilling, or evaluating any machine learning or
+      artificial intelligence model.
+  (g) Removing, obscuring, or altering any copyright, trademark, license, or
+      proprietary attribution notice contained in the Proprietary Materials.
+
+4. Confidentiality
+Access to this repository does not constitute publication. Non-public
+Proprietary Materials constitute confidential information and trade secrets of
+the Owner. Any authorized recipient must maintain strict confidentiality and
+may not disclose such materials to unauthorized parties.
+
+5. Third-Party Open-Source Components
+This software incorporates or depends upon third-party open-source packages
+declared in package.json manifests across this workspace and summarized in the
+NOTICE file. Those third-party components remain the property of their
+respective owners and are governed solely by their respective open-source
+licenses (including MIT, Apache-2.0, MPL-2.0, ISC, Unlicense, SIL OFL-1.1, and
+CC0-1.0). Nothing in this License restricts rights granted to you by those
+third-party licenses with respect to the unmodified third-party packages
+themselves.
+
+6. Brand and Trademarks
+"SkillDuel", "skillduel.xyz", "SkillDuel Scout", the Caliper-Clash mark, and
+"Codebyte Labs" are proprietary marks of the Owner. No right or permission is
+granted to use any Owner trademark, logo, or brand asset without express prior
+written consent.
+
+7. Disclaimer of Warranty and Limitation of Liability
+THE PROPRIETARY MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR
+IN CONNECTION WITH THE PROPRIETARY MATERIALS OR THEIR USE.
+
+8. Termination and Reservation of Rights
+Any breach of this License automatically terminates any authorized access to
+the Proprietary Materials, and the Owner reserves all rights and remedies
+available at law or in equity, including injunctive relief and damages.
+
+For licensing, commercial partnership, or permission requests, contact:
+Vishnu M / Codebyte Labs
+Web: https://codebytelabs.com | https://skillduel.xyz
+Email: legal@skillduel.xyz
