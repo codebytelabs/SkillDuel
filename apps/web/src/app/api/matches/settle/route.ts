@@ -6,6 +6,7 @@ import {
   archiveReplayEvents,
   computeIntegrityScore,
 } from "@skillduel/anticheat";
+import { getSessionFromHeaders } from "@skillduel/auth";
 import { getSqlClient } from "@skillduel/db";
 import { settleMatchRatings } from "@skillduel/rating";
 import { signMatchReceipt } from "@skillduel/receipts";
@@ -61,20 +62,6 @@ const SettleRequestSchema = z
 
 const POINTS_PER_VERIFIED_STAGE = 100;
 
-function isLocalRequest(request: Request): boolean {
-  const rawHost = request.headers.get("host");
-  const hostname = rawHost
-    ? rawHost.replace(/^\[([^\]]+)\](?::\d+)?$/, "$1").split(":")[0]?.toLowerCase()
-    : (() => {
-        try {
-          return new URL(request.url).hostname.toLowerCase();
-        } catch {
-          return "";
-        }
-      })();
-  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
-}
-
 function getPgErrorCode(error: unknown): string | undefined {
   if (!error || typeof error !== "object") return undefined;
   const direct = (error as { code?: unknown }).code;
@@ -101,19 +88,20 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const input = parsed.data;
   const matchId = input.matchId ?? crypto.randomUUID();
-  const allowLocalDefault = process.env.NODE_ENV !== "production" || isLocalRequest(request);
 
   let resolvedUserId = input.userId;
   let resolvedOpponentUserId = input.opponentUserId;
+
+  if (!resolvedUserId) {
+    const sessionUser = await getSessionFromHeaders(request.headers);
+    if (sessionUser?.id) {
+      resolvedUserId = sessionUser.id;
+    }
+  }
+
   const userWasDefaulted = !resolvedUserId;
 
   if (!resolvedUserId || !resolvedOpponentUserId || (userWasDefaulted && resolvedOpponentUserId === resolvedUserId)) {
-    if (!allowLocalDefault) {
-      return NextResponse.json(
-        { error: "userId and opponentUserId are required." },
-        { status: 400 }
-      );
-    }
     const sql = getSqlClient();
     if (!resolvedUserId) {
       const playerRows = await sql<Array<{ id: string }>>`
@@ -121,7 +109,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       `;
       if (playerRows.length === 0) {
         return NextResponse.json(
-          { error: "Default local player account not found." },
+          { error: "Default guest player account not found." },
           { status: 404 }
         );
       }
@@ -141,7 +129,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       `;
       if (opponentRows.length === 0) {
         return NextResponse.json(
-          { error: "Default local opponent account not found." },
+          { error: "Default opponent account not found." },
           { status: 404 }
         );
       }

@@ -64,7 +64,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     stripeMode: "setup_intent_mock",
     liveChargeCents: 0,
     disclosure:
-      "No card was charged ($0.00 today). Recorded as a local SetupIntent LOI pending Delaware C-Corp incorporation and EP clearance.",
+      "No card was charged ($0.00 today). Your team early-access reservation is recorded with zero upfront commitment.",
     createdAt: new Date().toISOString(),
   };
 

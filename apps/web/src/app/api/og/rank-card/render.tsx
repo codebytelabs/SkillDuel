@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import React, { type ReactNode } from "react";
 import { Resvg } from "@resvg/resvg-js";
 import QRCode from "qrcode";
@@ -10,25 +11,37 @@ import {
   type MatchVerificationBundle,
 } from "./data";
 
+function bundledFontCandidates(filename: string): string[] {
+  const cwd = process.cwd();
+  return [
+    path.join(cwd, "src/app/api/og/rank-card/fonts", filename),
+    path.join(cwd, "apps/web/src/app/api/og/rank-card/fonts", filename),
+  ];
+}
+
 const SANS_REGULAR_CANDIDATES = [
+  ...bundledFontCandidates("PlusJakartaSans-400.ttf"),
   "/System/Library/Fonts/Supplemental/Arial.ttf",
   "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
   "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
 ];
 
 const SANS_BOLD_CANDIDATES = [
+  ...bundledFontCandidates("PlusJakartaSans-700.ttf"),
   "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
   "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
 ];
 
 const MONO_REGULAR_CANDIDATES = [
+  ...bundledFontCandidates("JetBrainsMono-400.ttf"),
   "/System/Library/Fonts/Supplemental/Courier New.ttf",
   "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
   "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
 ];
 
 const MONO_BOLD_CANDIDATES = [
+  ...bundledFontCandidates("JetBrainsMono-700.ttf"),
   "/System/Library/Fonts/Supplemental/Courier New Bold.ttf",
   "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
   "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",

@@ -72,6 +72,9 @@ export function getPrimaryLocalR2Dir(): string {
   if (process.env.LOCAL_R2_DIR) {
     return path.resolve(process.env.LOCAL_R2_DIR);
   }
+  if (process.env.VERCEL) {
+    return path.resolve("/tmp/skillduel-r2");
+  }
   return path.join(resolveRepoRoot(), ".local-r2");
 }
 
@@ -79,6 +82,9 @@ function getReplaySearchRoots(): string[] {
   const roots = new Set<string>();
   if (process.env.LOCAL_R2_DIR) {
     roots.add(path.resolve(process.env.LOCAL_R2_DIR));
+  }
+  if (process.env.VERCEL) {
+    roots.add(path.resolve("/tmp/skillduel-r2"));
   }
   const repoRoot = resolveRepoRoot();
   roots.add(path.join(repoRoot, ".local-r2"));

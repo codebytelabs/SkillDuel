@@ -22,7 +22,8 @@ export class LocalStorageProvider implements StorageProvider {
   public readonly rootDir: string;
 
   constructor(rootDir?: string) {
-    const resolved = rootDir ?? process.env.LOCAL_R2_DIR ?? ".local-r2";
+    const fallbackDir = process.env.VERCEL ? "/tmp/skillduel-r2" : ".local-r2";
+    const resolved = rootDir ?? process.env.LOCAL_R2_DIR ?? fallbackDir;
     this.rootDir = path.resolve(resolved);
   }
 

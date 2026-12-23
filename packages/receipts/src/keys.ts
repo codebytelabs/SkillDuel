@@ -38,6 +38,7 @@ const keyCache = new Map<string, SigningKeyPair>();
 export function resolveLocalR2Dir(overrideDir?: string): string {
   if (overrideDir) return path.resolve(overrideDir);
   if (process.env.LOCAL_R2_DIR) return path.resolve(process.env.LOCAL_R2_DIR);
+  if (process.env.VERCEL) return path.resolve("/tmp/skillduel-r2");
 
   const cwdLocal = path.resolve(process.cwd(), ".local-r2");
   if (existsSync(cwdLocal)) return cwdLocal;

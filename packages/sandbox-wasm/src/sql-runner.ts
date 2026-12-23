@@ -27,13 +27,22 @@ async function createSeededPGlite(
   if (typeof window === "undefined" && typeof process !== "undefined" && process.versions?.node) {
     const fs = await import("node:fs");
     const path = await import("node:path");
+    const { createRequire } = await import("node:module");
     const cwd = process.cwd();
     const candidates = [
       path.join(cwd, "node_modules/@electric-sql/pglite/dist"),
+      path.join(cwd, "../../node_modules/@electric-sql/pglite/dist"),
       path.join(cwd, "../../packages/sandbox-wasm/node_modules/@electric-sql/pglite/dist"),
       path.join(cwd, "packages/sandbox-wasm/node_modules/@electric-sql/pglite/dist"),
       path.join(cwd, "../packages/sandbox-wasm/node_modules/@electric-sql/pglite/dist"),
     ];
+    try {
+      const req = createRequire(import.meta.url);
+      const pkgPath = req.resolve("@electric-sql/pglite/package.json");
+      candidates.unshift(path.join(path.dirname(pkgPath), "dist"));
+    } catch {
+      // Fall back to cwd-relative candidate paths.
+    }
     const distDir = candidates.find(
       (dir) =>
         fs.existsSync(path.join(dir, "pglite.wasm")) &&
