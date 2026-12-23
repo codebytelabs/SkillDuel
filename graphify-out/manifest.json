@@ -1,0 +1,110 @@
+{
+  "/Users/vishnuvardhanmedara/SkillDuel/scripts/verify-comps.py": {
+    "mtime": 1798024447.9137962,
+    "seen": 1798026252.229832,
+    "ast_hash": "29bce53e05e9c90810f0775701f1df49",
+    "semantic_hash": "29bce53e05e9c90810f0775701f1df49"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/scripts/verify-repo.mjs": {
+    "mtime": 1798024447.876498,
+    "seen": 1798026252.229837,
+    "ast_hash": "7377e7cc8f62148fb8be3b5ccecb65ba",
+    "semantic_hash": "7377e7cc8f62148fb8be3b5ccecb65ba"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp/issues/01-matchmaking-and-ghost-engine.md": {
+    "mtime": 1798024627.5697942,
+    "seen": 1798026252.229839,
+    "ast_hash": "47af6f2ff7d535af2ad8ae8e3d4c8ee6",
+    "semantic_hash": "47af6f2ff7d535af2ad8ae8e3d4c8ee6"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp/issues/02-wasm-arena-bug-hunt-and-sql.md": {
+    "mtime": 1798024627.6080604,
+    "seen": 1798026252.2298398,
+    "ast_hash": "451f5a0a8231f2e052ed8af85040dedc",
+    "semantic_hash": "451f5a0a8231f2e052ed8af85040dedc"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp/issues/03-ai-vs-real-visual-arena.md": {
+    "mtime": 1798024627.6466455,
+    "seen": 1798026252.229841,
+    "ast_hash": "704cd7f2182a590321d9b1fbc4ed6f41",
+    "semantic_hash": "704cd7f2182a590321d9b1fbc4ed6f41"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp/issues/04-anti-cheat-replay-and-elo-card.md": {
+    "mtime": 1798024627.6861134,
+    "seen": 1798026252.229842,
+    "ast_hash": "8a9053078c2e17e0908db34dd214b3f3",
+    "semantic_hash": "8a9053078c2e17e0908db34dd214b3f3"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp/issues/05-b2b-scout-opt-in-and-billing.md": {
+    "mtime": 1798024627.7238946,
+    "seen": 1798026252.229843,
+    "ast_hash": "1d28905866526985ca95362eb549b05d",
+    "semantic_hash": "1d28905866526985ca95362eb549b05d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/v1-mvp/spec.md": {
+    "mtime": 1798024627.5075564,
+    "seen": 1798026252.2298439,
+    "ast_hash": "2cf99a11c3489f693a8e32ad0f41abde",
+    "semantic_hash": "2cf99a11c3489f693a8e32ad0f41abde"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/AGENTS.md": {
+    "mtime": 1798024576.1771915,
+    "seen": 1798026252.229845,
+    "ast_hash": "5ff80857f5fb089872b65675ede0c485",
+    "semantic_hash": "5ff80857f5fb089872b65675ede0c485"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/GATES.md": {
+    "mtime": 1798024704.3621001,
+    "seen": 1798026252.229845,
+    "ast_hash": "707a2987efca64e170ff0a8170302500",
+    "semantic_hash": "707a2987efca64e170ff0a8170302500"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/GLOSSARY.md": {
+    "mtime": 1798024576.212553,
+    "seen": 1798026252.229846,
+    "ast_hash": "e08638ea08a3a98aed5a4680bd6369be",
+    "semantic_hash": "e08638ea08a3a98aed5a4680bd6369be"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/SKILLDUEL_MASTER_PAPER.md": {
+    "mtime": 1798024698.1163466,
+    "seen": 1798026252.229847,
+    "ast_hash": "ee183f5216a861e81e09143f9f79380c",
+    "semantic_hash": "ee183f5216a861e81e09143f9f79380c"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/adr/0001-browser-wasm-first-sandboxing.md": {
+    "mtime": 1798024576.3187108,
+    "seen": 1798026252.2298481,
+    "ast_hash": "cb07ca7966aacabfde2f6a877d517ae1",
+    "semantic_hash": "cb07ca7966aacabfde2f6a877d517ae1"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/adr/0002-colyseus-realtime-and-openskill.md": {
+    "mtime": 1798024576.3543093,
+    "seen": 1798026252.229849,
+    "ast_hash": "9df649c530a351e54cdaaf84499e24c1",
+    "semantic_hash": "9df649c530a351e54cdaaf84499e24c1"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/adr/0003-anti-cheat-telemetry-and-signed-receipts.md": {
+    "mtime": 1798024576.4131455,
+    "seen": 1798026252.22985,
+    "ast_hash": "6aa8c5afb483d04d25ae72db42eb417d",
+    "semantic_hash": "6aa8c5afb483d04d25ae72db42eb417d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/agents/domain.md": {
+    "mtime": 1798024576.2840827,
+    "seen": 1798026252.22985,
+    "ast_hash": "160624e5dee809ae13471debced17baf",
+    "semantic_hash": "160624e5dee809ae13471debced17baf"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/agents/issue-tracker.md": {
+    "mtime": 1798024576.2488081,
+    "seen": 1798026252.2298508,
+    "ast_hash": "4517cddf51cb07f09b2e909b592b24d9",
+    "semantic_hash": "4517cddf51cb07f09b2e909b592b24d9"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/research-think-sim-pitch-skill.md": {
+    "mtime": 1798024698.179586,
+    "seen": 1798026252.229852,
+    "ast_hash": "d2315ae685d2bbd938a4f434f1afbd38",
+    "semantic_hash": "d2315ae685d2bbd938a4f434f1afbd38"
+  }
+}
