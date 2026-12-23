@@ -23,9 +23,27 @@ const DemoPostSchema = z.union([
   }),
 ]);
 
+function isLocalRequest(request: Request): boolean {
+  const rawHost = request.headers.get("host");
+  const hostname = rawHost
+    ? rawHost.replace(/^\[([^\]]+)\](?::\d+)?$/, "$1").split(":")[0]?.toLowerCase()
+    : (() => {
+        try {
+          return new URL(request.url).hostname.toLowerCase();
+        } catch {
+          return "";
+        }
+      })();
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+}
+
+function isDemoAllowed(request: Request): boolean {
+  return process.env.NODE_ENV !== "production" || isLocalRequest(request);
+}
+
 export async function GET(request: Request): Promise<NextResponse> {
   const user = await getSessionFromHeaders(request.headers);
-  if (process.env.NODE_ENV === "production") {
+  if (!isDemoAllowed(request)) {
     return NextResponse.json({ user, demoEnabled: false, accounts: [] });
   }
   await ensureLocalDemoAccounts();
@@ -60,7 +78,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return res;
   }
 
-  if (process.env.NODE_ENV === "production") {
+  if (!isDemoAllowed(request)) {
     return NextResponse.json(
       { error: "Demo account switching is disabled in production." },
       { status: 403 }

@@ -183,7 +183,9 @@ export function RadarClient({
       if (next.proctoredOnly) params.set("proctoredOnly", "true");
 
       const qs = params.toString();
-      const targetUrl = qs ? `/b2b/radar?${qs}` : "/b2b/radar";
+      const basePath =
+        typeof window !== "undefined" ? window.location.pathname : "/scout";
+      const targetUrl = qs ? `${basePath}?${qs}` : basePath;
       if (typeof window !== "undefined") {
         window.history.replaceState(null, "", targetUrl);
       }
@@ -195,7 +197,7 @@ export function RadarClient({
           cache: "no-store",
         });
         if (!res.ok) {
-          throw new Error("Could not load Talent Radar data.");
+          throw new Error("Could not load SkillDuel Scout data.");
         }
         const data = (await res.json()) as {
           candidates: RadarCandidateRow[];
@@ -496,10 +498,10 @@ export function RadarClient({
                 Arenas
               </Link>
               <Link
-                href="/b2b/radar"
+                href="/scout"
                 className="font-bold text-[#1A1D24]"
               >
-                Talent Radar
+                Hire Talent
               </Link>
               <Link
                 href="/settings"
@@ -535,10 +537,10 @@ export function RadarClient({
               className="text-3xl font-extrabold tracking-[-0.03em] text-[#1A1D24] sm:text-4xl"
               style={{ fontFamily: "var(--sd-font-display)", lineHeight: 1.05 }}
             >
-              Talent Radar · Opt-In Champions
+              SkillDuel Scout
             </h1>
             <p className="mt-2 max-w-[68ch] text-sm text-[#525866]">
-              Skip 5,000 AI resumes. Watch 30-second verified Skill Reels from opt-in Champions. Identities remain pseudonymous until a candidate accepts your upfront compensation band.
+              Skip 5,000 AI Resumes. Scout Verified Champions. Watch 30-second verified Skill Reels from opt-in players. Identities remain pseudonymous until a candidate accepts your upfront compensation band.
             </p>
           </div>
 
@@ -651,7 +653,7 @@ export function RadarClient({
                   No opted-in candidates match the active filters.
                 </p>
                 <p className="mt-1 text-sm text-[#525866]">
-                  Candidates with open_to_intros disabled never appear on Talent Radar.
+                  Candidates with open_to_intros disabled never appear on SkillDuel Scout.
                 </p>
                 <button
                   type="button"

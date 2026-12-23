@@ -5,10 +5,19 @@ import { runSqlInSandbox } from "@skillduel/sandbox-wasm";
 
 export const dynamic = "force-dynamic";
 
-const SqlRequestSchema = z.object({
-  puzzleId: z.string().uuid(),
-  sql: z.string().min(1).max(20_000),
-});
+const SqlRequestSchema = z
+  .object({
+    puzzleId: z.string().uuid().optional(),
+    puzzle_id: z.string().uuid().optional(),
+    sql: z.string().min(1).max(20_000),
+  })
+  .refine((value) => Boolean(value.puzzleId || value.puzzle_id), {
+    message: "puzzleId is required.",
+  })
+  .transform((value) => ({
+    puzzleId: (value.puzzleId ?? value.puzzle_id) as string,
+    sql: value.sql,
+  }));
 
 export async function POST(req: Request) {
   let body: unknown;

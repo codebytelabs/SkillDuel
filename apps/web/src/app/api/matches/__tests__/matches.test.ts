@@ -27,9 +27,14 @@ async function createTempUser(label: string): Promise<{ id: string; email: strin
 
 afterAll(async () => {
   for (const matchId of createdMatchIds) {
+    await sql`DELETE FROM match_receipts WHERE match_id = ${matchId}`;
     await sql`DELETE FROM matches WHERE id = ${matchId}`;
     await storage.delete(`replays/${matchId}.json.gz`);
+    await storage.delete(`receipts/${matchId}.json`);
     await rm(path.resolve(process.cwd(), ".local-r2/replays", `${matchId}.json.gz`), {
+      force: true,
+    });
+    await rm(path.resolve(process.cwd(), ".local-r2/receipts", `${matchId}.json`), {
       force: true,
     });
   }
@@ -111,6 +116,123 @@ describe("match settlement & public lookup API routes", () => {
     const summary = JSON.parse(bodyText);
     expect(summary.status).toBe("unrated");
     expect(summary.participants).toHaveLength(2);
+  });
+
+  it("blocks Elo mutation and Ed25519 receipt signing on TAMPER_DETECTED even with clean telemetry", async () => {
+    const player = await createTempUser("tamper_player");
+    const opponent = await createTempUser("tamper_opp");
+    const matchId = crypto.randomUUID();
+    createdMatchIds.push(matchId);
+
+    const req = new Request("http://localhost:3000/api/matches/settle", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        matchId,
+        arenaSlug: "bug-hunt",
+        userId: player.id,
+        opponentUserId: opponent.id,
+        isGhost: false,
+        submissions: [
+          {
+            puzzleSlug: "bug-window-rate-limit",
+            code: "function createRateLimiter() { return () => true; }",
+            solveMs: 12_000,
+            claimedPassed: true,
+            claimedScore: 100,
+          },
+        ],
+        opponentRawScore: 0,
+        opponentSolveMs: 90_000,
+        telemetry: {
+          tabBlurCount: 0,
+          tabBlurTotalMs: 0,
+          pasteBursts: [],
+          rrwebEventCount: 10,
+        },
+        rrwebEvents: Array.from({ length: 10 }, (_, idx) => ({
+          type: 3,
+          timestamp: 1000 + idx * 100,
+          data: { source: 5, text: "x" },
+        })),
+      }),
+    });
+
+    const res = await settlePost(req);
+    expect(res.status).toBe(200);
+    const payload = await res.json();
+
+    expect(payload.verified).toBe(false);
+    expect(payload.verificationResults[0]?.code).toBe("TAMPER_DETECTED");
+    expect(payload.receiptSigned).toBe(false);
+    expect(payload.receiptHash).toBeNull();
+    expect(payload.eloDelta).toBe(0);
+    expect(payload.rated).toBe(false);
+    expect(payload.status).toBe("unrated");
+    expect(payload.integrityScore).toBeLessThan(0.8);
+    expect(payload.flags).toContain("TAMPER_DETECTED");
+    expect(payload.displayEloBefore).toBe(1000);
+    expect(payload.displayEloAfter).toBe(1000);
+
+    const receiptRows = await sql`
+      SELECT match_id FROM match_receipts WHERE match_id = ${matchId}
+    `;
+    expect(receiptRows).toHaveLength(0);
+
+    const ratingRows = await sql`
+      SELECT user_id, display_elo FROM arena_ratings
+      WHERE arena_slug = 'bug-hunt' AND user_id IN (${player.id}, ${opponent.id})
+    `;
+    expect(ratingRows).toHaveLength(0);
+  });
+
+  it("defaults omitted userId to seeded local player and settles distinctly on localhost", async () => {
+    const matchId = crypto.randomUUID();
+    createdMatchIds.push(matchId);
+
+    const playerRows = await sql<Array<{ id: string }>>`
+      SELECT id FROM users WHERE email = 'player@local.dev' LIMIT 1
+    `;
+    if (playerRows.length === 0) return;
+
+    const req = new Request("http://localhost:3000/api/matches/settle", {
+      method: "POST",
+      headers: { "content-type": "application/json", host: "localhost:3000" },
+      body: JSON.stringify({
+        matchId,
+        arenaSlug: "sql-speedrun",
+        mode: "practice",
+        isGhost: true,
+        opponentUserId: playerRows[0]!.id,
+        submissions: [
+          {
+            puzzleSlug: "sql-top-spenders",
+            query: "SELECT 1 AS wrong;",
+            solveMs: 8_000,
+          },
+        ],
+        telemetry: {
+          tabBlurCount: 0,
+          tabBlurTotalMs: 0,
+          pasteBursts: [],
+          rrwebEventCount: 5,
+        },
+        rrwebEvents: Array.from({ length: 5 }, (_, idx) => ({
+          type: 3,
+          timestamp: 1000 + idx * 100,
+          data: { source: 5, text: "s" },
+        })),
+      }),
+    });
+
+    const res = await settlePost(req);
+    expect(res.status).toBe(200);
+    const payload = await res.json();
+    expect(payload.matchId).toBe(matchId);
+    expect(payload.verified).toBe(false);
+    expect(payload.receiptSigned).toBe(false);
+    expect(payload.eloDelta).toBe(0);
+    expect(payload.rated).toBe(false);
   });
 
   it("returns 400 on invalid UUID and 404 on unknown matchId", async () => {

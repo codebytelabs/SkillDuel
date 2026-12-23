@@ -311,7 +311,7 @@ export default function HomePage() {
         {/* Section 3: Earned Divisions & Satori Calibration Slip */}
         <DivisionShowcase />
 
-        {/* Section 4: Soft Lavender Mist B2B Talent Radar Band */}
+        {/* Section 4: Soft Lavender Mist SkillDuel Scout Band */}
         <section
           data-surface="concrete"
           aria-labelledby="b2b-bridge-heading"
@@ -336,10 +336,10 @@ export default function HomePage() {
 
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
-                    href="/b2b/radar"
+                    href="/scout"
                     className="group inline-flex h-11 shrink-0 items-center justify-center gap-2.5 rounded-full border border-[#3B0764] border-b-[3px] bg-[#5B21B6] pl-5 pr-2.5 text-[0.9375rem] font-bold text-white transition-[background-color,transform] duration-[var(--sd-dur-fast)] hover:bg-[#4C1D95] active:translate-y-[1px] active:border-b-[2px]"
                   >
-                    <span>Open Talent Radar</span>
+                    <span>Open SkillDuel Scout</span>
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/18 transition-transform duration-[var(--sd-dur-fast)] ease-[var(--sd-ease-out)] group-hover:translate-x-0.5">
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
@@ -357,7 +357,7 @@ export default function HomePage() {
               <div className="mt-8 overflow-hidden rounded-[20px] border border-[var(--sd-lavender-border)] bg-[var(--sd-surface)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sd-lavender-border)] bg-[#ECE6FF] px-5 py-2.5 text-[0.75rem]">
                   <span className="sd-tabular font-bold text-[var(--sd-lavender-ink)]">
-                    Pseudonymous Radar Preview
+                    Pseudonymous Scout Preview
                   </span>
                   <span className="sd-tabular rounded-full border border-[var(--sd-lavender-border)] bg-white px-2.5 py-0.5 font-bold text-[var(--sd-ink-muted)]">
                     Demo Profile Fixture
@@ -449,8 +449,8 @@ export default function HomePage() {
             <Link href="/arena" className="transition-colors hover:text-[var(--sd-ink)]">
               Arenas
             </Link>
-            <Link href="/b2b/radar" className="transition-colors hover:text-[var(--sd-ink)]">
-              B2B Radar
+            <Link href="/scout" className="transition-colors hover:text-[var(--sd-ink)]">
+              Hire Talent
             </Link>
             <Link href="/settings" className="transition-colors hover:text-[var(--sd-ink)]">
               Settings

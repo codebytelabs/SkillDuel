@@ -17,6 +17,7 @@ import {
   DEFAULT_DISPLAY_ELO,
   DISCONNECT_GRACE_MS,
   GHOST_FALLBACK_MS,
+  type Division,
 } from "@skillduel/shared/domain";
 import { SplitSectorHud } from "./SplitSectorHud";
 import { ForensicsRunner } from "./ForensicsRunner";
@@ -111,7 +112,9 @@ export function ArenaWorkbench({
   const [activeStageIndex, setActiveStageIndex] = useState(0);
   const [stageStartMs, setStageStartMs] = useState<number>(Date.now());
   const [stageSplitsMs, setStageSplitsMs] = useState<number[]>([]);
-  const [submissions, setSubmissions] = useState<Array<{ puzzleId: string; content: string }>>([]);
+  const [submissions, setSubmissions] = useState<
+    Array<{ puzzleId: string; query?: string; code?: string; label?: string; solveMs: number }>
+  >([]);
   const [playerStagesPassed, setPlayerStagesPassed] = useState(0);
   const [opponentStagesPassed, setOpponentStagesPassed] = useState(0);
   const [mobileTab, setMobileTab] = useState<"mission" | "editor">("editor");
@@ -143,8 +146,78 @@ export function ArenaWorkbench({
   const [stageStatusNote, setStageStatusNote] = useState<string | null>(null);
   const [showGhostBanner, setShowGhostBanner] = useState(true);
   const settlingGuardRef = useRef(false);
+  const blurStartedAtRef = useRef<number | null>(null);
+  const lastBlurEndedAtRef = useRef<number | null>(null);
+  const tabBlurTotalMsRef = useRef(0);
+  const pasteBurstsRef = useRef<
+    Array<{ chars: number; elapsedFromBlurMs?: number; stageIndex: number }>
+  >([]);
+  const keystrokeIntervalsRef = useRef<number[]>([]);
+  const lastKeystrokeAtRef = useRef<number | null>(null);
+  const activeStageIndexRef = useRef(0);
+  activeStageIndexRef.current = activeStageIndex;
 
   const { telemetry, stopAndCollect } = useArenaRrweb(phase === "active");
+
+  // Capture detailed anti-cheat telemetry arrays scoped to #skillduel-arena-root
+  useEffect(() => {
+    if (phase !== "active") return;
+    blurStartedAtRef.current = null;
+    lastBlurEndedAtRef.current = null;
+    tabBlurTotalMsRef.current = 0;
+    pasteBurstsRef.current = [];
+    keystrokeIntervalsRef.current = [];
+    lastKeystrokeAtRef.current = null;
+
+    const onVisibility = () => {
+      const now = Date.now();
+      if (document.hidden) {
+        blurStartedAtRef.current = now;
+      } else if (blurStartedAtRef.current !== null) {
+        tabBlurTotalMsRef.current += Math.max(0, now - blurStartedAtRef.current);
+        blurStartedAtRef.current = null;
+        lastBlurEndedAtRef.current = now;
+      }
+    };
+
+    const onPaste = (event: ClipboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target || !target.closest("#skillduel-arena-root")) return;
+      const text = event.clipboardData?.getData("text") ?? "";
+      if (text.length >= 30) {
+        const elapsedFromBlurMs =
+          lastBlurEndedAtRef.current !== null
+            ? Math.max(0, Date.now() - lastBlurEndedAtRef.current)
+            : undefined;
+        pasteBurstsRef.current.push({
+          chars: text.length,
+          ...(elapsedFromBlurMs !== undefined ? { elapsedFromBlurMs } : {}),
+          stageIndex: activeStageIndexRef.current,
+        });
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target || !target.closest("#skillduel-arena-root")) return;
+      if (event.key.length === 1) {
+        const now = performance.now();
+        if (lastKeystrokeAtRef.current !== null && keystrokeIntervalsRef.current.length < 400) {
+          keystrokeIntervalsRef.current.push(Math.round(now - lastKeystrokeAtRef.current));
+        }
+        lastKeystrokeAtRef.current = now;
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    document.addEventListener("paste", onPaste);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("paste", onPaste);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [phase]);
 
   const activeStage = stages[activeStageIndex];
   const currentBuffer = activeStage ? buffers[activeStage.id] ?? "" : "";
@@ -285,7 +358,13 @@ export function ArenaWorkbench({
   const settleMatch = useCallback(
     async (
       finalSplits: number[],
-      finalSubmissions: Array<{ puzzleId: string; content: string }>,
+      finalSubmissions: Array<{
+        puzzleId: string;
+        query?: string;
+        code?: string;
+        label?: string;
+        solveMs: number;
+      }>,
       forcedReason?: string
     ) => {
       if (settlingGuardRef.current) return;
@@ -298,69 +377,96 @@ export function ArenaWorkbench({
         (matchStartMs ? Math.max(0, Date.now() - matchStartMs) : totalDurationMs);
 
       const fallbackMatchId = crypto.randomUUID();
-      const guestId = getGuestId();
+      const openBlurMs =
+        blurStartedAtRef.current !== null
+          ? Math.max(0, Date.now() - blurStartedAtRef.current)
+          : 0;
+      const tabBlurTotalMs = tabBlurTotalMsRef.current + openBlurMs;
 
-      try {
-        const res = await fetch("/api/matches/settle", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            arena_slug: arena.slug,
-            mode: arena.isDaily ? "daily-global" : "ranked-1v1",
-            guest_id: guestId,
-            is_ghost_opponent: true,
-            opponent_user_id: ghost.userId,
-            opponent_elo: ghost.displayElo,
-            solve_ms: totalSolveMs,
-            stage_splits_ms: finalSplits,
-            submissions: finalSubmissions,
-            telemetry: {
-              tab_switches: telemetry.tabSwitches,
-              paste_bursts: telemetry.pasteBursts,
-              keystrokes: telemetry.keystrokes,
-              rrweb_events: rrwebEvents,
-            },
-          }),
-        });
-
-        if (res.ok) {
-          const data = (await res.json()) as {
-            match_id?: string;
-            rated?: boolean;
-            won?: boolean;
-            elo_before?: number;
-            elo_after?: number;
-            elo_delta?: number;
-            division?: string;
-            integrity_score?: number;
-            receipt_url?: string;
-          };
-          const eloAfter = data.elo_after ?? DEFAULT_PLAYER_ELO;
-          const matchId = data.match_id ?? fallbackMatchId;
-          setSettlement({
-            matchId,
-            arenaSlug: arena.slug,
-            rated: data.rated ?? false,
-            won: data.won ?? totalSolveMs <= ghost.solveMs,
-            eloBefore: data.elo_before ?? DEFAULT_PLAYER_ELO,
-            eloAfter,
-            eloDelta: data.elo_delta ?? 0,
-            division: computeDivision(eloAfter),
-            integrityScore: data.integrity_score ?? telemetry.previewIntegrity,
-            solveMs: totalSolveMs,
-            stageSplitsMs: finalSplits.length > 0 ? finalSplits : [totalSolveMs],
-            isGhostOpponent: true,
-            opponentElo: ghost.displayElo,
-            opponentDisclosure: ghost.disclosure,
-            serverVerified: true,
-            receiptPath: data.receipt_url ?? `/v/${matchId}`,
-            note: forcedReason ?? null,
+      if (finalSubmissions.length > 0) {
+        try {
+          const res = await fetch("/api/matches/settle", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              arenaSlug: arena.slug,
+              mode: arena.isDaily ? "daily-global" : "ranked-1v1",
+              opponentUserId: ghost.userId,
+              isGhost: true,
+              opponentSolveMs: ghost.solveMs,
+              opponentStageSplitsMs: ghost.stageSplitsMs,
+              submissions: finalSubmissions,
+              telemetry: {
+                arenaRootSelector: "#skillduel-arena-root",
+                tabBlurCount: telemetry.tabSwitches,
+                tabBlurTotalMs,
+                pasteBursts: pasteBurstsRef.current,
+                keystrokeIntervalsMs: keystrokeIntervalsRef.current,
+                solveMs: totalSolveMs,
+                rrwebEventCount: rrwebEvents.length,
+              },
+              rrwebEvents,
+            }),
           });
-          setPhase("settled");
-          return;
+
+          if (res.ok) {
+            const data = (await res.json()) as {
+              matchId?: string;
+              status?: "verified" | "unrated";
+              rated?: boolean;
+              displayEloBefore?: number;
+              displayEloAfter?: number;
+              eloDelta?: number;
+              division?: Division;
+              integrityScore?: number;
+              solveMs?: number;
+              verified?: boolean;
+              receiptSigned?: boolean;
+              receiptUrl?: string;
+              rankCardUrl?: string;
+              explanation?: string;
+            };
+            const eloAfter = data.displayEloAfter ?? DEFAULT_PLAYER_ELO;
+            const matchId = data.matchId ?? fallbackMatchId;
+            const isVerified = Boolean(data.verified);
+            const isRated = Boolean(data.rated) && data.status !== "unrated";
+            const settledSolveMs = data.solveMs ?? totalSolveMs;
+            const eloDelta = data.eloDelta ?? 0;
+            const receiptPath =
+              data.receiptSigned && data.receiptUrl ? data.receiptUrl : null;
+            const rankCardNote =
+              data.receiptSigned && data.rankCardUrl
+                ? `Rank card PNG: ${data.rankCardUrl}`
+                : !isVerified
+                  ? data.explanation ??
+                    "Submission failed server verification. Rating was not modified."
+                  : null;
+
+            setSettlement({
+              matchId,
+              arenaSlug: arena.slug,
+              rated: isRated,
+              won: isRated && isVerified && (eloDelta > 0 || (eloDelta === 0 && settledSolveMs <= ghost.solveMs)),
+              eloBefore: data.displayEloBefore ?? DEFAULT_PLAYER_ELO,
+              eloAfter,
+              eloDelta,
+              division: data.division ?? computeDivision(eloAfter),
+              integrityScore: data.integrityScore ?? telemetry.previewIntegrity,
+              solveMs: settledSolveMs,
+              stageSplitsMs: finalSplits.length > 0 ? finalSplits : [settledSolveMs],
+              isGhostOpponent: true,
+              opponentElo: ghost.displayElo,
+              opponentDisclosure: ghost.disclosure,
+              serverVerified: isVerified,
+              receiptPath,
+              note: forcedReason ?? rankCardNote,
+            });
+            setPhase("settled");
+            return;
+          }
+        } catch {
+          // Server settlement endpoint not yet reachable in local preview.
         }
-      } catch {
-        // Server settlement endpoint not yet reachable in local preview.
       }
 
       setSettlement({
@@ -392,11 +498,10 @@ export function ArenaWorkbench({
       ghost.displayElo,
       ghost.disclosure,
       ghost.solveMs,
+      ghost.stageSplitsMs,
       ghost.userId,
       matchStartMs,
       stopAndCollect,
-      telemetry.keystrokes,
-      telemetry.pasteBursts,
       telemetry.previewIntegrity,
       telemetry.tabSwitches,
       totalDurationMs,
@@ -472,22 +577,31 @@ export function ArenaWorkbench({
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            puzzle_id: activeStage.id,
+            puzzleId: activeStage.id,
             sql: currentBuffer,
           }),
         });
         if (res.ok) {
           const data = (await res.json()) as {
+            ok?: boolean;
             columns?: string[];
             rows?: Array<Record<string, unknown>>;
+            execMs?: number;
+            error?: string;
             message?: string;
           };
           setSqlResult({
             columns: data.columns ?? activeStage.expectedColumns,
             rows: data.rows ?? [],
-            durationMs: Math.max(1, Math.round(performance.now() - started)),
+            durationMs:
+              typeof data.execMs === "number"
+                ? Number(data.execMs.toFixed(1))
+                : Math.max(1, Math.round(performance.now() - started)),
             source: "server",
-            message: data.message,
+            message:
+              data.ok === false
+                ? data.error ?? "SQL execution failed."
+                : data.message,
           });
           setRunning(false);
           return;
@@ -539,7 +653,9 @@ export function ArenaWorkbench({
     const nextSplits = [...stageSplitsMs, splitMs];
     const nextSubs = [
       ...submissions,
-      { puzzleId: activeStage.id, content: currentBuffer },
+      activeStage.kind === "sql-speedrun"
+        ? { puzzleId: activeStage.id, query: currentBuffer, solveMs: splitMs }
+        : { puzzleId: activeStage.id, code: currentBuffer, solveMs: splitMs },
     ];
 
     setStageSplitsMs(nextSplits);
@@ -599,7 +715,8 @@ export function ArenaWorkbench({
         ...submissions,
         {
           puzzleId: payload.puzzleId,
-          content: JSON.stringify({ verdict: payload.verdict, pin: payload.pin }),
+          label: payload.verdict === "synthetic" ? "ai" : payload.verdict,
+          solveMs: payload.roundMs,
         },
       ];
       setStageSplitsMs(nextSplits);
@@ -1016,7 +1133,12 @@ export function ArenaWorkbench({
                         ? `QUERY RESULT (${sqlResult ? sqlResult.rows.length : 0} ROWS)`
                         : "CONSOLE & TEST OUTPUT"}
                     </span>
-                    {sqlResult ? <span>{sqlResult.durationMs}ms</span> : null}
+                    {sqlResult ? (
+                      <span>
+                        {sqlResult.durationMs}ms{" "}
+                        {sqlResult.source === "server" ? "PGLITE WASM" : "PREVIEW"}
+                      </span>
+                    ) : null}
                   </div>
 
                   <div className="flex-1 overflow-auto p-3 sm:p-4">

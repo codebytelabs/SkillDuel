@@ -8,7 +8,7 @@ import { Menu, X } from "lucide-react";
 const NAV_LINKS = [
   { href: "/arena/daily", label: "Daily Duel" },
   { href: "/arena", label: "Arenas" },
-  { href: "/b2b/radar", label: "B2B Radar" },
+  { href: "/scout", label: "Hire Talent" },
   { href: "/settings", label: "Settings" },
 ] as const;
 

@@ -197,14 +197,14 @@ export function LandingHero() {
             </div>
 
             {/* Honest Rounded Spec Chips */}
-            <div className="sd-tabular mt-5 flex flex-wrap items-center gap-2 text-[0.75rem] font-semibold text-[var(--sd-ink-muted)]">
-              <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1">
+            <div className="sd-tabular mt-5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[var(--sd-ink-muted)] sm:flex-nowrap">
+              <span className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-1">
                 PGlite WASM &lt;50ms
               </span>
-              <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1">
+              <span className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-1">
                 8s Verified Ghost
               </span>
-              <span className="rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-3 py-1">
+              <span className="whitespace-nowrap rounded-full border border-[var(--sd-border)] bg-[var(--sd-surface)] px-2.5 py-1">
                 Ed25519 Signed
               </span>
             </div>

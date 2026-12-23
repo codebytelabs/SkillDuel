@@ -6,9 +6,14 @@ import {
   archiveReplayEvents,
   computeIntegrityScore,
 } from "@skillduel/anticheat";
+import { getSqlClient } from "@skillduel/db";
 import { settleMatchRatings } from "@skillduel/rating";
 import { signMatchReceipt } from "@skillduel/receipts";
-import { ArenaSlugSchema, MatchModeSchema } from "@skillduel/shared/domain";
+import {
+  ArenaSlugSchema,
+  INTEGRITY_THRESHOLD,
+  MatchModeSchema,
+} from "@skillduel/shared/domain";
 import { verifySubmission, type VerifySubmissionResult } from "@skillduel/verifier";
 
 export const dynamic = "force-dynamic";
@@ -35,8 +40,8 @@ const SettleRequestSchema = z
     matchId: z.string().uuid().optional(),
     arenaSlug: ArenaSlugSchema,
     mode: MatchModeSchema.default("ranked-1v1"),
-    userId: z.string().uuid(),
-    opponentUserId: z.string().uuid(),
+    userId: z.string().uuid().optional(),
+    opponentUserId: z.string().uuid().optional(),
     isGhost: z.boolean().default(false),
     submissions: z.array(StageSubmissionSchema).min(1).max(3),
     opponentRawScore: z.number().int().nonnegative().default(0),
@@ -46,11 +51,29 @@ const SettleRequestSchema = z
     telemetry: IntegrityTelemetrySchema.partial().default({}),
     rrwebEvents: z.array(z.unknown()).default([]),
   })
-  .refine((value) => value.userId !== value.opponentUserId, {
-    message: "userId and opponentUserId must be distinct.",
-  });
+  .refine(
+    (value) =>
+      !(value.userId && value.opponentUserId && value.userId === value.opponentUserId),
+    {
+      message: "userId and opponentUserId must be distinct.",
+    }
+  );
 
 const POINTS_PER_VERIFIED_STAGE = 100;
+
+function isLocalRequest(request: Request): boolean {
+  const rawHost = request.headers.get("host");
+  const hostname = rawHost
+    ? rawHost.replace(/^\[([^\]]+)\](?::\d+)?$/, "$1").split(":")[0]?.toLowerCase()
+    : (() => {
+        try {
+          return new URL(request.url).hostname.toLowerCase();
+        } catch {
+          return "";
+        }
+      })();
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+}
 
 function getPgErrorCode(error: unknown): string | undefined {
   if (!error || typeof error !== "object") return undefined;
@@ -78,6 +101,60 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const input = parsed.data;
   const matchId = input.matchId ?? crypto.randomUUID();
+  const allowLocalDefault = process.env.NODE_ENV !== "production" || isLocalRequest(request);
+
+  let resolvedUserId = input.userId;
+  let resolvedOpponentUserId = input.opponentUserId;
+  const userWasDefaulted = !resolvedUserId;
+
+  if (!resolvedUserId || !resolvedOpponentUserId || (userWasDefaulted && resolvedOpponentUserId === resolvedUserId)) {
+    if (!allowLocalDefault) {
+      return NextResponse.json(
+        { error: "userId and opponentUserId are required." },
+        { status: 400 }
+      );
+    }
+    const sql = getSqlClient();
+    if (!resolvedUserId) {
+      const playerRows = await sql<Array<{ id: string }>>`
+        SELECT id FROM users WHERE email = 'player@local.dev' LIMIT 1
+      `;
+      if (playerRows.length === 0) {
+        return NextResponse.json(
+          { error: "Default local player account not found." },
+          { status: 404 }
+        );
+      }
+      resolvedUserId = playerRows[0]!.id;
+    }
+
+    if (!resolvedOpponentUserId || (userWasDefaulted && resolvedOpponentUserId === resolvedUserId)) {
+      const opponentRows = await sql<Array<{ id: string }>>`
+        SELECT id FROM users
+        WHERE id <> ${resolvedUserId}
+        ORDER BY CASE email
+          WHEN 'private@local.dev' THEN 0
+          WHEN 'champion@local.dev' THEN 1
+          ELSE 2
+        END, email ASC
+        LIMIT 1
+      `;
+      if (opponentRows.length === 0) {
+        return NextResponse.json(
+          { error: "Default local opponent account not found." },
+          { status: 404 }
+        );
+      }
+      resolvedOpponentUserId = opponentRows[0]!.id;
+    }
+  }
+
+  if (resolvedUserId === resolvedOpponentUserId) {
+    return NextResponse.json(
+      { error: "userId and opponentUserId must be distinct." },
+      { status: 400 }
+    );
+  }
 
   // 1. Server-authoritative deterministic verification (zero client score trust).
   const verificationResults: VerifySubmissionResult[] = [];
@@ -106,6 +183,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const verifiedStageCount = verificationResults.filter((r) => r.verified).length;
   const allVerified =
     verificationResults.length > 0 && verifiedStageCount === verificationResults.length;
+  const anyTampered = verificationResults.some((r) => r.code === "TAMPER_DETECTED");
   const serverRawScore = verifiedStageCount * POINTS_PER_VERIFIED_STAGE;
   const totalSolveMs = stageSplitsMs.reduce((sum, ms) => sum + ms, 0);
 
@@ -125,6 +203,19 @@ export async function POST(request: Request): Promise<NextResponse> {
     stageCount: input.submissions.length,
   });
 
+  // Any server-detected tamper forces unrated settlement with zero Elo mutation.
+  const effectiveIntegrityScore = anyTampered
+    ? Math.min(integrity.integrityScore, Math.max(0, INTEGRITY_THRESHOLD - 0.01))
+    : integrity.integrityScore;
+  const effectiveStatus = anyTampered ? "unrated" : integrity.status;
+  const effectiveFlags =
+    anyTampered && !integrity.flags.includes("TAMPER_DETECTED")
+      ? [...integrity.flags, "TAMPER_DETECTED"]
+      : integrity.flags;
+  const effectiveExplanation = anyTampered
+    ? "Server verification detected a tampered or spoofed submission claim. This Duel settled as Unrated with zero Elo change and no signed receipt."
+    : integrity.explanation;
+
   // 3. Compress and persist rrweb replay archive to .local-r2/replays/<matchId>.json.gz.
   const archive = await archiveReplayEvents({
     matchId,
@@ -133,8 +224,8 @@ export async function POST(request: Request): Promise<NextResponse> {
       arenaSlug: input.arenaSlug,
       mode: input.mode,
       isGhost: input.isGhost,
-      integrityScore: integrity.integrityScore,
-      status: integrity.status,
+      integrityScore: effectiveIntegrityScore,
+      status: effectiveStatus,
     },
   });
 
@@ -147,16 +238,16 @@ export async function POST(request: Request): Promise<NextResponse> {
       puzzleIds,
       players: [
         {
-          userId: input.userId,
+          userId: resolvedUserId,
           isGhost: false,
           rawScore: serverRawScore,
           solveMs: totalSolveMs,
           stageSplitsMs,
-          integrityScore: integrity.integrityScore,
+          integrityScore: effectiveIntegrityScore,
           replayR2Key: archive.key,
         },
         {
-          userId: input.opponentUserId,
+          userId: resolvedOpponentUserId,
           isGhost: input.isGhost,
           rawScore: input.opponentRawScore,
           solveMs: input.opponentSolveMs,
@@ -172,7 +263,12 @@ export async function POST(request: Request): Promise<NextResponse> {
     let receiptSigned = false;
     let receiptHash: string | null = null;
     const firstExpectedHash = verificationResults[0]?.expectedHash ?? null;
-    if (settlement.status === "verified" && firstExpectedHash) {
+    if (
+      settlement.status === "verified" &&
+      !anyTampered &&
+      allVerified &&
+      firstExpectedHash
+    ) {
       try {
         const signed = await signMatchReceipt({
           match_id: settlement.matchId,
@@ -180,7 +276,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           expected_hash: firstExpectedHash,
           solve_ms: totalSolveMs,
           elo_delta: primaryPlayer.eloDelta,
-          integrity_score: integrity.integrityScore,
+          integrity_score: effectiveIntegrityScore,
           stage_splits_ms: stageSplitsMs,
         });
         receiptSigned = true;
@@ -196,10 +292,10 @@ export async function POST(request: Request): Promise<NextResponse> {
         arenaSlug: settlement.arenaSlug,
         status: settlement.status,
         rated: settlement.rated,
-        integrityScore: integrity.integrityScore,
+        integrityScore: effectiveIntegrityScore,
         integrityThreshold: integrity.threshold,
-        flags: integrity.flags,
-        explanation: integrity.explanation,
+        flags: effectiveFlags,
+        explanation: effectiveExplanation,
         displayEloBefore: primaryPlayer.displayEloBefore,
         displayEloAfter: primaryPlayer.displayEloAfter,
         eloDelta: primaryPlayer.eloDelta,

@@ -232,8 +232,8 @@ export function SettingsClient() {
       setProfileFeedback({
         kind: "ok",
         text: data.profile.openToIntros
-          ? `Saved. ${data.profile.pseudonym} is visible on Talent Radar (email stays hidden until you accept an intro).`
-          : "Saved. Your profile is hidden from Talent Radar.",
+          ? `Saved. ${data.profile.pseudonym} is visible on SkillDuel Scout (email stays hidden until you accept an intro).`
+          : "Saved. Your profile is hidden from SkillDuel Scout.",
       });
     } catch {
       setProfileFeedback({ kind: "error", text: "Network error while saving preferences." });
@@ -296,8 +296,8 @@ export function SettingsClient() {
               <Link href="/arena" className="font-medium text-[#525866] hover:text-[#1A1D24]">
                 Arenas
               </Link>
-              <Link href="/b2b/radar" className="font-medium text-[#525866] hover:text-[#1A1D24]">
-                Talent Radar
+              <Link href="/scout" className="font-medium text-[#525866] hover:text-[#1A1D24]">
+                Hire Talent
               </Link>
               <Link href="/settings" className="font-bold text-[#1A1D24]">
                 Settings
@@ -325,7 +325,7 @@ export function SettingsClient() {
             Account &amp; Talent Privacy
           </h1>
           <p className="mt-2 max-w-[68ch] text-sm text-[#525866]">
-            Opt-in recruiting visibility defaults to off. Even when enabled, Talent Radar displays only your pseudonym until you accept a double-opt-in Scout Intro.
+            Opt-in recruiting visibility defaults to off. Even when enabled, SkillDuel Scout displays only your pseudonym until you accept a double-opt-in Scout Intro.
           </p>
         </div>
 
@@ -645,7 +645,7 @@ export function SettingsClient() {
             {intros.length === 0 ? (
               <p className="mt-3 text-sm text-[#525866]">
                 {introPerspective === "recruiter"
-                  ? "No Scout Intros dispatched yet. Visit Talent Radar to review opted-in Champions."
+                  ? "No Scout Intros dispatched yet. Visit SkillDuel Scout to review opted-in Champions."
                   : "No Scout Intros yet. Organizations must share role title and compensation band upfront."}
               </p>
             ) : (
