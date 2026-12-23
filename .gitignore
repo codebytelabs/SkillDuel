@@ -12,3 +12,7 @@ brag-output/composition/.hyperframes/
 .unlazy/
 .unlazy-hook-state.json
 .claude/settings.local.json
+.vercel
+
+# Generated PGlite WASM assets copied during web prebuild
+apps/web/src/app/api/sandbox/sql/pglite/

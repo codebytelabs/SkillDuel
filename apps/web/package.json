@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3000",
+    "prebuild": "node -e \"const fs=require('node:fs'),p=require('node:path');const src=p.dirname(require.resolve('@electric-sql/pglite'));const dst=p.resolve('src/app/api/sandbox/sql/pglite');fs.mkdirSync(dst,{recursive:true});for(const f of ['pglite.wasm','pglite.data'])fs.copyFileSync(p.join(src,f),p.join(dst,f));\"",
     "build": "next build",
     "start": "next start --port 3000",
     "typecheck": "tsc --noEmit",
