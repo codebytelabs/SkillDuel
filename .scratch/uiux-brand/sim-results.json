@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "seed": 20261223,
+    "mc_trials": 10000,
+    "swarm_runs": 300,
+    "swarm_agents": 200,
+    "swarm_rounds": 5
+  },
+  "ranking": [
+    "D_Swiss_Chrono_Lab",
+    "A_Chronograph_Telemetry",
+    "B_Grandmaster_Parlor",
+    "C_Hyper_Arcade_Pop",
+    "E_Obsidian_Broadcast"
+  ],
+  "monte_carlo": {
+    "A_Chronograph_Telemetry": {
+      "name": "A. Chronograph Telemetry (F1 Pit-Wall x Chess Broadcast)",
+      "mean": 75.97,
+      "p10": 71.95,
+      "p50": 75.97,
+      "p90": 79.93,
+      "win_rate_pct": 15.3,
+      "p_breakout_pct": 9.64,
+      "p_dual_engine_fit_pct": 25.91
+    },
+    "B_Grandmaster_Parlor": {
+      "name": "B. Grandmaster Parlor (Modern Chess Club Editorial)",
+      "mean": 65.79,
+      "p10": 61.37,
+      "p50": 65.81,
+      "p90": 70.18,
+      "win_rate_pct": 0.02,
+      "p_breakout_pct": 0.0,
+      "p_dual_engine_fit_pct": 0.13
+    },
+    "C_Hyper_Arcade_Pop": {
+      "name": "C. Hyper-Arcade Pop (GeoGuessr x Duolingo eSports)",
+      "mean": 62.87,
+      "p10": 58.0,
+      "p50": 62.93,
+      "p90": 67.71,
+      "win_rate_pct": 0.0,
+      "p_breakout_pct": 0.0,
+      "p_dual_engine_fit_pct": 0.0
+    },
+    "D_Swiss_Chrono_Lab": {
+      "name": "D. Swiss Chrono-Lab (Teenage Engineering x Precision Instrument)",
+      "mean": 80.33,
+      "p10": 76.54,
+      "p50": 80.32,
+      "p90": 84.1,
+      "win_rate_pct": 84.68,
+      "p_breakout_pct": 54.08,
+      "p_dual_engine_fit_pct": 57.44
+    },
+    "E_Obsidian_Broadcast": {
+      "name": "E. Obsidian Broadcast (Valorant HUD x Quant Terminal)",
+      "mean": 64.72,
+      "p10": 60.13,
+      "p50": 64.74,
+      "p90": 69.23,
+      "win_rate_pct": 0.0,
+      "p_breakout_pct": 0.0,
+      "p_dual_engine_fit_pct": 0.08
+    }
+  },
+  "mirofish_swarm": {
+    "A_Chronograph_Telemetry": {
+      "name": "A. Chronograph Telemetry (F1 Pit-Wall x Chess Broadcast)",
+      "swarm_index": 18.42,
+      "b2c_adopt_pct": 25.4,
+      "b2b_adopt_pct": 12.03,
+      "design_critic_pass_pct": 21.92,
+      "vc_yes_pct": 12.71,
+      "net_sentiment": 0.148
+    },
+    "B_Grandmaster_Parlor": {
+      "name": "B. Grandmaster Parlor (Modern Chess Club Editorial)",
+      "swarm_index": 4.27,
+      "b2c_adopt_pct": 5.92,
+      "b2b_adopt_pct": 8.1,
+      "design_critic_pass_pct": 0.52,
+      "vc_yes_pct": 0.01,
+      "net_sentiment": -0.133
+    },
+    "C_Hyper_Arcade_Pop": {
+      "name": "C. Hyper-Arcade Pop (GeoGuessr x Duolingo eSports)",
+      "swarm_index": 4.91,
+      "b2c_adopt_pct": 15.0,
+      "b2b_adopt_pct": 0.0,
+      "design_critic_pass_pct": 0.53,
+      "vc_yes_pct": 0.0,
+      "net_sentiment": -0.184
+    },
+    "D_Swiss_Chrono_Lab": {
+      "name": "D. Swiss Chrono-Lab (Teenage Engineering x Precision Instrument)",
+      "swarm_index": 59.21,
+      "b2c_adopt_pct": 59.67,
+      "b2b_adopt_pct": 52.23,
+      "design_critic_pass_pct": 64.76,
+      "vc_yes_pct": 62.69,
+      "net_sentiment": 0.364
+    },
+    "E_Obsidian_Broadcast": {
+      "name": "E. Obsidian Broadcast (Valorant HUD x Quant Terminal)",
+      "swarm_index": 0.79,
+      "b2c_adopt_pct": 2.36,
+      "b2b_adopt_pct": 0.05,
+      "design_critic_pass_pct": 0.13,
+      "vc_yes_pct": 0.0,
+      "net_sentiment": -0.256
+    }
+  }
+}

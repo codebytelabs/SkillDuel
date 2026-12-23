@@ -1,0 +1,99 @@
+/* ==========================================================================
+   SkillDuel Design Tokens - "Swiss Chrono-Lab Telemetry"
+   Dual-Surface System:
+     - Daylight Concrete (:root / [data-surface="concrete"]) -> Landing, Receipts, B2B Talent Radar
+     - Anodized Graphite ([data-surface="graphite"])        -> Live 180s Duels, Code/SQL Sandboxes
+   Every foreground/background pair verified >= 4.5:1 WCAG AA (normal text).
+   ========================================================================== */
+
+:root,
+[data-surface="concrete"] {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --sd-bg: #F3F3EF;            /* Instrument Concrete (cool architectural ground, NOT warm cream) */
+  --sd-surface: #FFFFFF;       /* Elevated card / table / calibration slip */
+  --sd-surface-sunk: #E7E7E1;  /* Recessed input / code preview / track */
+  --sd-border: #D2D2CA;        /* 1px architectural hairline */
+  --sd-border-strong: #111214; /* Active focus / ruler framing */
+
+  /* Typography Ink */
+  --sd-ink: #111214;           /* Primary Obsidian Ink (16.85:1 AAA on Concrete) */
+  --sd-ink-muted: #4B4F58;     /* Secondary Slate (7.38:1 AAA on Concrete) */
+  --sd-ink-subtle: #666B75;    /* Metadata / timestamps (4.86:1 AA) */
+
+  /* Brand & Semantic Accents (5 disciplined roles) */
+  --sd-accent: #FF4D00;        /* International Signal Orange (CTA fill w/ Obsidian ink) */
+  --sd-accent-ink: #111214;    /* Ink on Signal Orange fill (5.63:1 AA) */
+  --sd-accent-text: #CC3D00;   /* Signal Orange Deep for small text on Concrete (4.96:1 AA w/ white) */
+  --sd-verified: #0B7A55;      /* Precision Teal for verified receipts & passed tests (4.80:1 AA) */
+  --sd-champion: #8F6812;      /* Titanium Gold for Master/Champion rank (4.54:1 AA) */
+  --sd-danger: #C62828;        /* Clock Critical / Fault / Unrated alert (5.05:1 AA) */
+
+  /* Typography Families */
+  --sd-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --sd-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing Scale (4px base grid) */
+  --sd-radius-xs: 2px;
+  --sd-radius-sm: 4px;
+  --sd-radius-md: 8px;
+  --sd-radius-lg: 12px;
+  --sd-radius-pill: 9999px;
+
+  /* Motion (Exponential ease-out, zero bouncy fluff) */
+  --sd-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sd-dur-fast: 120ms;
+  --sd-dur-base: 220ms;
+  --sd-dur-settle: 420ms;
+}
+
+[data-surface="graphite"] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --sd-bg: #111215;            /* Anodized Graphite (low-glare 180s focus arena) */
+  --sd-surface: #181A20;       /* Elevated workbench pane */
+  --sd-surface-sunk: #0B0C0E;  /* Recessed terminal / PGlite output grid */
+  --sd-border: #2A2D36;        /* Surgical 1px dark hairline */
+  --sd-border-strong: #F3F3EF; /* High-contrast focus / active pane */
+
+  /* Typography Ink */
+  --sd-ink: #F3F3EF;           /* Primary Concrete Ink (16.84:1 AAA) */
+  --sd-ink-muted: #A0A5B1;     /* Secondary Silver (7.59:1 AAA) */
+  --sd-ink-subtle: #787E8C;    /* Line numbers / muted metadata (4.55:1 AA) */
+
+  /* Brand & Semantic Accents */
+  --sd-accent: #FF4D00;        /* Signal Orange CTA fill (Obsidian ink 5.63:1 AA) */
+  --sd-accent-ink: #111214;
+  --sd-accent-text: #FF5E1A;   /* High-legibility Orange on Graphite (6.13:1 AA) */
+  --sd-verified: #14C58A;      /* Bright Precision Teal on Graphite (8.37:1 AAA) */
+  --sd-champion: #E0B145;      /* Bright Titanium Gold on Graphite (9.40:1 AAA) */
+  --sd-danger: #FF5C5C;        /* Bright Fault Crimson on Graphite (6.19:1 AA) */
+}
+
+/* Browser surface theming (Impeccable Craft Floor) */
+::selection {
+  background: var(--sd-accent);
+  color: var(--sd-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sd-accent-text);
+  outline-offset: 2px;
+}
+
+.sd-tabular {
+  font-family: var(--sd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

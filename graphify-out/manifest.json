@@ -106,5 +106,101 @@
     "seen": 1798026252.229852,
     "ast_hash": "d2315ae685d2bbd938a4f434f1afbd38",
     "semantic_hash": "d2315ae685d2bbd938a4f434f1afbd38"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/uiux-brand/launchsim-live/report.json": {
+    "mtime": 1798027253.6965337,
+    "seen": 1798027531.648725,
+    "ast_hash": "519d3dd9b2b9bbb29c6cb4c8928b66e3",
+    "semantic_hash": "519d3dd9b2b9bbb29c6cb4c8928b66e3"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/uiux-brand/sim-results.json": {
+    "mtime": 1798027251.1288657,
+    "seen": 1798027531.6487281,
+    "ast_hash": "ca7db05c769b966dcda770680a37bb00",
+    "semantic_hash": "ca7db05c769b966dcda770680a37bb00"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/tokens.css": {
+    "mtime": 1798027530.11711,
+    "seen": 1798027531.648729,
+    "ast_hash": "7b2eb396894928aa0f49fe5d98251b71",
+    "semantic_hash": "7b2eb396894928aa0f49fe5d98251b71"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/scripts/sim-uiux-brand.py": {
+    "mtime": 1798027250.0968914,
+    "seen": 1798027531.64873,
+    "ast_hash": "48311e79a25eca4e10417dac76d1bb4b",
+    "semantic_hash": "48311e79a25eca4e10417dac76d1bb4b"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/uiux-brand/launchsim-brief.md": {
+    "mtime": 1798027214.3709652,
+    "seen": 1798027531.648737,
+    "ast_hash": "ba4a1bd47b39c9ef03e3d90c2e36e937",
+    "semantic_hash": "ba4a1bd47b39c9ef03e3d90c2e36e937"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/.scratch/uiux-brand/launchsim-live/report.md": {
+    "mtime": 1798027253.695578,
+    "seen": 1798027531.648737,
+    "ast_hash": "1b0f286ae7f14b90a8589f70aa24e2ca",
+    "semantic_hash": "1b0f286ae7f14b90a8589f70aa24e2ca"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/BRAND.md": {
+    "mtime": 1798027442.6258934,
+    "seen": 1798027531.648746,
+    "ast_hash": "7d7274d3932422df2d25a81ed2be5b83",
+    "semantic_hash": "7d7274d3932422df2d25a81ed2be5b83"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/DESIGN.md": {
+    "mtime": 1798027442.6654825,
+    "seen": 1798027531.648747,
+    "ast_hash": "5874e13376c94917f6e9c2cb16393b25",
+    "semantic_hash": "5874e13376c94917f6e9c2cb16393b25"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/PRODUCT.md": {
+    "mtime": 1798027390.5140362,
+    "seen": 1798027531.64875,
+    "ast_hash": "59acbd41fddc4c2ba0af3ce3d234ed96",
+    "semantic_hash": "59acbd41fddc4c2ba0af3ce3d234ed96"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/UIUX_BRAND_ARCHITECTURE.md": {
+    "mtime": 1798027494.3186264,
+    "seen": 1798027531.648751,
+    "ast_hash": "1b4bbf9aaa4d149fe41af4eb6527a8ac",
+    "semantic_hash": "1b4bbf9aaa4d149fe41af4eb6527a8ac"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/assets/brandkit-board.png": {
+    "mtime": 1798027442.5649557,
+    "seen": 1798027531.648758,
+    "ast_hash": "388574dad5537c385e27bb56d6cabef7",
+    "semantic_hash": "388574dad5537c385e27bb56d6cabef7"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/assets/logo-mark-dark.svg": {
+    "mtime": 1798027511.1988902,
+    "seen": 1798027531.6487591,
+    "ast_hash": "536a2ccf85b067945584e0eb58a11b5a",
+    "semantic_hash": "536a2ccf85b067945584e0eb58a11b5a"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/assets/logo-mark.svg": {
+    "mtime": 1798027511.1692076,
+    "seen": 1798027531.64876,
+    "ast_hash": "9398d68f1a9f73a67d72fe50826bfa27",
+    "semantic_hash": "9398d68f1a9f73a67d72fe50826bfa27"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/assets/mockup-landing-hero.png": {
+    "mtime": 1798027493.7102294,
+    "seen": 1798027531.648761,
+    "ast_hash": "163f64d007d0508d0515095649824210",
+    "semantic_hash": "163f64d007d0508d0515095649824210"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/assets/mockup-live-arena.jpg": {
+    "mtime": 1798027338.892316,
+    "seen": 1798027531.648761,
+    "ast_hash": "dc5efabcc28908ab361e7c35ff0c618d",
+    "semantic_hash": "dc5efabcc28908ab361e7c35ff0c618d"
+  },
+  "/Users/vishnuvardhanmedara/SkillDuel/docs/assets/mockup-rank-card-b2b.jpg": {
+    "mtime": 1798027390.4780254,
+    "seen": 1798027531.6487622,
+    "ast_hash": "6732d2370ef4e84299b30746b70956ca",
+    "semantic_hash": "6732d2370ef4e84299b30746b70956ca"
   }
 }
