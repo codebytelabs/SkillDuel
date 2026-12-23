@@ -1,0 +1,13 @@
+.git
+.scratch
+.local-r2
+brag-output
+docs
+graphify-out
+node_modules
+apps/web/.next
+apps/realtime
+scripts
+*.log
+.env
+.env.local

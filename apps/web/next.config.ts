@@ -14,16 +14,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@resvg/resvg-js", "postgres", "@electric-sql/pglite", "satori"],
   outputFileTracingIncludes: {
     "/api/og/rank-card": ["./src/app/api/og/rank-card/fonts/**/*"],
-    "/api/sandbox/sql": [
-      "./node_modules/@electric-sql/pglite/dist/**/*",
-      "../../node_modules/@electric-sql/pglite/dist/**/*",
-      "../../packages/sandbox-wasm/node_modules/@electric-sql/pglite/dist/**/*",
-    ],
-    "/api/matches/settle": [
-      "./node_modules/@electric-sql/pglite/dist/**/*",
-      "../../node_modules/@electric-sql/pglite/dist/**/*",
-      "../../packages/sandbox-wasm/node_modules/@electric-sql/pglite/dist/**/*",
-    ],
+    "/api/sandbox/sql": ["./node_modules/@electric-sql/pglite/dist/pglite.*"],
+    "/api/matches/settle": ["./node_modules/@electric-sql/pglite/dist/pglite.*"],
   },
   webpack: (config, { isServer }) => {
     config.resolve.extensionAlias = {
